@@ -3,7 +3,7 @@
 [![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-blue)](CHANGELOG.md)
 [![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
-[![Validate](https://github.com/mfigat/rapn-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mfigat/rapn-core/actions/workflows/ci.yml)
+[![CI candidate pending](https://img.shields.io/badge/CI-candidate_pending-lightgrey)](https://github.com/mfigat/rapn-core/actions/workflows/ci.yml)
 [![IEEE RA-L paper](https://img.shields.io/badge/IEEE_RA--L-paper-00629B)](https://doi.org/10.1109/LRA.2026.3754631)
 
 A Python framework for **resource-aware Petri nets**, executable robotic tasks,
@@ -18,8 +18,8 @@ Pygame scenes or compare architectures with Monte Carlo campaigns.
 ![A minimal executable RAPN model with task and resource places](docs/assets/minimal_overview.svg)
 
 **Release candidate: 0.2.0.** The import namespace and CLI are `rapn`.
-The API may change in future releases. The CI badge reports the default branch;
-local checks and a prepared workflow do not establish that a candidate passed remote CI.
+The API may change in future releases. Remote CI for this candidate is pending; local checks and a prepared workflow
+do not establish a successful GitHub Actions run.
 
 ## Start in a few commands
 

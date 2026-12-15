@@ -112,3 +112,10 @@ Description: **A Python framework for resource-aware Petri nets, executable robo
 Topics: `robotics`, `petri-nets`, `resource-aware-petri-nets`, `formal-methods`,
 `robotic-architecture`, `simulation`, `monte-carlo`, `python`, `research-software`,
 `model-based-engineering`, `autonomous-systems`.
+
+After a successful public **Validate** run for the release revision, replace
+the pending CI badge in README with the live workflow badge:
+
+```markdown
+[![Validate](https://github.com/mfigat/rapn-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mfigat/rapn-core/actions/workflows/ci.yml)
+```
