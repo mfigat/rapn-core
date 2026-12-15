@@ -15,7 +15,7 @@ docker run --rm --network none --user "$(id -u):$(id -g)" \
 docker run --rm --network none --user "$(id -u):$(id -g)" \
   --mount "type=bind,src=$OUTPUT,dst=/results" "$IMAGE" \
   rapn-mc --config /opt/rapn/examples/monte_carlo/01_transition_duration/mc.yaml \
-  --runs 2 --output-dir /results/mc --no-html --no-analysis
+  --runs 2 --workers 2 --output-dir /results/mc --no-html --no-analysis
 docker run --rm --network none --user "$(id -u):$(id -g)" --mount "type=bind,src=$OUTPUT,dst=/results,readonly" \
   "$IMAGE" python -c '
 import ast, csv, json
@@ -27,4 +27,6 @@ runs = json.loads(Path("/results/mc/summary.json").read_text())
 assert len(runs) == 6
 assert sum(r["status"] == "completed" for r in runs) == 4
 assert sum(r["status"] == "timeout" for r in runs) == 2
-print("Container check: PASS (final marking and six Monte Carlo outcomes)")'
+stats = json.loads(Path("/results/mc/stats.json").read_text())
+assert stats["runtime_metadata"]["workers"] == 2
+print("Container check: PASS (final marking and six Monte Carlo outcomes on two workers)")'

@@ -47,13 +47,13 @@ docker run --rm --network none --user "$(id -u):$(id -g)" \
   --mount "type=bind,src=$PWD/generated/docker,dst=/results" \
   rapn-core:local rapn-mc \
   --config /opt/rapn/examples/monte_carlo/01_transition_duration/mc.yaml \
-  --runs 2 --output-dir /results/mc --no-html --no-analysis
+  --runs 2 --workers 2 --output-dir /results/mc --no-html --no-analysis
 ```
 
 `summary.csv` contains six runs: four completed and two timeouts at the configured
-step horizon. This example sets `workers: 1` in its YAML configuration.
-Configure the worker count in YAML when running several containers;
-`rapn-mc` does not accept a `--workers` command-line option.
+step horizon. Here `--workers 2` overrides the example's `workers: 1` YAML setting
+and runs two worker processes. Use an explicit count when sharing CPU resources
+between containers. See the [worker options](tutorials/04-monte-carlo.md#10-parallel-workers).
 
 ## Use your own models
 

@@ -186,6 +186,31 @@ marking for every run.
 
 ## 10. Parallel workers
 
+Independent Monte Carlo runs can execute in separate CPU processes. Override
+the YAML worker setting for a command without editing the configuration:
+
+```bash
+rapn-mc --config mc.yaml --workers 4
+rapn-mc --config mc.yaml --workers auto
+rapn-mc --config mc.yaml --workers auto-1
+```
+
+Choose one command. A positive integer sets the process count. `auto` uses the
+logical CPU count reported by Python; `auto-N` subtracts N from that count,
+with a minimum of one worker. These options parallelize independent runs;
+they do not split a single trajectory across CPUs or use a GPU.
+
+The command-line flag takes precedence over YAML. If omitted, the YAML value
+is preserved; if neither specifies workers, the default is one. When running
+several commands simultaneously, divide the worker counts between them to fit
+your CPU and memory resources. The resolved count is saved in
+`stats.json` under `runtime_metadata.workers`.
+
+For fixed seeds and inputs, changing the worker count preserves simulation
+results; elapsed wall times and progress-display order can differ.
+
+The equivalent persistent YAML settings are:
+
 ```yaml
 workers: 4
 ```

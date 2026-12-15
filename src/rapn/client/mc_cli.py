@@ -1,11 +1,21 @@
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 from rapn.mc.config import load_mc_config
 from rapn.mc.runner import run_monte_carlo
 from rapn.mc.statistics import compute_basic_stats
+
+
+def _parse_workers(value: str) -> int | str:
+    value = value.strip().lower()
+    if re.fullmatch(r"[1-9][0-9]*", value):
+        return int(value)
+    if re.fullmatch(r"auto(?:-[0-9]+)?", value):
+        return value
+    raise argparse.ArgumentTypeError("workers must be a positive integer, auto, or auto-N")
 
 
 def main() -> None:
@@ -20,6 +30,11 @@ def main() -> None:
     )
     parser.add_argument("--steps", type=int, help="Override simulation step limit.")
     parser.add_argument("--seed", type=int, help="Base random seed for reproducible experiments.")
+    parser.add_argument(
+        "--workers",
+        type=_parse_workers,
+        help="Override workers from YAML: a positive integer, auto, or auto-N.",
+    )
 
     parser.add_argument(
         "--html", action=argparse.BooleanOptionalAction, default=True, help="Generate HTML report."
@@ -50,6 +65,8 @@ def main() -> None:
         config["steps"] = args.steps
     if args.seed is not None:
         config["seed"] = args.seed
+    if args.workers is not None:
+        config["workers"] = args.workers
 
     report_cfg = config.setdefault("report", {})
 

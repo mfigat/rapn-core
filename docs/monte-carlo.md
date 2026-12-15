@@ -15,6 +15,17 @@ Convenience script:
 ./scripts/demo/run_monte_carlo_demo.sh
 ```
 
+## Parallel execution
+
+```bash
+rapn-mc --config examples/monte_carlo/01_transition_duration/mc.yaml --workers auto-1
+```
+
+`--workers` overrides the YAML setting and accepts a positive integer, `auto`,
+or `auto-N`. Without the flag, the existing YAML setting is used (default: one
+worker). See the [parallel worker tutorial](tutorials/04-monte-carlo.md#10-parallel-workers)
+for resource allocation and reproducibility details.
+
 ## Configuration
 
 ```yaml

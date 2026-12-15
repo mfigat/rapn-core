@@ -2,6 +2,8 @@
 
 ## 0.2.0 — first public release candidate
 
+- Added `rapn-mc --workers` to override YAML with a positive count, `auto`, or `auto-N`; container validation now checks execution on two workers.
+
 - Prepared independent Zenodo metadata and coordinated companion-release instructions.
 
 - Named the public framework `rapn-core`, preserving the `rapn` import namespace and CLI.

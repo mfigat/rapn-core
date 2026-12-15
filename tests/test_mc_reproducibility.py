@@ -1,9 +1,12 @@
 """Regression for the per-job seed, including the engine's private RNG."""
 
+import json
 import random
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
 
+from rapn.client import mc_cli
 from rapn.io.yaml_loader import build_simulator_from_yaml
 from rapn.mc.runner import _run_single_mc_job
 
@@ -80,3 +83,45 @@ def test_mc_seed_is_independent_of_worker_count_and_submission_order(tmp_path):
     with ProcessPoolExecutor(max_workers=2) as pool:
         actual = {r.run_id: observable(r) for r in pool.map(_run_single_mc_job, reversed(jobs))}
     assert actual == expected
+
+
+def test_cli_worker_override_preserves_seeded_scientific_results(tmp_path, monkeypatch):
+    model = model_file(tmp_path)
+    config = tmp_path / "mc.yaml"
+    config.write_text(
+        json.dumps(
+            {
+                "model": str(model),
+                "runs": 8,
+                "steps": 120,
+                "seed": 42,
+                "workers": 1,
+                "save_final_marking": True,
+            }
+        )
+    )
+    results = []
+    for workers in [1, 2]:
+        output = tmp_path / f"workers-{workers}"
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            [
+                "rapn-mc",
+                "--config",
+                str(config),
+                "--workers",
+                str(workers),
+                "--output-dir",
+                str(output),
+                "--no-html",
+                "--no-analysis",
+            ],
+        )
+        mc_cli.main()
+        runs = json.loads((output / "summary.json").read_text())
+        for run in runs:
+            run.pop("wall_time")
+        results.append(runs)
+    assert results[0] == results[1]
+    assert len({run["final_marking"]["sampled"] for run in results[0]}) > 1
