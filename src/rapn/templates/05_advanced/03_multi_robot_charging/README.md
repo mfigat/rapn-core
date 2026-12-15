@@ -73,7 +73,7 @@ This example showcases:
 - Multi-agent coordination
 - Shared resource arbitration
 - Resource-aware behavior (energy)
-- Task pipeline (A → B → environment)
+- Task pipeline (A to B to environment)
 - Continuous production loop
 - Priority-based decision making (charging vs working)
 

@@ -38,8 +38,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://mfigat.github.io/rapn-core/"
-Documentation = "https://mfigat.github.io/rapn-core/"
+Homepage = "https://github.com/mfigat/rapn-core"
+Documentation = "https://github.com/mfigat/rapn-core/blob/main/docs/installation.md"
 Repository = "https://github.com/mfigat/rapn-core"
 Issues = "https://github.com/mfigat/rapn-core/issues"
 

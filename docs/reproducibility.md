@@ -15,7 +15,7 @@ whose complete reproduction materials are not included in this release.
 | Run Monte Carlo and compare small architectures | [Monte Carlo](tutorials/04-monte-carlo.md) and [campaigns](tutorials/05-campaigns.md) |
 | Work outside the core checkout | [External models and campaigns](tutorials/08-external-projects.md) |
 | Examine execution-step effects | [Simulation step](time-step-sensitivity.md) |
-| Exercise externally completed actions without ROS | [External actions](tutorials/06-ros2.md) |
+| Exercise externally completed actions without ROS | [External actions](external-actions.md) |
 
 These examples demonstrate the software. They do not reproduce the article's
 full numerical results. Automated checks and their scope are described in
@@ -29,8 +29,9 @@ parameter grids, documented seed protocols, newly executed tutorial reports and
 paper-style analysis scripts. Historical raw campaign archives are not bundled.
 It is maintained in its [own source repository](https://github.com/mfigat/rapn-ral-2026)
 for checkout testing; tagged archival releases remain pending.
-The ROS 2/Gazebo bridge is also outside this release and is not publicly provided
-with RAPN. The core package does not require either component.
+The demonstrated ROS 2/Nav2/Gazebo integration is intended for a separate
+`rapn-ros2` package, which is not yet publicly available. See
+[ROS 2 Integration](integrations/ros2.md). Core does not require those components.
 
 The [case study](article-case-study.md) describes the reported experiments,
 including E1–E5 and the complementary ROS 2/Gazebo checks. Availability of the

@@ -1,10 +1,13 @@
-name: Publish documentation (manual)
+name: Documentation
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: pages
+  group: docs-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
@@ -14,32 +17,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -e '.[docs]'
-      - name: Read Pages configuration
-        id: pages
-        uses: actions/configure-pages@v5
-      - name: Set the published URL
-        env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
-          REPOSITORY: ${{ github.repository }}
-        run: |
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          import yaml
-          path = Path('mkdocs.yml')
-          config = yaml.safe_load(path.read_text())
-          config.update(site_url=os.environ['SITE_URL'] + '/',
-                        repo_url='https://github.com/' + os.environ['REPOSITORY'],
-                        repo_name=os.environ['REPOSITORY'])
-          path.write_text(yaml.safe_dump(config, sort_keys=False))
-          PY
-      - run: mkdocs build --strict
+      - run: python -m pip install -r requirements-docs.txt
+      - run: python -m mkdocs build --strict
       - run: python scripts/validation/check_site.py
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload reviewed site for deployment
+        if: ${{ vars.RAPN_PAGES_ENABLED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        uses: actions/upload-pages-artifact@v4
         with:
           path: site
   deploy:
+    # Unset/false by default: neither pushes nor manual runs publish until enabled.
+    if: ${{ vars.RAPN_PAGES_ENABLED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -49,6 +37,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy reviewed documentation
+      - name: Read existing Pages configuration
+        uses: actions/configure-pages@v5
+      - name: Deploy after owner enablement
         id: deployment
         uses: actions/deploy-pages@v4

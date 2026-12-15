@@ -20,7 +20,7 @@ checks separately.
 - [ ] Complete [Monte Carlo](tutorials/04-monte-carlo.md) and
       [campaigns](tutorials/05-campaigns.md). Check counts, parameter columns,
       outcomes and aggregate summaries.
-- [ ] Run all three offline outcomes in [external actions](tutorials/06-ros2.md).
+- [ ] Run all three offline outcomes in [external actions](external-actions.md).
 - [ ] On a machine with Docker access, complete the [container examples](containers.md)
       and `bash scripts/validation/check_container.sh`.
 

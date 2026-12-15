@@ -34,17 +34,31 @@ can be used for testing with the repository's existing access permissions;
 follow the [companion tutorial](https://github.com/mfigat/rapn-ral-2026/blob/main/docs/tutorial.md).
 The full 58,000-run results, original E5 seed schedule, ROS 2/Gazebo checks and
 paired time-step experiments are not claimed as reproduced by this candidate.
+Its MkDocs research website is prepared at the planned address
+`https://mfigat.github.io/rapn-ral-2026/`; deployment remains disabled pending
+owner approval. Use the repository Markdown until that address is live.
 See [Zenodo preparation](zenodo.md) for archival coordination.
+
+## Related research: RSTM2
+
+RSTM2 addresses knowledge-driven robotic specification synthesis. Its
+structured conceptual model and executable specifications provide related
+research context for RAPN's architecture evaluation workflow. The methods are
+technically independent in the software provided here.
+
+See [the publications and research context](related-research.md) for the
+RSTM2 journal article, its open preprint and the RAPN software diagram.
 
 ## Repository responsibilities
 
 | Repository | Contents | Status |
 | --- | --- | --- |
 | `rapn-core` | General-purpose library, CLI, reusable examples, tutorials and tests | This release |
-| `rapn-research` | Ongoing research, experimental algorithms and unpublished prototypes | Private; not a runtime dependency |
 | `rapn-ral-2026` | Paper-specific models, campaigns and reproduction materials | Source checkout for testing; archival release pending |
 
-Live ROS 2/Gazebo integrations and other simulator bridges remain separate.
+The demonstrated ROS 2/Nav2/Gazebo integration is planned as **`rapn-ros2`**,
+which is not yet publicly available. See [ROS 2 Integration](integrations/ros2.md).
+Other simulator bridges remain separate.
 The core supports headless execution and an optional Pygame frontend.
 
 An external repository only needs an installed RAPN Core package and its own

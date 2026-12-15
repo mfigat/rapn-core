@@ -2,7 +2,7 @@ site_name: RAPN Core
 site_url: https://mfigat.github.io/rapn-core/
 repo_url: https://github.com/mfigat/rapn-core
 repo_name: mfigat/rapn-core
-site_description: Resource-Aware Petri Nets — model, execute and evaluate robotic architectures
+site_description: Resource-Aware Petri Nets - model, execute and evaluate robotic architectures
 strict: true
 theme:
   name: material
@@ -35,6 +35,7 @@ nav:
   - Home: index.md
   - Start:
       - Installation: installation.md
+      - Local documentation: pages.md
       - Docker: containers.md
       - First execution: getting-started.md
       - Learning paths: learning-paths.md
@@ -51,8 +52,9 @@ nav:
       - 3. Interactive scenes: tutorials/03-pygame-scene.md
       - 4. Monte Carlo: tutorials/04-monte-carlo.md
       - 5. Architecture campaigns: tutorials/05-campaigns.md
-      - 6. External actions: tutorials/06-ros2.md
       - External models and campaigns: tutorials/08-external-projects.md
+  - Integrations:
+      - ROS 2 Integration: integrations/ros2.md
   - User guide:
       - Concepts: concepts.md
       - Model format: model-format.md
@@ -67,8 +69,10 @@ nav:
       - Campaigns: campaigns.md
       - Model documentation: model-documentation.md
       - Python API: api.md
+      - External actions: external-actions.md
   - Research Applications and Case Studies:
       - Publications and repositories: research-applications.md
+      - Related research: related-research.md
       - Research context: research.md
       - Case study: article-case-study.md
       - Release scope and reproducibility: reproducibility.md

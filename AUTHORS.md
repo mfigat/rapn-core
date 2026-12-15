@@ -6,6 +6,10 @@
 maintainer of RAPN Core, responsible for its software architecture,
 implementation and continued development.
 
+Affiliation: Warsaw University of Technology.
+ORCID: [0000-0002-1898-0540](https://orcid.org/0000-0002-1898-0540).
+See the [verified metadata sources](docs/citation.md#creator-metadata).
+
 ## Associated research paper
 
 The paper *Resource-Aware Petri Nets for Robotic Architecture Evaluation*

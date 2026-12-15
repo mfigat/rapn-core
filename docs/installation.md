@@ -67,8 +67,16 @@ sudo apt install graphviz ffmpeg
 ```
 
 Pygame interactive sessions require a display. Tests can use SDL's dummy driver.
-[Tutorial 6](tutorials/06-ros2.md) demonstrates external actions without middleware.
-The live ROS 2/Gazebo integration is outside this release.
+[External actions](external-actions.md) demonstrates external actions without middleware.
+ROS 2, Nav2 and Gazebo are not dependencies. The demonstrated research integration
+is intended for the separate, not-yet-public `rapn-ros2` package; see
+[ROS 2 Integration](integrations/ros2.md).
+
+## Read the documentation locally
+
+Follow [the local preview tutorial](pages.md#build-and-preview-locally) to open
+this documentation in your browser. It uses a separate environment and does
+not require installing RAPN, running experiments or enabling GitHub Pages.
 
 ## Check which RAPN is imported
 

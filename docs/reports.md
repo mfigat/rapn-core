@@ -34,8 +34,8 @@ want to inspect resources, counters, state variables, or error places.
 
 Places both views together:
 
-- **top** — transition timeline;
-- **bottom** — marking evolution.
+- **top** - transition timeline;
+- **bottom** - marking evolution.
 
 This is usually the most convenient single file to inspect after a headless run.
 
@@ -56,18 +56,18 @@ A different kind of report is the **Graphviz drawing** of the RAPN model. This
 is useful when you want to document the network structure rather than execution.
 
 <div class="image-grid" markdown="1">
-  <figure markdown="1">
+<figure markdown="1">
 
 ![Minimal model drawing](assets/minimal_net_initial.svg)
 
-    <figcaption>Example structural drawing of a minimal RAPN model.</figcaption>
-  </figure>
-  <figure markdown="1">
+<figcaption>Example structural drawing of a minimal RAPN model.</figcaption>
+</figure>
+<figure markdown="1">
 
 ![Resource model drawing](assets/resources_net_initial.svg)
 
-    <figcaption>Example structural drawing of a resource-aware model.</figcaption>
-  </figure>
+<figcaption>Example structural drawing of a resource-aware model.</figcaption>
+</figure>
 </div>
 
 See [Graphviz visualization](visualization.md) for commands.
@@ -92,24 +92,24 @@ results/
 ### Example plots
 
 <div class="report-grid" markdown="1">
-  <figure markdown="1">
+<figure markdown="1">
 
 ![Monte Carlo status counts plot](assets/status_counts.png)
 
-    <figcaption><strong>Status counts.</strong> A compact overview of how often the scenario ended in success, failure, or timeout.</figcaption>
-  </figure>
-  <figure markdown="1">
+<figcaption><strong>Status counts.</strong> A compact overview of how often the scenario ended in success, failure, or timeout.</figcaption>
+</figure>
+<figure markdown="1">
 
 ![Monte Carlo final time histogram](assets/final_time_histogram.png)
 
-    <figcaption><strong>Final-time histogram.</strong> Useful for understanding the spread of completion times across repeated runs.</figcaption>
-  </figure>
-  <figure markdown="1">
+<figcaption><strong>Final-time histogram.</strong> Useful for understanding the spread of completion times across repeated runs.</figcaption>
+</figure>
+<figure markdown="1">
 
 ![Success rate by parameter plot](assets/success_rate_by_t1_duration.png)
 
-    <figcaption><strong>Parameter effect.</strong> Example of a plot showing how one varied parameter affects success rate.</figcaption>
-  </figure>
+<figcaption><strong>Parameter effect.</strong> Example of a plot showing how one varied parameter affects success rate.</figcaption>
+</figure>
 </div>
 
 ## 5. Campaign outputs

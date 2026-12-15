@@ -1,4 +1,4 @@
-# Tutorial 3 — connect a RAPN model to Pygame
+# Tutorial 3 - connect a RAPN model to Pygame
 
 The Pygame client is a **graphical interpreter of RAPN state**: the RAPN model
 remains the source of execution semantics, while the scene file maps marking
@@ -34,7 +34,7 @@ model: net.yaml
 
 The model path is resolved relative to the scene file.
 
-## 3. Simple example — a robot moving to a target
+## 3. Simple example - a robot moving to a target
 
 A working example is:
 
@@ -228,7 +228,7 @@ controls:
 Available control actions in the current adapter are `set`, `toggle`,
 `increment`, `decrement`, `step`, and `reset`.
 
-## 4. Main tutorial example — mass–spring–damper
+## 4. Main tutorial example - mass–spring–damper
 
 The recommended example for learning how RAPN and Pygame fit together is:
 
@@ -340,15 +340,15 @@ RAPN state drives the visualization, while selected GUI controls modify RAPN
 state and let the user immediately inspect the resulting behavior.
 
 <div class="image-grid" markdown="1">
-  <figure markdown="1">
+<figure markdown="1">
 
 ![Mass-spring-damper RAPN drawing](../assets/msd_net_initial.svg)
 
-    <figcaption>RAPN network used by the mass–spring–damper Pygame example.</figcaption>
-  </figure>
+<figcaption>RAPN network used by the mass–spring–damper Pygame example.</figcaption>
+</figure>
 </div>
 
-## 5. More advanced example — single inverted pendulum supervisor
+## 5. More advanced example - single inverted pendulum supervisor
 
 After the mass–spring–damper example, try:
 
@@ -427,14 +427,17 @@ The full GUI can then be checked manually with:
 
 For teaching and documentation, use the examples in this order:
 
-1. `examples/pygame/01_robot_scene` — direct state-to-object mapping;
-2. `examples/pygame/02_mass_spring_damper` — main tutorial for continuous state and interactive parameters;
-3. `examples/pygame/03_inverted_single_pendulum_supervisor` — hybrid supervisory example.
+1. `examples/pygame/01_robot_scene` - direct state-to-object mapping;
+2. `examples/pygame/02_mass_spring_damper` - main tutorial for continuous state and interactive parameters;
+3. `examples/pygame/03_inverted_single_pendulum_supervisor` - hybrid supervisory example.
 
 The double-pendulum example remains available in the repository for further
 experimentation, but it is intentionally not part of the primary tutorial path.
 
 <div class="nav-buttons" markdown="1">
-[Previous: headless configuration](02-headless-config.md){ .rapn-button .secondary }
-[Next: Monte Carlo configuration](04-monte-carlo.md){ .rapn-button }
+
+[Previous: headless configuration](02-headless-config.md)
+
+[Next: Monte Carlo configuration](04-monte-carlo.md)
+
 </div>

@@ -1,4 +1,4 @@
-# Tutorial 1 — define a RAPN model
+# Tutorial 1 - define a RAPN model
 
 This tutorial builds a RAPN model directly in YAML. It starts from the smallest
 useful net and then adds timing, resources, guards, uncertainty, executable
@@ -256,9 +256,9 @@ transitions:
 
 Available policies are:
 
-- `priority` — higher priority is considered first;
-- `random` — uniform random selection among candidates;
-- `priority_prob` — probabilistic selection weighted by transition priority.
+- `priority` - higher priority is considered first;
+- `random` - uniform random selection among candidates;
+- `priority_prob` - probabilistic selection weighted by transition priority.
 
 ## 10. Executable action updates
 
@@ -385,15 +385,15 @@ transitions:
 
 This one transition already combines task state, a continuous resource,
 execution time, a guard, reliability, failure propagation, and an executable
-state update—the combination that makes RAPN useful for architecture-level
+state update - the combination that makes RAPN useful for architecture-level
 simulation.
 
 ## 14. Where to go next
 
-- [Tutorial 2 — headless run configuration](02-headless-config.md)
-- [Tutorial 3 — Pygame scene configuration](03-pygame-scene.md)
-- [Tutorial 4 — Monte Carlo configuration](04-monte-carlo.md)
-- [Tutorial 5 — experiment campaigns](05-campaigns.md)
+- [Tutorial 2 - headless run configuration](02-headless-config.md)
+- [Tutorial 3 - Pygame scene configuration](03-pygame-scene.md)
+- [Tutorial 4 - Monte Carlo configuration](04-monte-carlo.md)
+- [Tutorial 5 - experiment campaigns](05-campaigns.md)
 - [Built-in templates](../templates.md) for the five progressive example families
 
 ## Model drawing example
@@ -405,21 +405,24 @@ rapn-draw net.yaml --detail-level full
 ```
 
 <div class="image-grid" markdown="1">
-  <figure markdown="1">
+<figure markdown="1">
 
 ![Minimal RAPN drawing](../assets/minimal_net_initial.svg)
 
-    <figcaption>A minimal RAPN model rendered by <code>rapn-draw</code>.</figcaption>
-  </figure>
-  <figure markdown="1">
+<figcaption>A minimal RAPN model rendered by <code>rapn-draw</code>.</figcaption>
+</figure>
+<figure markdown="1">
 
 ![Resource-aware RAPN drawing](../assets/resources_net_initial.svg)
 
-    <figcaption>A slightly richer model showing how RAPN structure can be documented visually.</figcaption>
-  </figure>
+<figcaption>A slightly richer model showing how RAPN structure can be documented visually.</figcaption>
+</figure>
 </div>
 
 <div class="nav-buttons" markdown="1">
-[Tutorial roadmap](00-roadmap.md){ .rapn-button .secondary }
-[Next: headless configuration](02-headless-config.md){ .rapn-button }
+
+[Tutorial roadmap](00-roadmap.md)
+
+[Next: headless configuration](02-headless-config.md)
+
 </div>

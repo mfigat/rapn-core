@@ -1,27 +1,25 @@
 # RAPN Core: Resource-Aware Petri Nets
 
-Executable models of robotic tasks, resources and uncertainty.
+[![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-blue)](CHANGELOG.md)
+[![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
+[![Validate](https://github.com/mfigat/rapn-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mfigat/rapn-core/actions/workflows/ci.yml)
+[![IEEE RA-L paper](https://img.shields.io/badge/IEEE_RA--L-paper-00629B)](https://doi.org/10.1109/LRA.2026.3754631)
 
-RAPN Core (`rapn-core`) is a Python framework that combines Petri-net task structure with timed actions,
-real-valued state, resource flows, guards, inhibitors and stochastic outcomes.
-It provides headless simulation, interactive Pygame scenes and Monte Carlo analysis.
+A Python framework for **resource-aware Petri nets**, executable robotic tasks,
+stochastic simulation and architecture evaluation. Combine timed actions,
+real-valued resources and uncertain outcomes; run models headlessly, inspect
+Pygame scenes or compare architectures with Monte Carlo campaigns.
 
-Version **0.2.0** provides a standalone, general-purpose implementation of RAPN.
-The Python import namespace and CLI remain `rapn`. Its API may change in future releases.
+[Documentation](docs/index.md) | [Quick Start](docs/getting-started.md) |
+[Tutorials](docs/tutorials/00-roadmap.md) | [Research Paper](https://doi.org/10.1109/LRA.2026.3754631) |
+[Citation](docs/citation.md) | [Related Research](docs/related-research.md)
 
-- [Documentation source and local preview](docs/installation.md)
-- [Get started](docs/getting-started.md)
-- [Tutorials](docs/tutorials/00-roadmap.md)
-- [Quick developer and collaborator checks](docs/developer-testing.md)
-- [Test the checkout on your laptop and in Docker](docs/local-testing.md)
-- [Model reference](docs/model-format.md)
-- [Research Applications and Case Studies](docs/research-applications.md)
-- [External models and campaigns, step by step](docs/tutorials/08-external-projects.md)
+![A minimal executable RAPN model with task and resource places](docs/assets/minimal_overview.svg)
 
-To test both repositories on another computer, follow the companion's
-[source-checkout installation tutorial](https://github.com/mfigat/rapn-ral-2026/blob/main/docs/tutorial.md).
-It uses Python 3.12 and records the exact core commit, without requiring a
-release tag. Access follows each repository's existing GitHub permissions.
+**Release candidate: 0.2.0.** The import namespace and CLI are `rapn`.
+The API may change in future releases. The CI badge reports the default branch;
+local checks and a prepared workflow do not establish that a candidate passed remote CI.
 
 ## Start in a few commands
 
@@ -67,68 +65,60 @@ question-driven method for evaluating robotic architectures before controller
 implementation, using resource-aware models, stochastic simulation and Monte Carlo
 comparisons. See [research applications](docs/research-applications.md) for the case study.
 
+## Related research
+
+The related RSTM2 methodology addresses knowledge-driven robotic specification
+synthesis, while RAPN focuses on resource-aware executable models and quantitative
+architecture evaluation. The methods are complementary; RAPN Core does not require
+RSTM2 or provide an integrated RSTM2-to-RAPN workflow.
+
+M. Figat, R. M. Mackey, and M. D. Ingham,
+*[A Methodology for Robotic Specification Synthesis](https://doi.org/10.1109/LRA.2026.3754636)*,
+IEEE Robotics and Automation Letters, 12(1), 646-653, January 2027.
+An [earlier preprint](https://arxiv.org/abs/2602.05456) uses a different title.
+See [related research](docs/related-research.md) for publication details.
+
+<details markdown="1">
+<summary>Research context and RAPN software</summary>
+
+![RSTM2 and RAPN are complementary methods; only RAPN connects to Core, the companion and planned ROS 2 integration](docs/assets/research-context.svg)
+
+</details>
+
 ## Release scope
 
 This repository includes the RAPN library, examples, tutorials and tests.
 Installation and the documented core workflows require no private repositories.
-The [external-action tutorial](docs/tutorials/06-ros2.md) also runs without ROS.
+The [external-action tutorial](docs/external-actions.md) also runs without ROS.
 
 | Repository | Role | Availability |
 | --- | --- | --- |
 | `rapn-core` | General framework, examples, tutorials and tests | This repository |
-| `rapn-research` | Ongoing research, prototypes and unpublished work | Private; not required by the core |
 | [rapn-ral-2026](https://github.com/mfigat/rapn-ral-2026) | RA-L mission models, campaigns and reproduction materials | Source checkout for testing; archival release pending |
 
-ROS 2, Gazebo and MuJoCo integrations are outside this release. Pygame is the
-optional interactive frontend. See [paper reproducibility and availability](docs/reproducibility.md).
+RAPN Core requires no ROS 2, Nav2 or Gazebo. Their integration was demonstrated
+in the RA-L research and is intended for a separate **`rapn-ros2`** package,
+which is not yet publicly available. See [ROS 2 Integration](docs/integrations/ros2.md).
+Pygame is the optional interactive frontend; MuJoCo is outside this release.
+See [paper reproducibility and availability](docs/reproducibility.md).
 
-## Create an independent campaign project
+## Documentation and development
 
-After installing this checkout, run from its root:
-
-```bash
-python scripts/models/create_campaign_project.py ../my-rapn-study
-cd ../my-rapn-study
-rapn --config run.yaml
-rapn-mc --config mc.yaml
-rapn-campaign --config campaign.yaml
-```
-
-The generator copies the existing architecture-comparison example into a new
-directory, including configurations, model documentation and a step-by-step README.
-It refuses to overwrite an existing path. The [external-project tutorial](docs/tutorials/08-external-projects.md)
-explains installation, result interpretation and optional plots.
-
-## Docker
-
-An optional [Dockerfile](Dockerfile) packages headless execution and Monte Carlo
-analysis. See [container usage and validation status](docs/containers.md).
-
-## Documentation website
-
-The entire site is generated from `docs/*.md` using MkDocs Material.
+Build and browse the [documentation locally](docs/pages.md#build-and-preview-locally),
+follow the [developer checks](docs/developer-testing.md), or create an
+[independent campaign project](docs/tutorials/08-external-projects.md).
+[Docker instructions](docs/containers.md) cover the optional headless image.
+The prepared Pages workflow requires owner enablement before deployment.
 
 ```bash
-python -m pip install -e '.[docs]'
-mkdocs serve
-# Or generate static HTML in site/:
-mkdocs build --strict
-```
-
-Open the local address printed by MkDocs. A manual GitHub Pages workflow is
-provided; it only deploys when explicitly dispatched. [Publishing instructions](docs/release.md)
-also cover GitHub and Zenodo metadata. No deployment is needed for local use.
-
-## Development
-
-```bash
-python -m pip install -e '.[dev,viz,pygame,docs]'
+python -m pip install -e '.[dev,viz,pygame,docs]' -r requirements-validation.txt
+python scripts/validation/check_metadata.py
 bash scripts/validation/check_release.sh
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [the development guide](docs/development.md).
-Models contain executable expressions and must come from a trusted source;
-see [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Models contain executable expressions
+and actions and must come from a trusted source; RAPN is not a sandbox.
+See [SECURITY.md](SECURITY.md).
 
 ## Citation and credits
 

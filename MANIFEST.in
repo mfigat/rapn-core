@@ -1,5 +1,5 @@
 include LICENSE AUTHORS.md CITATION.cff CITATION.bib CHANGELOG.md CONTRIBUTING.md SECURITY.md mkdocs.yml Dockerfile .dockerignore
-include .gitignore .gitattributes .zenodo.json
+include .gitignore .gitattributes .zenodo.json requirements-docs.txt requirements-validation.txt
 recursive-include .github *.yml *.md
 recursive-include src/rapn/templates *.yaml *.md
 recursive-include examples *.yaml *.py *.md

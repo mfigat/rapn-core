@@ -21,4 +21,4 @@ All three outcomes release the reservation and leave no active execution.
 leaves the action waiting for an external result. Use `offline.py` to provide it.
 `bindings.yaml` illustrates a future ROS action mapping. It is not executed by
 this driver, and the separate ROS bridge is not part of this public release.
-See [Tutorial 6](../../docs/tutorials/06-ros2.md) for the execution contract.
+See [External actions](../../docs/external-actions.md) for the execution contract.

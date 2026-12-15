@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.2.0 — first public release candidate
+## 0.2.0 - first public release candidate
+
+- Added verified creator ORCID/affiliation, software citation templates and metadata validation.
+- Added related RAPN/RSTM2 context, an accessible SVG and concise README navigation.
+
+- Fixed figure captions and tutorial navigation rendered as source text; added rendered-HTML regression checks.
+- Moved ROS 2 availability to Integrations and retained middleware-independent external actions in the user guide.
+- Prepared gated automatic documentation deployment, disabled until owner enablement.
 
 - Added `rapn-mc --workers` to override YAML with a positive count, `auto`, or `auto-N`; container validation now checks execution on two workers.
 
@@ -14,7 +21,7 @@
 - Prepared a clean public-release candidate without the private Git history or generated archives.
 - Added a MkDocs Material website, tutorials and a self-contained offline external-action example.
 - Defined the core-only release scope; full paper experiments and live ROS integration remain separate.
-- Added manual GitHub Pages publication and Zenodo release guidance using CITATION.cff.
+- Added GitHub Pages publication and Zenodo release guidance using CITATION.cff.
 - Added rendered-site link/asset validation; private provenance and companion checks remain local.
 - Included documentation, examples and validation tools in source distributions.
 - Kept execution algorithms unchanged; normalized formatting and import ordering to pass Ruff.

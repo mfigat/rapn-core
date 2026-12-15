@@ -15,13 +15,27 @@ class Page(HTMLParser):
         super().__init__()
         self.links = []
         self.ids = set()
+        self.render_errors = set()
+        self.pre_depth = 0
 
     def handle_starttag(self, tag, attrs):
+        if tag == "pre":
+            self.pre_depth += 1
         for key, value in attrs:
             if key in ("href", "src") and value:
                 self.links.append(value)
             if key == "id" and value:
                 self.ids.add(value)
+
+    def handle_endtag(self, tag):
+        if tag == "pre":
+            self.pre_depth = max(0, self.pre_depth - 1)
+
+    def handle_data(self, data):
+        if self.pre_depth and "<figcaption" in data:
+            self.render_errors.add("figure caption rendered as a code block")
+        if not self.pre_depth and "](" in data and ".rapn-button" in data:
+            self.render_errors.add("navigation button rendered as raw Markdown")
 
 
 def check_site(root: Path, site_url: str = "") -> list[str]:
@@ -34,6 +48,7 @@ def check_site(root: Path, site_url: str = "") -> list[str]:
         pages[path.resolve()] = page
     errors = []
     for path, page in pages.items():
+        errors.extend(f"{path.relative_to(root)}: {message}" for message in page.render_errors)
         for link in page.links:
             url = urlsplit(link)
             if url.scheme or url.netloc:

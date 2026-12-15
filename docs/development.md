@@ -70,7 +70,8 @@ The check downloads dependencies from the configured pip index.
 3.13, clean wheel/sdist installations and a separate Docker build/run check.
 The validation workflow runs on pushes and pull requests; inspect the current
 [GitHub Actions results](https://github.com/mfigat/rapn-core/actions) for the
-commit you are testing. The Pages workflow publishes only when manually dispatched.
+commit you are testing. The [Pages workflow](pages.md) builds automatically; publication is gated by
+the owner-controlled `RAPN_PAGES_ENABLED` variable, unset/false by default.
 
 ## Remaining verification
 

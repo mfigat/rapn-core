@@ -1,4 +1,4 @@
-# Tutorial 5 — define a multi-scenario experiment campaign
+# Tutorial 5 - define a multi-scenario experiment campaign
 
 A **campaign** is the layer above a single Monte Carlo configuration. It runs
 multiple RAPN scenarios/architectures under a common evaluation protocol and
@@ -232,6 +232,9 @@ The archive is not included in this release. See [release scope](../reproducibil
 and the [article case study](../article-case-study.md) for the S1–S15 / E1–E5 overview.
 
 <div class="nav-buttons" markdown="1">
-[Previous: Monte Carlo configuration](04-monte-carlo.md){ .rapn-button .secondary }
-[Then read: generated reports and outputs](../reports.md){ .rapn-button }
+
+[Previous: Monte Carlo configuration](04-monte-carlo.md)
+
+[Then read: generated reports and outputs](../reports.md)
+
 </div>

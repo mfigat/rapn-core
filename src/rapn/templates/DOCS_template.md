@@ -29,15 +29,15 @@ html:
 
 ### Trace settings
 
-- `trace_detail: compact` — recommended for long runs; samples step state,
+- `trace_detail: compact` - recommended for long runs; samples step state,
   omits transition execution markings, and disables blocked-transition logs.
-- `trace_detail: full` — records every step, execution markings, and blocked
+- `trace_detail: full` - records every step, execution markings, and blocked
   transitions; useful for short debugging runs.
-- `step_log_interval` — optional explicit state-sampling interval.
-- `record_execution_markings` — include initial/final markings with transition events.
-- `record_blocked_transitions` — collect detailed blocked-transition diagnostics.
-- `record_failed_transitions` — collect probabilistic failure diagnostics.
-- `save_trace_json` — duplicate the CSV trace in a single JSON file; off by default.
+- `step_log_interval` - optional explicit state-sampling interval.
+- `record_execution_markings` - include initial/final markings with transition events.
+- `record_blocked_transitions` - collect detailed blocked-transition diagnostics.
+- `record_failed_transitions` - collect probabilistic failure diagnostics.
+- `save_trace_json` - duplicate the CSV trace in a single JSON file; off by default.
 
 ## RAPN model structure
 

@@ -38,11 +38,11 @@ well as probabilities associated with transition activation and completion.
 
 The manuscript defines execution in three conceptual phases:
 
-1. **evaluate enabled/fireable transitions** — normal inputs, guards, inhibitors,
+1. **evaluate enabled/fireable transitions** - normal inputs, guards, inhibitors,
    resource limits, and reservations are checked;
-2. **select and activate transitions** — compatible transitions are chosen using
+2. **select and activate transitions** - compatible transitions are chosen using
    the selected policy and successful starts consume required inputs;
-3. **execute/evaluate active transitions** — resources and action state evolve,
+3. **execute/evaluate active transitions** - resources and action state evolve,
    residual time decreases, and transitions complete, fail, or are aborted.
 
 The implementation in `src/rapn/core/timed_petri_net.py` is the executable engine
@@ -51,8 +51,8 @@ for these semantics.
 ## Why RAPN is aimed at architecture evaluation
 
 The research workflow uses a common executable model to vary architectural
-choices—such as power source, subsystem reliability, operational policy,
-resource capacity, or number of robots—and then compares mission-level outcomes.
+choices - such as power source, subsystem reliability, operational policy,
+resource capacity, or number of robots - and then compares mission-level outcomes.
 The software therefore treats tracing, interactive observation, and Monte Carlo
 analysis as complementary views of the same RAPN model rather than separate
 modeling languages.

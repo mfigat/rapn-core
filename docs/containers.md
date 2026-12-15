@@ -95,7 +95,7 @@ docker run --rm --network none --user "$(id -u):$(id -g)" \
 
 Pygame, HTML/plot generation, ROS 2 and Gazebo require additional dependencies
 and are outside this image. Use `.[viz]` or `.[pygame]` in a Python environment
-for these features. A simulator image should be maintained with `rapn_ros2` so
+for these features. A simulator image should be maintained with the future `rapn-ros2` package so
 its ROS distribution, middleware, simulator and bridge can be versioned together.
 
 For an archived experiment, record the image digest, RAPN version, model inputs

@@ -26,12 +26,14 @@ rapn examples/headless/01_minimal/net.yaml --steps 5 --no-save-html-analysis
 ```
 
 The minimal model finishes with `Ready=0` and `Done=1`.
-See the [installation guide](https://mfigat.github.io/rapn-core/installation/)
-and [tutorials](https://mfigat.github.io/rapn-core/tutorials/00-roadmap/).
+See the [installation guide](https://github.com/mfigat/rapn-core/blob/main/docs/installation.md)
+and [tutorials](https://github.com/mfigat/rapn-core/blob/main/docs/tutorials/00-roadmap.md).
 
 ## Scope
 
 The full paper experiment archive and live ROS 2/Gazebo bridge are not included.
+The demonstrated ROS 2/Nav2/Gazebo integration is intended for `rapn-ros2`,
+a separate package which is not yet publicly available.
 The paper companion `rapn-ral-2026` is prepared locally as a separate, unpublished candidate. The distribution name
 is `rapn-core`; the `rapn` import namespace and existing CLI commands are preserved.
 These examples demonstrate software execution, not complete reproduction of the

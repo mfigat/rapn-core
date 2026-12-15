@@ -14,8 +14,8 @@ The example demonstrates a pipeline-like logistics process with shared resources
 
 The system contains two transport stages:
 
-1. Source -> Hangar, performed by robots `A1` and `A2`.
-2. Hangar -> Construction site, performed by robot `B`.
+1. Source to Hangar, performed by robots `A1` and `A2`.
+2. Hangar to Construction site, performed by robot `B`.
 
 When `B` delivers a block to the construction site:
 
@@ -91,7 +91,7 @@ rapn-draw main.yaml --steps 100
 - Shared resource arbitration through a single charger
 - Battery-aware robot behavior
 - Waiting for a shared resource to become available
-- Pipeline logistics: Source -> Hangar -> Construction
+- Pipeline logistics: Source to Hangar to Construction
 - Continuous replenishment of source blocks
 
 ## Possible Extensions

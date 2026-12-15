@@ -5,7 +5,7 @@ hide:
 ---
 
 <div class="rapn-hero" markdown="1">
-<p class="rapn-eyebrow">RAPN Core · v0.2.0</p>
+<p class="rapn-eyebrow">RAPN Core / v0.2.0</p>
 
 # Resource-Aware Petri Nets
 
@@ -106,5 +106,7 @@ materials that are not publicly provided with this release.
 - [Publications and companion materials](research-applications.md)
 - [Run an independent campaign project](tutorials/08-external-projects.md)
 - [Release scope and paper reproducibility](reproducibility.md)
-- [External-action example without ROS](tutorials/06-ros2.md)
+- [External-action example without ROS](external-actions.md)
+- [ROS 2 Integration and the planned rapn-ros2 package](integrations/ros2.md)
+- [Related research: RSTM2 and RAPN](related-research.md)
 - [Cite the formalism and software](citation.md)

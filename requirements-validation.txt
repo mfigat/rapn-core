@@ -1,0 +1,2 @@
+# Validation tools only; not required to run RAPN.
+cffconvert==2.0.0

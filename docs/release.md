@@ -28,25 +28,28 @@ Do not copy private Git history. Local environments, results, packaged snapshots
 and maintainer notes in `release/local/` are excluded from the public source.
 Review `git status --short` and the built archives before committing.
 
-## 2. Create the public GitHub repository
+## 2. Review the existing GitHub repository
 
 The intended repository is [mfigat/rapn-core](https://github.com/mfigat/rapn-core).
-Keep its history separate from the private `rapn-research` repository.
+Keep its history separate from the private research repository.
+Use the description and topics in [Repository About settings](#repository-about-settings).
 
 The owner has already created the destination repository. Review its contents and visibility before publication; do not generate a competing README or license.
-Review the selected local files and initial commit before pushing. The validation
+Review the selected local files and existing public-candidate history before pushing. The validation
 workflow runs on pushes and pull requests; wait for its result before the first
 release. Local checks do not establish that remote CI passed.
 
 ## 3. Publish the documentation
 
-Set **Settings / Pages / Source / GitHub Actions**. Run the workflow
-**Publish documentation (manual)** after reviewing the source version to publish.
-It is not triggered automatically by a push. The intended site is
-[RAPN Core documentation](https://mfigat.github.io/rapn-core/).
+Follow [the documentation website guide](pages.md). The **Documentation**
+workflow builds on pushes and pull requests but cannot deploy unless the owner
+sets `RAPN_PAGES_ENABLED=true`. After explicit approval, choose GitHub Actions
+in Pages settings, enable the variable and run the workflow on `main`.
+Later `main` updates deploy automatically while the gate is enabled.
 
-Inspect the public site, search, images, code blocks and links under the `/rapn-core/`
-prefix. The workflow derives the actual Pages URL from GitHub configuration.
+The intended URL is `https://mfigat.github.io/rapn-core/`. Verify it after
+deployment before advertising a live link. Check captions, navigation, search,
+images and code examples under the `/rapn-core/` prefix.
 
 ## 4. Enable Zenodo before creating the release
 
@@ -80,3 +83,32 @@ See [Zenodo DOI versioning](https://zenodo.org/help/versioning).
 
 A later `rapn-ral-2026` release should have a separate archive and identify
 the exact RAPN version it uses. It is not required for this core software release.
+
+## DOI badge after archival
+
+After Zenodo assigns the concept DOI, replace `CORE_CONCEPT_DOI` in the following
+Markdown with that actual identifier, then add it to the README on the development
+branch. This is a template, not an assigned DOI:
+
+```markdown
+[![DOI](https://zenodo.org/badge/DOI/CORE_CONCEPT_DOI.svg)](https://doi.org/CORE_CONCEPT_DOI)
+```
+
+Use the **version DOI** in scientific citations and in the companion's dependency
+metadata. The concept badge is for discovering all versions; it does not identify
+the version used in an experiment. Do not move an archived release tag to add
+a badge.
+
+
+## Repository About settings
+
+On the repository's **Code** page, select the gear next to **About**. Save the
+description and topics below. Leave **Website** empty until the Pages address
+has been deployed and verified; then copy the actual URL from **Settings / Pages**.
+Do not advertise a planned address as a live website.
+
+Description: **A Python framework for resource-aware Petri nets, executable robotic task models, stochastic simulation, and robotic architecture evaluation.**
+
+Topics: `robotics`, `petri-nets`, `resource-aware-petri-nets`, `formal-methods`,
+`robotic-architecture`, `simulation`, `monte-carlo`, `python`, `research-software`,
+`model-based-engineering`, `autonomous-systems`.

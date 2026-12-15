@@ -5,7 +5,9 @@
   "description": "General-purpose RAPN modeling, execution, Monte Carlo evaluation and reporting.",
   "creators": [
     {
-      "name": "Figat, Maksym"
+      "name": "Figat, Maksym",
+      "orcid": "0000-0002-1898-0540",
+      "affiliation": "Warsaw University of Technology"
     }
   ],
   "access_right": "open",

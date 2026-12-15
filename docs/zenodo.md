@@ -4,7 +4,8 @@ RAPN Core **v0.2.0** is prepared as an independent **Software** archive titled
 **RAPN Core: A Python Framework for Resource-Aware Petri Nets**. Its creator is
 Maksym Figat, its license is MIT, and its related article is
 [10.1109/LRA.2026.3754631](https://doi.org/10.1109/LRA.2026.3754631).
-No unverified affiliation, ORCID or funding information is supplied.
+Verified ORCID and affiliation are included; see [metadata sources](citation.md#creator-metadata).
+No funding is attributed to the software without confirming its applicability.
 
 The root `.zenodo.json` is the metadata source for GitHub archiving. Keep it
 consistent with `CITATION.cff`; JSON takes precedence when both files exist,

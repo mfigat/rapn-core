@@ -1,4 +1,4 @@
-# Tutorial 4 — configure Monte Carlo analysis
+# Tutorial 4 - configure Monte Carlo analysis
 
 Monte Carlo analysis repeatedly executes a RAPN model while varying design,
 reliability, resource, timing, or environment parameters. In the RAPN research
@@ -43,9 +43,9 @@ rapn-mc --config mc.yaml
 
 It helps to distinguish:
 
-1. **one RAPN execution** — one simulator trajectory;
-2. **one parameter set** — one sampled/grid combination;
-3. **`runs` repetitions** — repeated stochastic executions for that parameter set.
+1. **one RAPN execution** - one simulator trajectory;
+2. **one parameter set** - one sampled/grid combination;
+3. **`runs` repetitions** - repeated stochastic executions for that parameter set.
 
 For a grid with 3 speed values and 2 reliability values, `runs: 10` means:
 
@@ -325,7 +325,7 @@ One-command demo:
 ./scripts/demo/run_monte_carlo_demo.sh
 ```
 
-For multiple architectures/scenarios, continue to [Tutorial 5 — campaigns](05-campaigns.md).
+For multiple architectures/scenarios, continue to [Tutorial 5 - campaigns](05-campaigns.md).
 
 ## Typical outputs
 
@@ -333,21 +333,24 @@ Monte Carlo execution usually produces summary tables and plots. Examples are
 shown on [Generated reports and outputs](../reports.md).
 
 <div class="report-grid" markdown="1">
-  <figure markdown="1">
+<figure markdown="1">
 
 ![Status counts plot](../assets/status_counts.png)
 
-    <figcaption>Status counts from a generated Monte Carlo report.</figcaption>
-  </figure>
-  <figure markdown="1">
+<figcaption>Status counts from a generated Monte Carlo report.</figcaption>
+</figure>
+<figure markdown="1">
 
 ![Success rate by duration plot](../assets/success_rate_by_t1_duration.png)
 
-    <figcaption>Example parameter-effect plot from a generated Monte Carlo report.</figcaption>
-  </figure>
+<figcaption>Example parameter-effect plot from a generated Monte Carlo report.</figcaption>
+</figure>
 </div>
 
 <div class="nav-buttons" markdown="1">
-[Previous: Pygame scene configuration](03-pygame-scene.md){ .rapn-button .secondary }
-[Next: multi-scenario campaigns](05-campaigns.md){ .rapn-button }
+
+[Previous: Pygame scene configuration](03-pygame-scene.md)
+
+[Next: multi-scenario campaigns](05-campaigns.md)
+
 </div>

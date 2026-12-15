@@ -130,7 +130,7 @@ Read [your first execution](getting-started.md), then use the
 | Interactive visualization | [3. Pygame](tutorials/03-pygame-scene.md) | Real window, run/pause, stepping, reset and configured controls |
 | Monte Carlo | [4. Monte Carlo](tutorials/04-monte-carlo.md) | Per-run outcomes, statistics, seeds and worker metadata |
 | Architecture comparisons | [5. Campaigns](tutorials/05-campaigns.md) | Scenario reports and campaign summary |
-| External actions | [6. Offline external actions](tutorials/06-ros2.md) | Completion, failure and timeout; no ROS installation needed |
+| External actions | [Offline external actions](external-actions.md) | Completion, failure and timeout; no ROS installation needed |
 | Resource dynamics | [Battery tutorial](tutorials/07-battery-cycle.md) | Drive/recharge phases, variable rates and modular models |
 | Independent research projects | [External models and campaigns](tutorials/08-external-projects.md) | Generated project and its single-run, MC and campaign workflow |
 

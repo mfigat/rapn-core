@@ -1,4 +1,4 @@
-# Tutorial 2 — configure a headless RAPN run
+# Tutorial 2 - configure a headless RAPN run
 
 Headless execution is the simplest way to validate a RAPN model, inspect one
 execution, generate traces, and automate model checks. In the research workflow
@@ -143,8 +143,8 @@ output:
 
 `trace_mode` may be:
 
-- `latest` — stable directory name, convenient during development;
-- `timestamped` — preserve outputs from multiple runs.
+- `latest` - stable directory name, convenient during development;
+- `timestamped` - preserve outputs from multiple runs.
 
 For `net.yaml`, `latest` typically creates:
 
@@ -248,13 +248,16 @@ budget. See [Trace and scalability](../tracing.md).
 If visualization dependencies are installed and `save_html_analysis: true` is
 enabled, open the generated HTML outputs (the minimal configuration only saves CSV traces):
 
-- `timeline.html` — transition execution over time;
-- `marking.html` — marking evolution over time;
-- `combined.html` — both in a single view.
+- `timeline.html` - transition execution over time;
+- `marking.html` - marking evolution over time;
+- `combined.html` - both in a single view.
 
 See [Generated reports and outputs](../reports.md) for a guided explanation.
 
 <div class="nav-buttons" markdown="1">
-[Previous: define a RAPN model](01-model-definition.md){ .rapn-button .secondary }
-[Next: connect RAPN to Pygame](03-pygame-scene.md){ .rapn-button }
+
+[Previous: define a RAPN model](01-model-definition.md)
+
+[Next: connect RAPN to Pygame](03-pygame-scene.md)
+
 </div>

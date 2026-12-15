@@ -114,7 +114,7 @@ See [Choosing the simulation step](time-step-sensitivity.md) for a runnable
 two-action example, activation and observation timing, offline/online tradeoffs,
 and the scope of the separate sensitivity studies.
 
-## External actions and ROS 2
+## Offline external actions
 
 `examples/ros2/` provides a complete external-action model, a matching bridge
 binding and an offline driver:
@@ -123,4 +123,4 @@ binding and an offline driver:
 python examples/ros2/offline.py
 ```
 
-See [Tutorial 6](tutorials/06-ros2.md) for all offline outcomes and the status of live integration.
+See [External actions](external-actions.md) for all offline outcomes, and [ROS 2 Integration](integrations/ros2.md) for the separate package status.

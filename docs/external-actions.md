@@ -1,4 +1,4 @@
-# Tutorial 6 — External actions without ROS
+# External actions
 
 This tutorial runs entirely with the core RAPN installation. It demonstrates
 how an external executor supplies action completion, failure and timeout results.
@@ -39,12 +39,9 @@ Running this YAML through the ordinary headless CLI alone does not supply an
 external result. Use the driver for this example. Inspect success and failure
 arcs and verify that each terminal outcome releases the reservation.
 
-## Future ROS 2 integration
+## Middleware boundary
 
-The directory retains the name `examples/ros2/` because the same model can be
-connected to a ROS action. `bindings.yaml` is an illustrative mapping intended
-for a separate bridge; the core package does not launch a server from this file.
-Offline tests establish the engine contract, not ROS transport or Gazebo behavior.
-
-Live bridge installation and simulator experiments will require separately
-released software and validation. See [release scope](../reproducibility.md).
+The legacy directory name `examples/ros2/` is retained for compatibility.
+Its offline driver exercises the generic external-execution interface.
+`bindings.yaml` is an illustrative mapping, not a ROS server or bridge.
+The separate integration package is described in [ROS 2 Integration](integrations/ros2.md).

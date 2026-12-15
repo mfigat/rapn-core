@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="892" viewBox="0 0 520 892" role="img" aria-labelledby="title description">
+  <title id="title">RSTM2 and RAPN research context and RAPN software</title>
+  <desc id="description">Robotic specification and architecture research includes two complementary contributions: RSTM2 for knowledge-driven specification synthesis, and RAPN for resource-aware modeling and architecture evaluation. Only RAPN connects to the software group: rapn-core, rapn-ral-2026, and the planned rapn-ros2 package. Grouping lines do not represent software dependencies. The companion requires rapn-core.</desc>
+  <!-- Self-contained colors keep the figure legible on light and dark pages. -->
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183240; text-anchor: middle; }
+    .title { font-size: 22px; font-weight: 650; }
+    .name { font-size: 24px; font-weight: 650; }
+    .body { font-size: 18px; }
+    .label { font-size: 16px; fill: #435b66; }
+    .package { font-size: 22px; font-weight: 650; }
+    .line { fill: none; stroke: #52717c; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #9ab0b8; stroke-width: 1.5; }
+  </style>
+  <rect x="1" y="1" width="518" height="890" rx="12" fill="#fbfcfc" stroke="#c2cfd4"/>
+
+  <!-- Level 1: a shared research direction. -->
+  <rect x="24" y="24" width="472" height="110" rx="8" fill="#e9f4f2" stroke="#087c78" stroke-width="1.5"/>
+  <text class="title" x="260" y="59">Robotic specification and architecture</text>
+  <text class="body" x="260" y="91">Synthesis, modeling and evaluation</text>
+  <path class="line" d="M260 134 V156 M136 180 V156 H384 V180"/>
+
+  <!-- Level 2: peer contributions; no link or technical dependency between them. -->
+  <rect class="box" x="24" y="180" width="224" height="188" rx="8"/>
+  <text class="name" x="136" y="218">RSTM2</text>
+  <text class="body" x="136" y="254">Knowledge-driven</text>
+  <text class="body" x="136" y="279">specification</text>
+  <text class="body" x="136" y="304">synthesis</text>
+  <text class="label" x="136" y="345">IEEE RA-L</text>
+
+  <rect x="272" y="180" width="224" height="188" rx="8" fill="#f0f8f6" stroke="#087c78" stroke-width="1.5"/>
+  <text class="name" x="384" y="218">RAPN</text>
+  <text class="body" x="384" y="254">Resource-aware models</text>
+  <text class="body" x="384" y="279">and architecture</text>
+  <text class="body" x="384" y="304">evaluation</text>
+  <text class="label" x="384" y="345">IEEE RA-L</text>
+
+  <!-- Level 3 belongs only to RAPN. The dashed package is planned. -->
+  <path class="line" d="M384 368 V416"/>
+  <rect x="24" y="416" width="472" height="404" rx="8" fill="#f0f5f6" stroke="#9ab0b8" stroke-width="1.5"/>
+  <text class="title" x="260" y="451">RAPN software</text>
+
+  <rect class="box" x="48" y="475" width="424" height="88" rx="6"/>
+  <text class="package" x="260" y="509">rapn-core</text>
+  <text class="body" x="260" y="539">Core library and execution engine</text>
+
+  <rect class="box" x="48" y="579" width="424" height="112" rx="6"/>
+  <text class="package" x="260" y="613">rapn-ral-2026</text>
+  <text class="body" x="260" y="643">Research models and reproducibility</text>
+  <text class="label" x="260" y="670">Requires rapn-core</text>
+
+  <rect class="box" x="48" y="707" width="424" height="88" rx="6" stroke-dasharray="7 5"/>
+  <text class="package" x="260" y="741">rapn-ros2</text>
+  <text class="body" x="260" y="771">ROS 2 integration package (planned)</text>
+
+  <text class="label" x="260" y="853">Lines indicate research and software groupings.</text>
+  <text class="label" x="260" y="876">Dashed border: planned package.</text>
+</svg>

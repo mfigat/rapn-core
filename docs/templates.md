@@ -49,7 +49,7 @@ For reusable work, prefer `rapn-init`: it copies the model and any required
 subnetworks into a standalone project together with `run.yaml`, `mc.yaml`, and
 documentation files.
 
-## 1. `01_basics` — core RAPN semantics
+## 1. `01_basics` - core RAPN semantics
 
 | Template | Focus |
 |---|---|
@@ -67,7 +67,7 @@ cd ~/rapn_test/resources
 rapn --config run.yaml
 ```
 
-## 2. `02_features` — executable features
+## 2. `02_features` - executable features
 
 | Template | Focus |
 |---|---|
@@ -79,7 +79,7 @@ rapn --config run.yaml
 | `02_features/06_outcome_paths` | activation failure, completion failure, inhibition, and successful completion |
 | `02_features/multi_instance/main` | multi-file model and subnetworks |
 
-## 3. `03_hybrid_dynamics` — discrete/continuous examples
+## 3. `03_hybrid_dynamics` - discrete/continuous examples
 
 | Template | Focus |
 |---|---|
@@ -89,7 +89,7 @@ rapn --config run.yaml
 | `03_hybrid_dynamics/soft_gripper/02_normal` | richer soft-gripper model |
 | `03_hybrid_dynamics/soft_gripper/03_complex` | complex soft-gripper behavior |
 
-## 4. `04_system_examples` — compact robotic systems
+## 4. `04_system_examples` - compact robotic systems
 
 | Template | Focus |
 |---|---|
@@ -97,7 +97,7 @@ rapn --config run.yaml
 | `04_system_examples/02_rover_battery_navigation` | rover navigation with energy |
 | `04_system_examples/03_inverted_double_pendulum_supervisor` | supervisory hybrid control |
 
-## 5. `05_advanced` — stress tests and multi-robot examples
+## 5. `05_advanced` - stress tests and multi-robot examples
 
 | Template | Focus |
 |---|---|

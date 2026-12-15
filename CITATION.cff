@@ -10,6 +10,8 @@ license: MIT
 authors:
 - family-names: Figat
   given-names: Maksym
+  orcid: https://orcid.org/0000-0002-1898-0540
+  affiliation: Warsaw University of Technology
 version: 0.2.0
 keywords:
 - Petri nets

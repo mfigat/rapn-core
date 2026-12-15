@@ -38,7 +38,7 @@ revise the design assumptions. Section III and Figure 2 describe this process.
 | Execution traces | [Headless tutorial](tutorials/02-headless-config.md) |
 | Interactive interpretation of model state | [Pygame tutorial](tutorials/03-pygame-scene.md) |
 | Repeated execution and architectural comparison | [Monte Carlo](tutorials/04-monte-carlo.md) and [campaigns](tutorials/05-campaigns.md) |
-| Middleware integration | [ROS 2 tutorial](tutorials/06-ros2.md) and the separate bridge |
+| Middleware integration | [ROS 2 Integration](integrations/ros2.md); separate package planned |
 
 The paper denotes priority-weighted selection as `prob`; the YAML setting is
 `selection_policy: priority_prob`. Read/data dependencies are expressed through
@@ -62,6 +62,8 @@ The article does not identify its Petri-net formalism as RAPN. This reference
 provides research context; this repository does not reproduce the RS(TM)²
 experiments. The [RAPN article](citation.md) remains the reference for this
 repository's formalism.
+See [related research](related-research.md) for the open preprint, publication
+metadata and a diagram of the RAPN software repositories.
 
 ## Interpreting results
 
