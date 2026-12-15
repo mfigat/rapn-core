@@ -12,6 +12,7 @@ The Python import namespace and CLI remain `rapn`. Its API may change in future 
 - [Documentation source and local preview](docs/installation.md)
 - [Get started](docs/getting-started.md)
 - [Tutorials](docs/tutorials/00-roadmap.md)
+- [Test the checkout on your laptop and in Docker](docs/local-testing.md)
 - [Model reference](docs/model-format.md)
 - [Research Applications and Case Studies](docs/research-applications.md)
 - [External models and campaigns, step by step](docs/tutorials/08-external-projects.md)
@@ -130,8 +131,9 @@ see [SECURITY.md](SECURITY.md).
 
 ## Citation and credits
 
-Software author and maintainer: **Maksym Figat**. Research-method credits:
-**Maksym Figat, Alessandro Pinto and Ryan M. Mackey**. See [AUTHORS.md](AUTHORS.md).
+RAPN creator, lead developer and maintainer: **Maksym Figat**. Associated paper
+authors: **Maksym Figat, Alessandro Pinto and Ryan M. Mackey**.
+See [AUTHORS.md](AUTHORS.md).
 
 Please cite the [RA-L article](https://doi.org/10.1109/LRA.2026.3754631) when
 using the formalism. [CITATION.cff](CITATION.cff) supplies GitHub's preferred

@@ -15,7 +15,8 @@ cd rapn-core
 Alternatively, download and extract the source archive from a GitHub release or
 its Zenodo record. Install from that extracted directory using the commands below.
 This release does not rely on a package published to PyPI.
-Before a public source release is available, use the local checkout.
+For source-checkout testing, clone the repository. If it is private, use your
+authorized GitHub account or SSH access; tagged releases may not yet be available.
 
 ## Minimal headless environment
 

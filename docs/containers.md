@@ -10,6 +10,30 @@ preparation environment cannot access the Docker daemon. The CI container job
 builds the image and checks the outputs of a minimal run and a six-run study.
 Treat that job's first successful run as the container validation gate.
 
+## Quick runtime validation
+
+From the `rapn-core` repository root, with Docker running:
+
+```bash
+docker version
+bash scripts/validation/check_container.sh
+```
+
+The script builds the separate `rapn-core:local` image and runs disposable
+containers. It checks the unprivileged default user, the minimal model's final
+marking, and six Monte Carlo runs on two workers (four completed, two timed out).
+The expected final message is:
+
+```text
+Container check: PASS (final marking and six Monte Carlo outcomes on two workers)
+```
+
+Temporary check outputs are removed. The following manual commands keep results
+on your computer. Each `docker run --rm` starts a new container and removes it
+after the command exits; the built image remains available. This runtime check
+does not execute the full test suite. For that and the real Pygame window, use
+[the laptop validation guide](local-testing.md).
+
 ## Build the image
 
 Install Docker, obtain this repository and run from its root:

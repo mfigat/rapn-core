@@ -68,8 +68,9 @@ The check downloads dependencies from the configured pip index.
 
 `.github/workflows/ci.yml` defines the complete checks for Python 3.10, 3.12 and
 3.13, clean wheel/sdist installations and a separate Docker build/run check.
-These are local workflow definitions until the repository is hosted and CI runs.
-The Pages workflow publishes only when manually dispatched.
+The validation workflow runs on pushes and pull requests; inspect the current
+[GitHub Actions results](https://github.com/mfigat/rapn-core/actions) for the
+commit you are testing. The Pages workflow publishes only when manually dispatched.
 
 ## Remaining verification
 
