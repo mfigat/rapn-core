@@ -15,7 +15,7 @@ docker run --rm --network none --user "$(id -u):$(id -g)" \
 docker run --rm --network none --user "$(id -u):$(id -g)" \
   --mount "type=bind,src=$OUTPUT,dst=/results" "$IMAGE" \
   rapn-mc --config /opt/rapn/examples/monte_carlo/01_transition_duration/mc.yaml \
-  --runs 2 --workers 1 --output-dir /results/mc --no-html --no-analysis
+  --runs 2 --output-dir /results/mc --no-html --no-analysis
 docker run --rm --network none --user "$(id -u):$(id -g)" --mount "type=bind,src=$OUTPUT,dst=/results,readonly" \
   "$IMAGE" python -c '
 import ast, csv, json

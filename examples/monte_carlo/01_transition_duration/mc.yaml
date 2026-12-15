@@ -2,6 +2,7 @@ model: net.yaml
 runs: 10
 steps: 100
 seed: 123
+workers: 1
 output_dir: results
 sampling:
   mode: grid
