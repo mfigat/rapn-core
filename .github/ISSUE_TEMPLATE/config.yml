@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Community and research participation guide
+    url: https://github.com/mfigat/rapn-core/blob/main/docs/community.md
+    about: Read the public-submission guidance and learn how proposals are reviewed.
+  - name: Documentation and tutorials
+    url: https://github.com/mfigat/rapn-core/blob/main/docs/index.md
+    about: Find installation instructions, fundamental examples and tutorials.

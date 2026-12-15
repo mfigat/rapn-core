@@ -13,6 +13,7 @@ DOI [10.1109/LRA.2026.3754631](https://doi.org/10.1109/LRA.2026.3754631).
 - Pygame scenes and optional visualization tools.
 - An offline example of externally completed actions; ROS is not required.
 - MIT License and machine-readable citation metadata.
+- Public example/benchmark, feature/feedback and research-collaboration request forms, with a community review guide.
 
 ## Install
 

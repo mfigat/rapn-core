@@ -1,0 +1,27 @@
+- name: bug
+  color: d73a4a
+  description: A reproducible defect in existing behavior
+- name: enhancement
+  color: a2eeef
+  description: A proposed Core feature or improvement
+- name: example-request
+  color: 0e8a16
+  description: A requested executable example, tutorial or use case
+- name: benchmark-proposal
+  color: 5319e7
+  description: A proposed scientific benchmark or comparison protocol
+- name: research-collaboration
+  color: 0052cc
+  description: A non-confidential proposal for joint scientific work
+- name: needs-clarification
+  color: d876e3
+  description: More information is needed before evaluating the request
+- name: accepted
+  color: c2e0c6
+  description: The maintainer has accepted a defined scope for consideration
+- name: in-progress
+  color: fbca04
+  description: Implementation or evaluation is underway
+- name: ready-for-review
+  color: 1d76db
+  description: A linked contribution is ready for human review

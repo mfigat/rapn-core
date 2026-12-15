@@ -1,0 +1,81 @@
+name: Research collaboration proposal
+description: Discuss a non-confidential research question, benchmark or potential joint scientific study.
+title: '[Research] '
+body:
+- type: markdown
+  attributes:
+    value: 'GitHub issues will be publicly visible. Share only information you are authorized to publish.
+
+      Do not include confidential research, proprietary data, personal contact details, credentials or
+      private links.
+
+      You do not need experience with RAPN or Petri nets. Plain-language descriptions are welcome.
+
+      Submission does not guarantee implementation or a collaboration agreement.'
+- type: input
+  id: proposal_title
+  attributes:
+    label: Proposal title
+    description: A short description of the proposed scientific topic.
+  validations:
+    required: true
+- type: input
+  id: application_domain
+  attributes:
+    label: Application domain
+    description: Describe the area of robotics or systems research.
+  validations:
+    required: true
+- type: textarea
+  id: research_problem
+  attributes:
+    label: Research problem and context
+    description: Provide a non-confidential summary of the problem and why it matters.
+  validations:
+    required: true
+- type: textarea
+  id: research_questions
+  attributes:
+    label: Research questions and intended contribution
+    description: What questions would the study address, and what knowledge could it contribute?
+  validations:
+    required: true
+- type: textarea
+  id: mission_system
+  attributes:
+    label: System, mission and constraints
+    description: Describe the robotic system, mission goals, resources and important uncertainties or
+      failures. State if these are still open questions.
+  validations:
+    required: true
+- type: textarea
+  id: collaboration_scope
+  attributes:
+    label: Proposed collaboration
+    description: Describe possible joint activities and what you could contribute, such as domain knowledge,
+      public models, evaluation or review. Do not include personal contact details.
+  validations:
+    required: true
+- type: textarea
+  id: evaluation
+  attributes:
+    label: Evaluation and public outputs
+    description: Optional hypotheses, comparisons, benchmarks or public deliverables. Distinguish proposed
+      work from established results.
+  validations:
+    required: false
+- type: textarea
+  id: public_resources
+  attributes:
+    label: Related publications and public resources
+    description: Optional published references or public, shareable materials only.
+  validations:
+    required: false
+- type: checkboxes
+  id: public_submission
+  attributes:
+    label: Public submission
+    options:
+    - label: I understand this issue will be public and have excluded confidential information, personal
+        contact details and proprietary data.
+      required: true

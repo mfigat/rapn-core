@@ -1,0 +1,68 @@
+name: Core feature or feedback
+description: Suggest an engine, API, CLI or documentation improvement, or describe a usability problem.
+title: '[Feature] '
+body:
+- type: markdown
+  attributes:
+    value: 'GitHub issues will be publicly visible. Share only information you are authorized to publish.
+
+      Do not include confidential research, proprietary data, personal contact details, credentials or
+      private links.
+
+      You do not need experience with RAPN or Petri nets. Plain-language descriptions are welcome.
+
+      Submission does not guarantee implementation or a collaboration agreement.'
+- type: dropdown
+  id: request_kind
+  attributes:
+    label: Type of feedback
+    description: Choose the closest match.
+    options:
+    - New Core feature
+    - Improve an existing workflow
+    - Documentation or usability feedback
+  validations:
+    required: true
+- type: textarea
+  id: problem
+  attributes:
+    label: Problem or unmet need
+    description: Describe what you are trying to do and where the current workflow falls short.
+  validations:
+    required: true
+- type: textarea
+  id: desired_behavior
+  attributes:
+    label: Desired behavior
+    description: Explain the outcome you would like. You do not need to propose an implementation.
+  validations:
+    required: true
+- type: textarea
+  id: use_case
+  attributes:
+    label: Use case and success criteria
+    description: Give a small, public example and explain how you would know the improvement helps.
+  validations:
+    required: true
+- type: textarea
+  id: alternatives
+  attributes:
+    label: Alternatives considered
+    description: Optional workarounds, existing features or tradeoffs.
+  validations:
+    required: false
+- type: textarea
+  id: public_resources
+  attributes:
+    label: Public references
+    description: Optional links to existing issues, documentation or public research.
+  validations:
+    required: false
+- type: checkboxes
+  id: public_submission
+  attributes:
+    label: Public submission
+    options:
+    - label: I understand this issue will be public and have excluded confidential information, personal
+        contact details and proprietary data.
+      required: true

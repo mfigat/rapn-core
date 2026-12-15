@@ -110,3 +110,22 @@ materials that are not publicly provided with this release.
 - [ROS 2 Integration and the planned rapn-ros2 package](integrations/ros2.md)
 - [Related research: RSTM2 and RAPN](related-research.md)
 - [Cite the formalism and software](citation.md)
+
+## Community and Research Collaboration
+
+**Have an interesting robotic system or research problem?**
+
+We welcome suggestions for new RAPN examples, benchmarks and research applications.
+You do not need prior experience with RAPN or Petri nets. Describe your problem,
+mission objectives, resource constraints or research questions in plain language.
+Selected proposals may become public executable examples, benchmarks or starting
+points for scientific collaboration. Not every request will be implemented.
+
+- [Request a RAPN example](https://github.com/mfigat/rapn-core/issues/new?template=example_request.yml)
+- [Propose a research collaboration](https://github.com/mfigat/rapn-core/issues/new?template=research_collaboration.yml)
+- [Suggest a Core feature](https://github.com/mfigat/rapn-core/issues/new?template=feature_request.yml)
+- [Report a bug](https://github.com/mfigat/rapn-core/issues/new?template=bug_report.yml)
+
+**GitHub issues will be public.** Do not include confidential research,
+personal contact details or proprietary data. See the [community guide](community.md)
+for review expectations and the planned home for community examples.

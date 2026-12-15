@@ -2,6 +2,8 @@
 
 ## 0.2.0 - first public release candidate
 
+- Added public example/benchmark, feature/feedback and research-collaboration forms with a community review guide and label setup.
+
 - Added verified creator ORCID/affiliation, software citation templates and metadata validation.
 - Added related RAPN/RSTM2 context, an accessible SVG and concise README navigation.
 

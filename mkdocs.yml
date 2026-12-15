@@ -80,6 +80,7 @@ nav:
       - Formalism comparison: formalism-comparison.md
       - Citation: citation.md
   - Contributing:
+      - Community and Research Collaboration: community.md
       - License: license.md
       - Development: development.md
       - Quick developer checks: developer-testing.md

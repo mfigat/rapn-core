@@ -4,6 +4,14 @@ Thank you for your interest in RAPN. The project is research software, so change
 should preserve executable semantics, reproducibility, and small, reviewable
 commits.
 
+## Propose a use case or research collaboration
+
+No RAPN or Petri-net experience is required to suggest an example, benchmark or
+research question. Use the [community guide](docs/community.md) and its issue
+forms. Issues will be public; share only non-confidential material that you have
+the right to publish. Do not include personal contact details or proprietary data.
+Requests are reviewed individually and do not guarantee implementation.
+
 ## License
 
 Contributions to RAPN are accepted under the project's [MIT License](LICENSE).

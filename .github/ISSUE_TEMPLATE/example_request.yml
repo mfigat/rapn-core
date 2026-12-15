@@ -1,0 +1,106 @@
+name: Example or benchmark request
+description: Describe a robotic use case, tutorial idea or scientific benchmark in plain language.
+title: '[Example] '
+body:
+- type: markdown
+  attributes:
+    value: 'GitHub issues will be publicly visible. Share only information you are authorized to publish.
+
+      Do not include confidential research, proprietary data, personal contact details, credentials or
+      private links.
+
+      You do not need experience with RAPN or Petri nets. Plain-language descriptions are welcome.
+
+      Submission does not guarantee implementation or a collaboration agreement.'
+- type: input
+  id: example_title
+  attributes:
+    label: Proposed example title
+    description: Give your example or benchmark a short descriptive name.
+  validations:
+    required: true
+- type: dropdown
+  id: proposal_kind
+  attributes:
+    label: Request type
+    description: Choose the closest match; a maintainer can help refine it.
+    options:
+    - Runnable example
+    - Scientific benchmark proposal
+    - Tutorial or adaptation of an existing example
+  validations:
+    required: true
+- type: input
+  id: application_domain
+  attributes:
+    label: Application domain
+    description: 'For example: warehouse robots, field robotics, planetary exploration or robot teams.'
+  validations:
+    required: true
+- type: textarea
+  id: system_problem
+  attributes:
+    label: Robotic system or research problem
+    description: Describe the robots, their environment and the problem. A sketch in words is enough.
+  validations:
+    required: true
+- type: textarea
+  id: mission_objectives
+  attributes:
+    label: Mission objectives and expected behavior
+    description: What should the system achieve? How would you recognize success, failure or an unfinished
+      mission?
+  validations:
+    required: true
+- type: textarea
+  id: resources_constraints
+  attributes:
+    label: Resources, constraints and uncertainty
+    description: Describe relevant limits such as energy, time, communication, shared equipment or failures.
+      State what is unknown; estimates are welcome.
+  validations:
+    required: true
+- type: textarea
+  id: research_questions
+  attributes:
+    label: Research questions and alternatives
+    description: What would you like to learn or compare? Examples include team size, energy supply, task
+      allocation or operating policy.
+  validations:
+    required: true
+- type: textarea
+  id: evaluation
+  attributes:
+    label: Possible evaluation criteria
+    description: For a benchmark, suggest measurable outcomes, comparison conditions and any known baseline.
+      Mark assumptions and estimates clearly.
+  validations:
+    required: false
+- type: textarea
+  id: public_resources
+  attributes:
+    label: Publications and public resources
+    description: Optional public links, papers or openly licensed materials. Do not attach unpublished
+      or proprietary data.
+  validations:
+    required: false
+- type: dropdown
+  id: contribution_interest
+  attributes:
+    label: Interest in contributing or collaborating
+    description: Optional. Discussion can continue in this public issue; no contact details are needed.
+    options:
+    - Suggestion only
+    - Help clarify the problem or review results
+    - Contribute a model, tutorial or benchmark
+    - Explore research collaboration
+  validations:
+    required: false
+- type: checkboxes
+  id: public_submission
+  attributes:
+    label: Public submission
+    options:
+    - label: I understand this issue will be public and have excluded confidential information, personal
+        contact details and proprietary data.
+      required: true
