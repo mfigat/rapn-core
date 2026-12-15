@@ -12,6 +12,7 @@ The Python import namespace and CLI remain `rapn`. Its API may change in future 
 - [Documentation source and local preview](docs/installation.md)
 - [Get started](docs/getting-started.md)
 - [Tutorials](docs/tutorials/00-roadmap.md)
+- [Quick developer and collaborator checks](docs/developer-testing.md)
 - [Test the checkout on your laptop and in Docker](docs/local-testing.md)
 - [Model reference](docs/model-format.md)
 - [Research Applications and Case Studies](docs/research-applications.md)

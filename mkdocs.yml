@@ -78,6 +78,7 @@ nav:
   - Contributing:
       - License: license.md
       - Development: development.md
+      - Quick developer checks: developer-testing.md
       - Local validation: local-testing.md
       - Manual release checklist: release-checklist.md
       - Release and archiving: release.md

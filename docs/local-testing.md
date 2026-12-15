@@ -1,5 +1,8 @@
 # Test RAPN Core on your laptop
 
+For a repeatable checklist with logs, expected outputs and handoff criteria,
+start with [quick developer and collaborator checks](developer-testing.md).
+
 Use this guide to validate a source checkout, then follow the tutorials to
 inspect the user-facing behavior. Automated checks and hands-on inspection
 cover different things; the Docker runtime check is a separate step.
