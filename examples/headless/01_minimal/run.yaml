@@ -1,0 +1,11 @@
+model: net.yaml
+simulation:
+  steps: 20
+trace:
+  trace_detail: compact
+output:
+  trace_mode: latest
+  save_trace: true
+  output_dir: generated
+analysis:
+  save_html_analysis: false

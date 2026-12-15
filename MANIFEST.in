@@ -1,0 +1,16 @@
+include LICENSE AUTHORS.md CITATION.cff CITATION.bib CHANGELOG.md CONTRIBUTING.md SECURITY.md mkdocs.yml Dockerfile .dockerignore
+include .gitignore .gitattributes .zenodo.json
+recursive-include .github *.yml *.md
+recursive-include src/rapn/templates *.yaml *.md
+recursive-include examples *.yaml *.py *.md
+recursive-include docs *.md *.css *.svg *.png *.bib
+recursive-include tests *.py *.yaml *.json *.csv *.png *.md
+recursive-include scripts *.py *.sh *.md
+include release/requirements-py312-linux.txt release/RELEASE_NOTES.md
+prune release/local
+prune spakowane
+prune src/rapn.egg-info
+global-exclude __pycache__ *.py[cod]
+prune site
+prune generated
+prune results

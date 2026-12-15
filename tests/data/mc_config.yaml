@@ -1,0 +1,14 @@
+model: tests/data/simple.yaml
+steps: 5
+runs: 2
+output_dir: tests/_generated/mc_test
+
+report:
+  html: true
+
+logging:
+  save_summary: true
+  save_trace_on:
+    - failed
+    - deadlock
+    - timeout

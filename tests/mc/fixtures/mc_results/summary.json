@@ -1,0 +1,452 @@
+[
+  {
+    "run_id": 0,
+    "seed": 224899942,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 60,
+    "final_time": 5.999999999999995,
+    "wall_time": 0.0006639319999521831,
+    "parameters": {
+      "t1_duration": 2.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 1,
+    "seed": 1149664691,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 60,
+    "final_time": 5.999999999999995,
+    "wall_time": 0.0006097799996496178,
+    "parameters": {
+      "t1_duration": 2.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 2,
+    "seed": 374463918,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 60,
+    "final_time": 5.999999999999995,
+    "wall_time": 0.0005790239993075375,
+    "parameters": {
+      "t1_duration": 2.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 3,
+    "seed": 1749090055,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 60,
+    "final_time": 5.999999999999995,
+    "wall_time": 0.0005889549993298715,
+    "parameters": {
+      "t1_duration": 2.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 4,
+    "seed": 1144839923,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 60,
+    "final_time": 5.999999999999995,
+    "wall_time": 0.0005798939982923912,
+    "parameters": {
+      "t1_duration": 2.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 5,
+    "seed": 462568970,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 60,
+    "final_time": 5.999999999999995,
+    "wall_time": 0.0005880430016986793,
+    "parameters": {
+      "t1_duration": 2.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 6,
+    "seed": 163868757,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 60,
+    "final_time": 5.999999999999995,
+    "wall_time": 0.000597455000388436,
+    "parameters": {
+      "t1_duration": 2.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 7,
+    "seed": 1628326613,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 60,
+    "final_time": 5.999999999999995,
+    "wall_time": 0.0005949910009803716,
+    "parameters": {
+      "t1_duration": 2.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 8,
+    "seed": 1426778249,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 60,
+    "final_time": 5.999999999999995,
+    "wall_time": 0.0005711539997719228,
+    "parameters": {
+      "t1_duration": 2.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 9,
+    "seed": 1463717239,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 60,
+    "final_time": 5.999999999999995,
+    "wall_time": 0.0005992629994580057,
+    "parameters": {
+      "t1_duration": 2.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 10,
+    "seed": 222915915,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 90,
+    "final_time": 8.999999999999984,
+    "wall_time": 0.0006144910003058612,
+    "parameters": {
+      "t1_duration": 3.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 11,
+    "seed": 685744792,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 90,
+    "final_time": 8.999999999999984,
+    "wall_time": 0.0006455400016420754,
+    "parameters": {
+      "t1_duration": 3.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 12,
+    "seed": 580067372,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 90,
+    "final_time": 8.999999999999984,
+    "wall_time": 0.0006192540004121838,
+    "parameters": {
+      "t1_duration": 3.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 13,
+    "seed": 1448334525,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 90,
+    "final_time": 8.999999999999984,
+    "wall_time": 0.000705898000887828,
+    "parameters": {
+      "t1_duration": 3.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 14,
+    "seed": 1433644589,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 90,
+    "final_time": 8.999999999999984,
+    "wall_time": 0.0006685850003123051,
+    "parameters": {
+      "t1_duration": 3.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 15,
+    "seed": 1052968588,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 90,
+    "final_time": 8.999999999999984,
+    "wall_time": 0.0006149830005597323,
+    "parameters": {
+      "t1_duration": 3.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 16,
+    "seed": 703416220,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 90,
+    "final_time": 8.999999999999984,
+    "wall_time": 0.0006127510005171644,
+    "parameters": {
+      "t1_duration": 3.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 17,
+    "seed": 7174964,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 90,
+    "final_time": 8.999999999999984,
+    "wall_time": 0.0006058690014469903,
+    "parameters": {
+      "t1_duration": 3.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 18,
+    "seed": 1873790240,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 90,
+    "final_time": 8.999999999999984,
+    "wall_time": 0.0006144170001789462,
+    "parameters": {
+      "t1_duration": 3.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 19,
+    "seed": 376297091,
+    "status": "completed",
+    "termination_reason": "success_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 90,
+    "final_time": 8.999999999999984,
+    "wall_time": 0.0006280819998210063,
+    "parameters": {
+      "t1_duration": 3.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 20,
+    "seed": 1621757232,
+    "status": "failed",
+    "termination_reason": "failure_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 100,
+    "final_time": 9.99999999999998,
+    "wall_time": 0.0006159099993965356,
+    "parameters": {
+      "t1_duration": 4.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 21,
+    "seed": 300119278,
+    "status": "failed",
+    "termination_reason": "failure_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 100,
+    "final_time": 9.99999999999998,
+    "wall_time": 0.0006407900000340305,
+    "parameters": {
+      "t1_duration": 4.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 22,
+    "seed": 28325487,
+    "status": "failed",
+    "termination_reason": "failure_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 100,
+    "final_time": 9.99999999999998,
+    "wall_time": 0.0006328660001599928,
+    "parameters": {
+      "t1_duration": 4.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 23,
+    "seed": 1354885956,
+    "status": "failed",
+    "termination_reason": "failure_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 100,
+    "final_time": 9.99999999999998,
+    "wall_time": 0.0006158120013424195,
+    "parameters": {
+      "t1_duration": 4.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 24,
+    "seed": 1925527091,
+    "status": "failed",
+    "termination_reason": "failure_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 100,
+    "final_time": 9.99999999999998,
+    "wall_time": 0.0006424920011340873,
+    "parameters": {
+      "t1_duration": 4.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 25,
+    "seed": 438244379,
+    "status": "failed",
+    "termination_reason": "failure_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 100,
+    "final_time": 9.99999999999998,
+    "wall_time": 0.000624111999059096,
+    "parameters": {
+      "t1_duration": 4.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 26,
+    "seed": 188495181,
+    "status": "failed",
+    "termination_reason": "failure_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 100,
+    "final_time": 9.99999999999998,
+    "wall_time": 0.0006393679996108403,
+    "parameters": {
+      "t1_duration": 4.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 27,
+    "seed": 398420760,
+    "status": "failed",
+    "termination_reason": "failure_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 100,
+    "final_time": 9.99999999999998,
+    "wall_time": 0.0006194759989739396,
+    "parameters": {
+      "t1_duration": 4.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 28,
+    "seed": 610637279,
+    "status": "failed",
+    "termination_reason": "failure_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 100,
+    "final_time": 9.99999999999998,
+    "wall_time": 0.0006349739996949211,
+    "parameters": {
+      "t1_duration": 4.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  },
+  {
+    "run_id": 29,
+    "seed": 542238321,
+    "status": "failed",
+    "termination_reason": "failure_condition_reached",
+    "requested_steps": 100,
+    "executed_steps": 100,
+    "final_time": 9.99999999999998,
+    "wall_time": 0.0006251959985092981,
+    "parameters": {
+      "t1_duration": 4.0
+    },
+    "reported_values": {},
+    "final_marking": {}
+  }
+]

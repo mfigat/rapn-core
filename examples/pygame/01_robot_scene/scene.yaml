@@ -1,0 +1,94 @@
+model: net.yaml
+
+window:
+  width: 1280
+  height: 820
+  fps: 60
+  title: RAPN Pygame Template - robot navigation
+
+simulation:
+  auto_start: false
+  steps_per_second: 20
+  max_steps: 1000
+  stop_when_terminated: true
+
+layout:
+  right_panel_width: 640
+
+world:
+  background: [25, 26, 30]
+  grid:
+    enabled: true
+    step: 50
+    color: [38, 40, 46]
+
+panels:
+  show_marking: true
+  show_info: true
+  show_enabled: true
+  show_active: true
+  show_controls: true
+  show_timeline: true
+  show_chart: true
+
+hud:
+  places:
+    - poseX
+    - poseY
+    - targetX
+    - targetY
+    - dist
+    - reached
+    - time_elapsed
+    - idle
+
+chart:
+  series:
+    - poseX
+    - poseY
+    - dist
+    - reached
+    - time_elapsed
+  max_points: 300
+  height: 230
+
+timeline:
+  transitions:
+    - drive
+    - reach_target
+#    - update_time
+  max_points: 300
+  height: 170
+
+controls:
+
+  - {key: right, action: increment, place: targetX, value: 10}
+  - {key: left, action: decrement, place: targetX, value: 10}
+  - {key: up, action: increment, place: targetY, value: 10}
+  - {key: down, action: decrement, place: targetY, value: 10}
+
+objects:
+  - id: target
+    type: circle
+    x: targetX
+    y: targetY
+    radius: 12
+    color: yellow
+    label: Target
+
+  - id: robot
+    type: robot
+    label: R1
+    x: poseX
+    y: poseY
+    theta: theta
+    radius: 20
+    color: blue
+
+  - id: reached_label
+    type: label
+    text: REACHED
+    x: 40
+    y: 760
+    color: green
+    visible_if: reached

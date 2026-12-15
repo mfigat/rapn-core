@@ -1,0 +1,31 @@
+delta_t: 0.1
+selection_policy: priority     # "priority", "random", "priority_prob"
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  Oscillating: 1
+  Settled: 0
+  x: 1.0
+  v: 0.0
+  m: 1.0
+  k: 2.0
+  c: 0.4
+
+transitions:
+  - name: UpdateDynamics
+    duration: 0.1
+    input_arcs:
+      Oscillating: 1
+    output_arcs:
+      Oscillating: 1
+    action_updates:
+      v: "v + (-(k/m) * x - (c/m) * v) * dt"
+      x: "x + v * dt"
+
+  - name: StopOscillation
+    duration: 0.1
+    input_arcs:
+      Oscillating: 1
+    output_arcs:
+      Settled: 1
+    guard: "x < 0.01 and x > -0.01 and v < 0.01 and v > -0.01"

@@ -1,0 +1,35 @@
+# Changelog
+
+## 0.2.0 — first public release candidate
+
+- Prepared independent Zenodo metadata and coordinated companion-release instructions.
+
+- Named the public framework `rapn-core`, preserving the `rapn` import namespace and CLI.
+- Separated private development and planned `rapn-ral-2026` research materials from the core.
+- Completed the existing architecture example with a project generator and an external-workflow tutorial.
+- Protected headless demo output from accidental deletion or overwrite.
+- Adopted the MIT License for RAPN and synchronized package, citation and website metadata.
+- Prepared a clean public-release candidate without the private Git history or generated archives.
+- Added a MkDocs Material website, tutorials and a self-contained offline external-action example.
+- Defined the core-only release scope; full paper experiments and live ROS integration remain separate.
+- Added manual GitHub Pages publication and Zenodo release guidance using CITATION.cff.
+- Added rendered-site link/asset validation; private provenance and companion checks remain local.
+- Included documentation, examples and validation tools in source distributions.
+- Kept execution algorithms unchanged; normalized formatting and import ordering to pass Ruff.
+
+## Inherited development history
+
+- Added compact/full trace presets for headless execution.
+- Added step-log down-sampling and optional transition execution markings.
+- Made `trace.json` opt-in to avoid duplicating large CSV traces.
+- Disabled blocked-transition logging by default.
+- Preserved the final terminated state even when step-log sampling is enabled.
+- Improved Pygame log trimming so active transition records are not discarded.
+- Added long-run multi-robot trace-size regression tests.
+- Added validation/demo scripts, MkDocs documentation, polished examples, and release checks.
+- Added documentation connecting the software modes to the RAPN architecture-evaluation manuscript and companion experiment repository.
+- Added `rapn-campaign` for generic multi-scenario Monte Carlo campaigns with aggregate summaries.
+- Added a runnable campaign example and campaign regression tests.
+- Added five end-to-end tutorials covering model YAML, headless config, Pygame scenes, Monte Carlo configs, and campaigns.
+- Added a full local setup script and a returning-developer validation guide.
+- Added min/max clamping for interactive Pygame parameter controls.

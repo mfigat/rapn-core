@@ -1,0 +1,12 @@
+transitions:
+  - name: CarryBox
+    duration: 3.0
+    input_arcs:
+      Found: 1
+    output_arcs:
+      Done: 1
+    resource_rates:
+      energy: -2.0
+    resource_limits:
+      energy: [0.0, 100.0]
+    allow_multiple_instances: false

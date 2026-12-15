@@ -1,0 +1,52 @@
+name: simple_architecture_comparison
+output_dir: results/{campaign_name}
+
+runs: 5
+steps: 100
+seed: 42
+workers: 1
+
+sampling:
+  mode: grid
+
+success:
+  places:
+    Done:
+      ge: 1
+
+failure:
+  places:
+    Failed:
+      ge: 1
+
+report_places:
+  - name: done
+    target: marking.Done
+  - name: failed
+    target: marking.Failed
+
+report:
+  html: false
+  analysis: true
+  plots: false
+
+scenarios:
+  - name: premium_architecture
+    model: net.yaml
+    parameters:
+      - name: mission_duration
+        target: transitions.ExecuteMission.duration
+        values: [1.0, 1.5]
+      - name: completion_reliability
+        target: transitions.ExecuteMission.completion_probability
+        values: [0.98, 1.0]
+
+  - name: simple_architecture
+    model: net.yaml
+    parameters:
+      - name: mission_duration
+        target: transitions.ExecuteMission.duration
+        values: [2.5, 3.5]
+      - name: completion_reliability
+        target: transitions.ExecuteMission.completion_probability
+        values: [0.85, 0.95]

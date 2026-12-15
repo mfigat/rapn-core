@@ -1,0 +1,23 @@
+model: net.yaml
+runs: 10
+steps: 100
+seed: 123
+output_dir: results
+sampling:
+  mode: grid
+parameters:
+  - name: t1_duration
+    target: transitions.t1.duration
+    values: [2.0, 3.0, 4.0]
+success:
+  places:
+    B:
+      ge: 3
+failure:
+  places:
+    C:
+      lt: 0
+report:
+  html: true
+  analysis: true
+  plots: false

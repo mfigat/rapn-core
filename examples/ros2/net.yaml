@@ -1,0 +1,21 @@
+metadata:
+  name: external_navigation
+  description: One navigation action with externally reported elapsed time and outcome.
+delta_t: 0.1
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+resource_places: [Energy]
+marking:
+  Ready: 1
+  Arrived: 0
+  Failed: 0
+  Energy: 20.0
+transitions:
+  - name: Navigate
+    duration: 10.0
+    completion_mode: external
+    input_arcs: {Ready: 1}
+    output_arcs: {Arrived: 1}
+    completion_failure_output_arcs: {Failed: 1}
+    resource_rates: {Energy: -1.0}
+    resource_limits: {Energy: [0.0, 20.0]}

@@ -1,0 +1,28 @@
+{
+  "title": "RAPN Core: A Python Framework for Resource-Aware Petri Nets",
+  "upload_type": "software",
+  "version": "0.2.0",
+  "description": "General-purpose RAPN modeling, execution, Monte Carlo evaluation and reporting.",
+  "creators": [
+    {
+      "name": "Figat, Maksym"
+    }
+  ],
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "keywords": [
+    "Petri nets",
+    "robotics",
+    "architecture evaluation",
+    "Monte Carlo simulation",
+    "reproducible research"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.1109/LRA.2026.3754631",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article"
+    }
+  ]
+}

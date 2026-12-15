@@ -1,0 +1,46 @@
+# Demonstrates mathematical functions available in action_updates.
+# Useful for checking that the safe evaluator supports min/max/abs/sin/cos/clamp.
+
+delta_t: 0.1
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  Running: 1
+  Done: 0
+  t: 0.0
+  x: 0.0
+  y: 0.0
+  signal: 0.0
+  bounded_signal: 0.0
+
+transitions:
+  - name: GenerateSignal
+    duration: 0.1
+    priority: 1
+    input_arcs:
+      Running: 1
+    output_arcs:
+      Running: 1
+    guard: "t < t_end"
+    action_ctx:
+      A: 2.0
+      omega: 3.14159
+      t_end: 5.0
+    action_updates:
+      t: "t + dt"
+      x: "A * sin(omega * t)"
+      y: "A * cos(omega * t)"
+      signal: "x - y"
+      bounded_signal: "clamp(signal, -1.0, 1.0)"
+
+  - name: Finish
+    duration: 0.1
+    priority: 10
+    input_arcs:
+      Running: 1
+    output_arcs:
+      Done: 1
+    guard: "t >= t_end"
+    action_ctx:
+      t_end: 5.0

@@ -1,0 +1,55 @@
+delta_t: 0.1
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  idle: 1
+  battery: 70.0
+  battery_consumption_rate: 5.0
+  battery_charging_rate: 10.0
+  battery_max_capacity: 100.0
+  battery_min_capacity: 30.0
+  charging: 0
+  fully_recharged: 0
+
+transitions:
+  - name: drive
+    duration: 1.0
+    input_arcs:
+      idle: 1
+    output_arcs:
+      idle: 1
+    guard: "battery > battery_min_capacity and not charging"
+    action_updates:
+      battery: "battery - battery_consumption_rate * dt"
+
+  - name: begin_charging
+    duration: 0.1
+    input_arcs:
+      idle: 1
+    output_arcs:
+      idle: 1
+    guard: "battery <= battery_min_capacity and not charging"
+    action_updates:
+      charging: "1"
+
+  - name: recharge
+    duration: 1.0
+    input_arcs:
+      idle: 1
+    output_arcs:
+      idle: 1
+    guard: "charging and battery < battery_max_capacity"
+    action_updates:
+      battery: "min(battery_max_capacity, battery + battery_charging_rate * dt)"
+
+  - name: charge_complete
+    duration: 0.1
+    input_arcs:
+      idle: 1
+    output_arcs:
+      idle: 1
+    guard: "charging and battery >= battery_max_capacity"
+    action_updates:
+      charging: "0"
+      fully_recharged: "1"

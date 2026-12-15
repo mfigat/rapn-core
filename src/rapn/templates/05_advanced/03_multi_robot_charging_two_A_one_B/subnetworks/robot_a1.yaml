@@ -1,0 +1,106 @@
+transitions:
+
+  - name: A1_FindBox
+    duration: 2.0
+    priority: 1
+    input_arcs:
+      A1_Available: 1
+      BoxesAtSource: 1
+    output_arcs:
+      A1_BoxFound: 1
+    action_ctx:
+      drain_find: 2.0
+    action_updates:
+      A1_energy: "max(0, A1_energy - drain_find * dt)"
+
+  - name: A1_MoveToBox
+    duration: 2.0
+    priority: 1
+    input_arcs:
+      A1_BoxFound: 1
+    output_arcs:
+      A1_AtBox: 1
+    action_ctx:
+      drain_move: 3.0
+    action_updates:
+      A1_energy: "max(0, A1_energy - drain_move * dt)"
+
+  - name: A1_PickBox
+    duration: 1.0
+    priority: 1
+    input_arcs:
+      A1_AtBox: 1
+    output_arcs:
+      A1_Holding: 1
+    action_ctx:
+      drain_pick: 2.0
+    action_updates:
+      A1_energy: "max(0, A1_energy - drain_pick * dt)"
+
+  - name: A1_MoveToHangar
+    duration: 3.0
+    priority: 1
+    input_arcs:
+      A1_Holding: 1
+    output_arcs:
+      A1_AtHangar: 1
+    action_ctx:
+      drain_move_loaded: 4.0
+    action_updates:
+      A1_energy: "max(0, A1_energy - drain_move_loaded * dt)"
+
+  - name: A1_DropBox
+    duration: 1.0
+    priority: 1
+    input_arcs:
+      A1_AtHangar: 1
+    output_arcs:
+      A1_Available: 1
+      BoxesAtHangar: 1
+    action_ctx:
+      drain_drop: 1.0
+    action_updates:
+      A1_energy: "max(0, A1_energy - drain_drop * dt)"
+
+  - name: A1_GoCharge
+    duration: 0.0
+    priority: 10
+    guard: "A1_energy < 20"
+    input_arcs:
+      A1_Available: 1
+    output_arcs:
+      A1_ToCharger: 1
+
+  - name: A1_MoveToCharger
+    duration: 3.0
+    priority: 10
+    input_arcs:
+      A1_ToCharger: 1
+    output_arcs:
+      A1_AtCharger: 1
+    action_ctx:
+      drain_to_charger: 1.0
+    action_updates:
+      A1_energy: "max(0, A1_energy - drain_to_charger * dt)"
+
+  - name: A1_StartCharging
+    duration: 0.0
+    priority: 10
+    input_arcs:
+      A1_AtCharger: 1
+      ChargerAvailable: 1
+    output_arcs:
+      A1_Charging: 1
+
+  - name: A1_Charge
+    duration: 5.0
+    priority: 10
+    input_arcs:
+      A1_Charging: 1
+    output_arcs:
+      A1_Available: 1
+      ChargerAvailable: 1
+    action_ctx:
+      charge_rate: 20.0
+    action_updates:
+      A1_energy: "min(100, A1_energy + charge_rate * dt)"

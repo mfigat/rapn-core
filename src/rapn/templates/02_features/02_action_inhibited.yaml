@@ -1,0 +1,36 @@
+# Interrupt an already active action using a signal raised during execution.
+# t1 starts a 10 s action. t2 raises p3 in its final update after 5 s, and the
+# next inhibitor check stops t1 without producing its normal completion output.
+# t2 deliberately has no normal output into p3: future-output inhibition could
+# otherwise prevent t1 from starting, which would demonstrate blocking instead.
+# See docs/transition-outcomes.md for activation and completion failure too.
+
+delta_t: 0.1
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  p1: 1
+  p2: 1
+  p3: 0
+  stop_elapsed: 0.0
+
+transitions:
+  - name: t1
+    duration: 10.0
+    input_arcs:
+      p1: 1
+    output_arcs:
+      p3: 1
+    inhibitor_arcs:
+      p3: 1
+
+  - name: t2
+    duration: 5.0
+    input_arcs:
+      p2: 1
+    # A normal future output into p3 would inhibit t1 before it starts.
+    # Raise the stop signal in the last action update instead.
+    action_updates:
+      p3: "1 if stop_elapsed + dt >= 5.0 - 1e-12 else p3"
+      stop_elapsed: "stop_elapsed + dt"

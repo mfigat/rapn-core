@@ -1,0 +1,50 @@
+includes:
+  - subnetworks/robot_a1.yaml
+  - subnetworks/robot_a2.yaml
+  - subnetworks/robot_b.yaml
+
+delta_t: 1.0
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  # Robot A1: Source -> Hangar
+  A1_Available: 1
+  A1_BoxFound: 0
+  A1_AtBox: 0
+  A1_Holding: 0
+  A1_AtHangar: 0
+  A1_ToCharger: 0
+  A1_AtCharger: 0
+  A1_Charging: 0
+  A1_energy: 45
+
+  # Robot A2: Source -> Hangar
+  A2_Available: 1
+  A2_BoxFound: 0
+  A2_AtBox: 0
+  A2_Holding: 0
+  A2_AtHangar: 0
+  A2_ToCharger: 0
+  A2_AtCharger: 0
+  A2_Charging: 0
+  A2_energy: 45
+
+  # Robot B: Hangar -> Construction site
+  B_Available: 1
+  B_BoxFound: 0
+  B_AtBox: 0
+  B_Holding: 0
+  B_AtConstruction: 0
+  B_ToCharger: 0
+  B_AtCharger: 0
+  B_Charging: 0
+  B_energy: 45
+
+  # Environment / logistics pipeline
+  BoxesAtSource: 8
+  BoxesAtHangar: 0
+  BoxesAtConstruction: 0
+
+  # Shared charger resource: mutual exclusion
+  ChargerAvailable: 1

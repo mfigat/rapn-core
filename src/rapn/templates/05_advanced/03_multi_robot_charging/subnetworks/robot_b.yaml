@@ -1,0 +1,75 @@
+transitions:
+
+  - name: B_FindBox
+    duration: 2.0
+    input_arcs:
+      B_Available: 1
+      BoxesAtHangar: 1
+    output_arcs:
+      B_BoxFound: 1
+
+  - name: B_MoveToBox
+    duration: 2.0
+    input_arcs:
+      B_BoxFound: 1
+    output_arcs:
+      B_AtBox: 1
+
+  - name: B_PickBox
+    duration: 1.0
+    input_arcs:
+      B_AtBox: 1
+    output_arcs:
+      B_Holding: 1
+
+  - name: B_MoveToConstruction
+    duration: 3.0
+    input_arcs:
+      B_Holding: 1
+    output_arcs:
+      B_AtConstruction: 1
+
+  - name: B_DropBox
+    duration: 1.0
+    input_arcs:
+      B_AtConstruction: 1
+    output_arcs:
+      B_Available: 1
+      BoxesAtConstruction: 1
+      BoxesAtSource: 1   # regenerate source inventory
+
+  # 🔋 charging (identyczny schemat)
+  - name: B_GoCharge
+    duration: 0.0
+    priority: 10
+    guard: "B_energy < 20"
+    input_arcs:
+      B_Available: 1
+    output_arcs:
+      B_ToCharger: 1
+
+  - name: B_MoveToCharger
+    duration: 3.0
+    input_arcs:
+      B_ToCharger: 1
+    output_arcs:
+      B_AtCharger: 1
+
+  - name: B_StartCharging
+    duration: 0.0
+    priority: 10
+    input_arcs:
+      B_AtCharger: 1
+      ChargerAvailable: 1
+    output_arcs:
+      B_Charging: 1
+
+  - name: B_Charge
+    duration: 5.0
+    input_arcs:
+      B_Charging: 1
+    output_arcs:
+      B_Available: 1
+      ChargerAvailable: 1
+    action_updates:
+      B_energy: "100"

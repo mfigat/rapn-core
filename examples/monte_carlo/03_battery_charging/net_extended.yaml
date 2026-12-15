@@ -1,0 +1,94 @@
+# Simulation step in abstract time units.
+delta_t: 0.1
+selection_policy: priority
+# Do not start overlapping instances of the same transition.
+allow_multiple_instances_of_same_transition: false
+
+# Initial tokens, state variables and configurable parameters.
+marking:
+  idle: 1  # One shared token serializes driving and charging actions.
+  battery: 70.0  # Initial energy; abstract units, not measured battery data.
+  battery_charging_rate: 10.0  # Nominal rate, scaled during recharge.
+  battery_max_capacity: 100.0  # Upper clamp used in the recharge expression.
+  battery_min_capacity: 30.0  # Activation threshold, not a hard lower bound.
+  charging: 0  # Mode flag: 0 for driving, 1 for charging.
+  fully_recharged: 0  # The example runner stops when this becomes 1.
+
+  # Speed profile and accumulated driving time.
+  speed: 0.0  # Current speed; selected by drive updates, zero while charging.
+  speed_initial: 1.0  # Speed before the switch.
+  speed_after_switch: 2.0  # Speed after the switch.
+  speed_switch_time: 4.0  # Switch after four units spent driving.
+  drive_elapsed: 0.0  # Updated only by drive; not reset in this first-cycle example.
+
+  # Driving demand = base_consumption + speed_cost * speed squared.
+  base_consumption: 1.0
+  speed_cost: 2.0
+
+  # Calculated rates, recorded in the CSV traces.
+  consumption_rate: 0.0
+  charge_rate: 0.0
+  minimum_charge_fraction: 0.2  # Keep charging at least at 20% of nominal rate.
+transitions:
+
+# Repeat one-unit driving actions while the activation guard allows them.
+- name: drive
+  duration: 1.0  # Action duration; updates use smaller simulation steps.
+  # Take the shared idle token at activation; return it on completion.
+  input_arcs:
+    idle: 1
+  output_arcs:
+    idle: 1
+  # Checked at activation; crossing the threshold does not interrupt this action.
+  guard: battery > battery_min_capacity and not charging
+  action_updates:
+    # Updates run in this order; later expressions see earlier results.
+    speed: speed_initial if drive_elapsed < speed_switch_time else speed_after_switch
+    consumption_rate: base_consumption + speed_cost * speed * speed
+    # dt is the current update duration: rate multiplied by time gives energy.
+    battery: battery - consumption_rate * dt
+    drive_elapsed: drive_elapsed + dt
+    charge_rate: '0'
+
+# Switch mode after driving ends; no travel to a charger is represented.
+- name: begin_charging
+  duration: 0.1
+  # Take the shared idle token at activation; return it on completion.
+  input_arcs:
+    idle: 1
+  output_arcs:
+    idle: 1
+  guard: battery <= battery_min_capacity and not charging
+  action_updates:
+    charging: '1'
+    speed: '0'
+    consumption_rate: '0'
+
+# Repeat charging actions until capacity is reached.
+- name: recharge
+  duration: 1.0  # Action duration; updates use smaller simulation steps.
+  # Take the shared idle token at activation; return it on completion.
+  input_arcs:
+    idle: 1
+  output_arcs:
+    idle: 1
+  guard: charging and battery < battery_max_capacity
+  action_updates:
+    # Compute the rate from energy BEFORE this update, with a positive floor.
+    charge_rate: battery_charging_rate * max(minimum_charge_fraction, 1 - battery / battery_max_capacity)
+    # Apply the newly computed rate and clamp the resulting energy to capacity.
+    battery: min(battery_max_capacity, battery + charge_rate * dt)
+
+# Signal completion and clear the reported charging rate.
+- name: charge_complete
+  duration: 0.1
+  # Take the shared idle token at activation; return it on completion.
+  input_arcs:
+    idle: 1
+  output_arcs:
+    idle: 1
+  guard: charging and battery >= battery_max_capacity
+  action_updates:
+    charging: '0'
+    fully_recharged: '1'
+    charge_rate: '0'

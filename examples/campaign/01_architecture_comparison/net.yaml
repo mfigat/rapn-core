@@ -1,0 +1,25 @@
+metadata:
+  name: simple_architecture_comparison
+  description: Small model used to demonstrate RAPN Monte Carlo campaigns.
+
+delta_t: 0.1
+rng_seed: 42
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  Ready: 1
+  Done: 0
+  Failed: 0
+
+transitions:
+  - name: ExecuteMission
+    duration: 2.0
+    priority: 1
+    input_arcs:
+      Ready: 1
+    output_arcs:
+      Done: 1
+    completion_probability: 0.95
+    completion_failure_output_arcs:
+      Failed: 1

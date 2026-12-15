@@ -1,0 +1,81 @@
+# A small rover mission with movement, battery drain, recharging, and completion.
+
+delta_t: 0.2
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  Navigate: 1
+  Recharge: 0
+  Done: 0
+  x: 0.0
+  goal_x: 5.0
+  battery: 4.0
+  distance_to_goal: 5.0
+
+transitions:
+  - name: DriveForward
+    duration: 0.2
+    priority: 2
+    input_arcs:
+      Navigate: 1
+    output_arcs:
+      Navigate: 1
+    guard: "battery > battery_low and distance_to_goal > goal_tolerance"
+    action_ctx:
+      v: 0.4
+      drain: 0.2
+      battery_low: 1.0
+      goal_tolerance: 0.2
+    action_updates:
+      x: "min(goal_x, x + v * dt)"
+      battery: "max(0.0, battery - drain * dt)"
+      distance_to_goal: "abs(goal_x - x)"
+
+  - name: StartRecharge
+    duration: 0.1
+    priority: 6
+    input_arcs:
+      Navigate: 1
+    output_arcs:
+      Recharge: 1
+    guard: "battery <= battery_low and distance_to_goal > goal_tolerance"
+    action_ctx:
+      battery_low: 1.0
+      goal_tolerance: 0.2
+
+  - name: ChargeBattery
+    duration: 0.2
+    priority: 3
+    input_arcs:
+      Recharge: 1
+    output_arcs:
+      Recharge: 1
+    guard: "battery < battery_full"
+    action_ctx:
+      charge_rate: 0.8
+      battery_full: 4.0
+    action_updates:
+      battery: "min(battery_full, battery + charge_rate * dt)"
+
+  - name: ResumeNavigation
+    duration: 0.1
+    priority: 6
+    input_arcs:
+      Recharge: 1
+    output_arcs:
+      Navigate: 1
+    guard: "battery >= battery_full"
+    action_ctx:
+      battery_full: 4.0
+
+  - name: ReachGoal
+    duration: 0.1
+    priority: 10
+    input_arcs:
+      Navigate: 1
+    output_arcs:
+      Done: 1
+    guard: "distance_to_goal <= goal_tolerance"
+    action_ctx:
+      goal_tolerance: 0.2

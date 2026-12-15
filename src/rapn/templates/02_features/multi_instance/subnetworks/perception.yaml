@@ -1,0 +1,8 @@
+transitions:
+  - name: FindBox
+    duration: 2.0
+    input_arcs:
+      Ready: 1
+    output_arcs:
+      Found: 1
+    allow_multiple_instances: true

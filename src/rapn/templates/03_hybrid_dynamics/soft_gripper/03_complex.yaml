@@ -1,0 +1,258 @@
+delta_t: 0.1
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  Idle: 1
+  Inflating: 0
+  Conforming: 0
+  Grasping: 0
+  Releasing: 0
+  Fault: 0
+
+  object_present: 1
+
+  pressure: 0.0
+  force: 0.0
+  contact_area: 0.0
+  slip: 1.0
+  hold_time: 0.0
+  compressed_air: 10.0
+
+transitions:
+
+  - name: StartInflation
+    duration: 0.1
+    priority: 5
+    input_arcs:
+      Idle: 1
+    output_arcs:
+      Inflating: 1
+    guard: "object_present >= 1 and compressed_air > 0.2"
+    action_updates:
+      hold_time: "0.0"
+      slip: "1.0"
+      contact_area: "0.0"
+      force: "0.0"
+
+  - name: Inflate
+    duration: 0.1
+    priority: 3
+    input_arcs:
+      Inflating: 1
+    output_arcs:
+      Inflating: 1
+    guard: "pressure < p_contact and compressed_air > air_step"
+    action_updates:
+      pressure: "pressure + rate_in * dt"
+      force: "k_force * (pressure + rate_in * dt) * (0.2 + contact_area)"
+      compressed_air: "compressed_air - air_step"
+      hold_time: "0.0"
+    action_ctx:
+      rate_in: 1.8
+      k_force: 1.2
+      p_contact: 0.8
+      air_step: 0.08
+
+  - name: DetectContact
+    duration: 0.1
+    priority: 6
+    input_arcs:
+      Inflating: 1
+    output_arcs:
+      Conforming: 1
+    guard: "pressure >= p_contact"
+    action_updates:
+      contact_area: "0.2"
+      slip: "0.8"
+      hold_time: "0.0"
+    action_ctx:
+      p_contact: 0.8
+
+  - name: Conform
+    duration: 0.1
+    priority: 4
+    input_arcs:
+      Conforming: 1
+    output_arcs:
+      Conforming: 1
+    guard: "contact_area < contact_target and compressed_air > air_step"
+    action_updates:
+      pressure: "pressure + rate_in * dt"
+      contact_area: "contact_area + area_rate * dt"
+      force: "k_force * (pressure + rate_in * dt) * (contact_area + area_rate * dt)"
+      slip: "slip - slip_decay * dt"
+      compressed_air: "compressed_air - air_step"
+      hold_time: "0.0"
+    action_ctx:
+      rate_in: 1.2
+      area_rate: 0.9
+      k_force: 1.2
+      slip_decay: 1.5
+      contact_target: 1.0
+      air_step: 0.06
+
+  - name: LockGrasp
+    duration: 0.1
+    priority: 7
+    input_arcs:
+      Conforming: 1
+    output_arcs:
+      Grasping: 1
+    guard: "force >= force_threshold and slip <= slip_threshold"
+    action_updates:
+      hold_time: "0.0"
+    action_ctx:
+      force_threshold: 1.4
+      slip_threshold: 0.2
+
+  - name: ContinueConforming
+    duration: 0.1
+    priority: 2
+    input_arcs:
+      Conforming: 1
+    output_arcs:
+      Conforming: 1
+    guard: "force < force_threshold and compressed_air > air_step"
+    action_updates:
+      pressure: "pressure + rate_in * dt"
+      force: "k_force * (pressure + rate_in * dt) * contact_area"
+      slip: "slip - slip_decay * dt"
+      compressed_air: "compressed_air - air_step"
+    action_ctx:
+      rate_in: 0.8
+      k_force: 1.2
+      slip_decay: 0.8
+      force_threshold: 1.4
+      air_step: 0.04
+
+  - name: Hold
+    duration: 0.1
+    priority: 3
+    input_arcs:
+      Grasping: 1
+    output_arcs:
+      Grasping: 1
+    guard: "hold_time < hold_limit and pressure > leak_step"
+    action_updates:
+      pressure: "pressure - leak_step"
+      force: "k_force * (pressure - leak_step) * contact_area"
+      slip: "slip + slip_growth * dt"
+      hold_time: "hold_time + dt"
+    action_ctx:
+      leak_step: 0.01
+      k_force: 1.2
+      slip_growth: 0.15
+      hold_limit: 2.0
+
+  - name: SlipRecovery
+    duration: 0.1
+    priority: 6
+    input_arcs:
+      Grasping: 1
+    output_arcs:
+      Grasping: 1
+    guard: "slip > slip_recovery_threshold and compressed_air > air_step and pressure < p_max_recovery"
+    action_updates:
+      pressure: "pressure + recovery_rate * dt"
+      force: "k_force * (pressure + recovery_rate * dt) * contact_area"
+      slip: "slip - recovery_gain * dt"
+      compressed_air: "compressed_air - air_step"
+      hold_time: "hold_time + dt"
+    action_ctx:
+      recovery_rate: 0.9
+      recovery_gain: 1.8
+      k_force: 1.2
+      slip_recovery_threshold: 0.12
+      p_max_recovery: 1.8
+      air_step: 0.05
+
+  - name: BeginRelease
+    duration: 0.1
+    priority: 7
+    input_arcs:
+      Grasping: 1
+    output_arcs:
+      Releasing: 1
+    guard: "hold_time >= hold_limit"
+    action_ctx:
+      hold_limit: 2.0
+
+  - name: Vent
+    duration: 0.1
+    priority: 4
+    input_arcs:
+      Releasing: 1
+    output_arcs:
+      Releasing: 1
+    guard: "pressure > vent_threshold"
+    action_updates:
+      pressure: "pressure - vent_rate * dt"
+      force: "k_force * (pressure - vent_rate * dt) * contact_area"
+      slip: "1.0"
+      contact_area: "contact_area - area_release_rate * dt"
+      hold_time: "0.0"
+    action_ctx:
+      vent_rate: 2.5
+      k_force: 1.2
+      area_release_rate: 1.2
+      vent_threshold: 0.1
+
+  - name: FinishRelease
+    duration: 0.1
+    priority: 8
+    input_arcs:
+      Releasing: 1
+    output_arcs:
+      Idle: 1
+    guard: "pressure <= vent_threshold"
+    action_updates:
+      pressure: "0.0"
+      force: "0.0"
+      contact_area: "0.0"
+      slip: "1.0"
+      hold_time: "0.0"
+    action_ctx:
+      vent_threshold: 0.1
+
+  - name: InflateFault
+    duration: 0.1
+    priority: 10
+    input_arcs:
+      Inflating: 1
+    output_arcs:
+      Fault: 1
+    guard: "pressure > p_fault"
+    action_updates:
+      force: "0.0"
+      hold_time: "0.0"
+    action_ctx:
+      p_fault: 2.0
+
+  - name: ConformFault
+    duration: 0.1
+    priority: 10
+    input_arcs:
+      Conforming: 1
+    output_arcs:
+      Fault: 1
+    guard: "pressure > p_fault"
+    action_updates:
+      force: "0.0"
+      hold_time: "0.0"
+    action_ctx:
+      p_fault: 2.0
+
+  - name: GraspFault
+    duration: 0.1
+    priority: 10
+    input_arcs:
+      Grasping: 1
+    output_arcs:
+      Fault: 1
+    guard: "pressure > p_fault"
+    action_updates:
+      force: "0.0"
+      hold_time: "0.0"
+    action_ctx:
+      p_fault: 2.0

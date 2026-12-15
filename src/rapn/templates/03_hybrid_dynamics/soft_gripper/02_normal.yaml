@@ -1,0 +1,78 @@
+delta_t: 0.1
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  Idle: 1
+  Grasping: 0
+
+  pressure: 0.0
+  force: 0.0
+  hold_time: 0.0
+
+transitions:
+  - name: Inflate
+    duration: 0.1
+    priority: 2
+    input_arcs:
+      Idle: 1
+    output_arcs:
+      Idle: 1
+    guard: "pressure < p_target"
+    action_updates:
+      pressure: "min(p_target, pressure + rate_in * dt)"
+      force: "k_force * min(p_target, pressure + rate_in * dt)"
+      hold_time: "0.0"
+    action_ctx:
+      rate_in: 2.0
+      k_force: 1.5
+      p_target: 1.2
+
+  - name: Grasp
+    duration: 0.1
+    priority: 3
+    input_arcs:
+      Idle: 1
+    output_arcs:
+      Grasping: 1
+    guard: "force >= grasp_threshold"
+    action_updates:
+      pressure: "pressure"
+      force: "force"
+      hold_time: "0.0"
+    action_ctx:
+      grasp_threshold: 1.5
+
+  - name: Hold
+    duration: 0.1
+    priority: 2
+    input_arcs:
+      Grasping: 1
+    output_arcs:
+      Grasping: 1
+    guard: "hold_time < hold_limit"
+    action_updates:
+      pressure: "max(0.0, pressure - leak_rate * dt)"
+      force: "k_force * max(0.0, pressure - leak_rate * dt)"
+      hold_time: "hold_time + dt"
+    action_ctx:
+      leak_rate: 0.05
+      k_force: 1.5
+      hold_limit: 1.5
+
+  - name: Release
+    duration: 0.1
+    priority: 3
+    input_arcs:
+      Grasping: 1
+    output_arcs:
+      Idle: 1
+    guard: "hold_time >= hold_limit"
+    action_updates:
+      pressure: "max(0.0, pressure - rate_out * dt)"
+      force: "k_force * max(0.0, pressure - rate_out * dt)"
+      hold_time: "0.0"
+    action_ctx:
+      rate_out: 3.0
+      k_force: 1.5
+      hold_limit: 1.5

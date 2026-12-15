@@ -1,0 +1,21 @@
+# Two-action scheduling example; net standby power is zero.
+delta_t: 0.1
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+marking:
+  Ready: 1
+  Next: 0
+  Done: 0
+  Energy: 10.0
+resource_places: [Energy]
+transitions:
+  - name: First
+    duration: 0.15
+    input_arcs: {Ready: 1}
+    output_arcs: {Next: 1}
+    resource_rates: {Energy: -2.0}
+  - name: Second
+    duration: 0.15
+    input_arcs: {Next: 1}
+    output_arcs: {Done: 1}
+    resource_rates: {Energy: -1.0}

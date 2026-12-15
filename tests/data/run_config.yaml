@@ -1,0 +1,10 @@
+model: simple.yaml
+steps: 5
+trace_mode: latest
+save_trace: false
+save_html_analysis: false
+full_marking_hover: false
+html_mode: embed
+html_auto_open: false
+html_live:
+output_dir:

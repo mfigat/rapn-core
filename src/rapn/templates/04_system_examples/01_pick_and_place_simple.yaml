@@ -1,0 +1,66 @@
+# Simple pick-and-place workflow.
+# Demonstrates discrete task phases, guards, and resource consumption.
+
+delta_t: 0.5
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+resource_places:
+  - energy
+
+marking:
+  Idle: 1
+  ObjectDetected: 0
+  ObjectGrasped: 0
+  ObjectPlaced: 0
+  Done: 0
+  energy: 20.0
+  confidence: 0.0
+
+transitions:
+  - name: DetectObject
+    duration: 1.0
+    priority: 4
+    input_arcs:
+      Idle: 1
+    output_arcs:
+      ObjectDetected: 1
+    resource_rates:
+      energy: -0.5
+    resource_limits:
+      energy: [0.0, 100.0]
+    action_updates:
+      confidence: "min(1.0, confidence + 0.6 * dt)"
+
+  - name: GraspObject
+    duration: 1.5
+    priority: 3
+    input_arcs:
+      ObjectDetected: 1
+    output_arcs:
+      ObjectGrasped: 1
+    guard: "confidence >= 0.5 and energy > 5.0"
+    resource_rates:
+      energy: -1.0
+    resource_limits:
+      energy: [0.0, 100.0]
+
+  - name: PlaceObject
+    duration: 1.0
+    priority: 2
+    input_arcs:
+      ObjectGrasped: 1
+    output_arcs:
+      ObjectPlaced: 1
+    resource_rates:
+      energy: -0.8
+    resource_limits:
+      energy: [0.0, 100.0]
+
+  - name: CompleteTask
+    duration: 0.1
+    priority: 10
+    input_arcs:
+      ObjectPlaced: 1
+    output_arcs:
+      Done: 1

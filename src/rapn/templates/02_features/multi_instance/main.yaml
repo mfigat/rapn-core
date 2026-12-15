@@ -1,0 +1,15 @@
+includes:
+  - subnetworks/perception.yaml
+  - subnetworks/transport.yaml
+
+delta_t: 1.0
+selection_policy: priority     # "priority", "random", "priority_prob"
+allow_multiple_instances_of_same_transition: false
+
+resource_places:
+  - energy
+
+marking:
+  Ready: 3
+  Done: 0
+  energy: 12.0

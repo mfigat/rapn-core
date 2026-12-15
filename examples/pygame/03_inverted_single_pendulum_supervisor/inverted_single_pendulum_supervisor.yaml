@@ -1,0 +1,400 @@
+# RAPN controller for a cart-mounted inverted pendulum.
+#
+# Simplified demonstrator:
+# - theta = 0 means upright.
+# - theta = pi means hanging downward.
+# - The cart moves left/right using a single control input u.
+# - Gravity is included through sin(theta).
+# - This is a compact visualization/demo model, not a high-fidelity physical model.
+
+metadata:
+  name: cart_single_inverted_pendulum_rapn_demo
+  category: 06_pygame
+  description: >
+    Compact RAPN-controlled cart inverted pendulum demo. RAPN selects discrete
+    actions such as push left, push right, brake, coast, and hold upright.
+  version: 1.0
+
+delta_t: 0.05
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  Idle: 1
+  SwingUp: 0
+  Balance: 0
+  Balanced: 0
+  Done: 0
+  Failed: 0
+
+  dt: 0.05
+
+  # Control input selected by RAPN.
+  u_current: 0.0
+  u_positive: 0
+  u_negative: 0
+  u_zero: 1
+
+  # Pendulum state.
+  theta: 3.14159
+  omega: 0.0
+  theta_upright_signed: 3.14159
+  theta_upright_error: 3.14159
+
+  # Cart state.
+  cart_x: 390.0
+  cart_v: 0.0
+  cart_y: 430.0
+  cart_min_x: 80.0
+  cart_max_x: 900.0
+  cart_v_limit: 260.0
+
+  # Visualization geometry.
+  pivot_x: 390.0
+  pivot_y: 430.0
+  L: 190.0
+  mass_x: 390.0
+  mass_y: 620.0
+
+  # Supervisor values.
+  energy: 500.0
+  time_used: 0.0
+  stable_time: 0.0
+  start_delay: 1.0
+  target_time: 35.0
+  required_stable_time: 4.0
+
+  upright_theta: 0.9
+  upright_omega: 6.0
+  balanced_enter_theta: 0.18
+  balanced_leave_theta: 0.32
+  balanced_omega: 1.0
+  omega_limit: 14.0
+
+  deadband_theta: 0.04
+  deadband_omega: 0.12
+  swingup_brake_omega: 5.0
+
+  pi: 3.141592653589793
+  two_pi: 6.283185307179586
+
+transitions:
+  - name: WaitBeforeStart
+    duration: 0.05
+    priority: 50
+    input_arcs: {Idle: 1}
+    output_arcs: {Idle: 1}
+    guard: "time_used < start_delay"
+    action_ctx:
+      cart_friction: 0.98
+    action_updates:
+      time_used: "time_used + dt"
+      cart_v: "cart_friction * cart_v"
+      cart_x: "max(cart_min_x, min(cart_max_x, cart_x + cart_v * dt))"
+      pivot_x: "cart_x"
+      pivot_y: "cart_y"
+      u_current: "0.0"
+      u_positive: "0"
+      u_negative: "0"
+      u_zero: "1"
+      mass_x: "pivot_x + L * sin(theta)"
+      mass_y: "pivot_y - L * cos(theta)"
+
+  - name: StartSwingUp
+    duration: 0.05
+    priority: 60
+    input_arcs: {Idle: 1}
+    output_arcs: {SwingUp: 1}
+    guard: "time_used >= start_delay"
+    action_updates:
+      u_current: "0.0"
+      u_positive: "0"
+      u_negative: "0"
+      u_zero: "1"
+
+  - name: DetectFailureSwingUp
+    duration: 0.01
+    priority: 100
+    input_arcs: {SwingUp: 1}
+    output_arcs: {Failed: 1}
+    guard: "abs(omega) > omega_limit or energy <= 0 or time_used >= target_time"
+    action_updates:
+      u_current: "0.0"
+      u_positive: "0"
+      u_negative: "0"
+      u_zero: "1"
+
+  - name: SwingUpBrakeHighVelocity
+    duration: 0.05
+    priority: 30
+    input_arcs: {SwingUp: 1}
+    output_arcs: {SwingUp: 1}
+    guard: "abs(omega) > swingup_brake_omega"
+    action_ctx:
+      u: 0.0
+      g: 2.4
+      damping: 0.22
+      cart_gain: 45.0
+      cart_friction: 0.92
+      energy_drain: 0.10
+    action_updates:
+      omega: "omega + (g * sin(theta) - damping * omega - 0.02 * cart_v * cos(theta)) * dt"
+      theta: "((theta + omega * dt + pi) % two_pi) - pi"
+      cart_v: "max(-cart_v_limit, min(cart_v_limit, cart_friction * cart_v + cart_gain * u * dt))"
+      cart_x: "max(cart_min_x, min(cart_max_x, cart_x + cart_v * dt))"
+      pivot_x: "cart_x"
+      pivot_y: "cart_y"
+      u_current: "u"
+      u_positive: "0"
+      u_negative: "0"
+      u_zero: "1"
+      theta_upright_signed: "((theta + pi) % two_pi) - pi"
+      theta_upright_error: "abs(theta_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      mass_x: "pivot_x + L * sin(theta)"
+      mass_y: "pivot_y - L * cos(theta)"
+
+  - name: SwingUpPushPositive
+    duration: 0.05
+    priority: 20
+    input_arcs: {SwingUp: 1}
+    output_arcs: {SwingUp: 1}
+    guard: "omega >= 0 and theta_upright_error > upright_theta"
+    action_ctx:
+      u: 7.0
+      g: 2.4
+      damping: 0.05
+      cart_gain: 70.0
+      cart_friction: 0.995
+      energy_drain: 1.0
+    action_updates:
+      omega: "omega + (g * sin(theta) - damping * omega - 0.02 * cart_v * cos(theta) + 0.25 * u * cos(theta)) * dt"
+      theta: "((theta + omega * dt + pi) % two_pi) - pi"
+      cart_v: "max(-cart_v_limit, min(cart_v_limit, cart_friction * cart_v + cart_gain * u * dt))"
+      cart_x: "max(cart_min_x, min(cart_max_x, cart_x + cart_v * dt))"
+      pivot_x: "cart_x"
+      pivot_y: "cart_y"
+      u_current: "u"
+      u_positive: "1"
+      u_negative: "0"
+      u_zero: "0"
+      theta_upright_signed: "((theta + pi) % two_pi) - pi"
+      theta_upright_error: "abs(theta_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      mass_x: "pivot_x + L * sin(theta)"
+      mass_y: "pivot_y - L * cos(theta)"
+
+  - name: SwingUpPushNegative
+    duration: 0.05
+    priority: 20
+    input_arcs: {SwingUp: 1}
+    output_arcs: {SwingUp: 1}
+    guard: "omega < 0 and theta_upright_error > upright_theta"
+    action_ctx:
+      u: -7.0
+      g: 2.4
+      damping: 0.05
+      cart_gain: 70.0
+      cart_friction: 0.995
+      energy_drain: 1.0
+    action_updates:
+      omega: "omega + (g * sin(theta) - damping * omega - 0.02 * cart_v * cos(theta) + 0.25 * u * cos(theta)) * dt"
+      theta: "((theta + omega * dt + pi) % two_pi) - pi"
+      cart_v: "max(-cart_v_limit, min(cart_v_limit, cart_friction * cart_v + cart_gain * u * dt))"
+      cart_x: "max(cart_min_x, min(cart_max_x, cart_x + cart_v * dt))"
+      pivot_x: "cart_x"
+      pivot_y: "cart_y"
+      u_current: "u"
+      u_positive: "0"
+      u_negative: "1"
+      u_zero: "0"
+      theta_upright_signed: "((theta + pi) % two_pi) - pi"
+      theta_upright_error: "abs(theta_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      mass_x: "pivot_x + L * sin(theta)"
+      mass_y: "pivot_y - L * cos(theta)"
+
+  - name: SwitchToBalance
+    duration: 0.05
+    priority: 70
+    input_arcs: {SwingUp: 1}
+    output_arcs: {Balance: 1}
+    guard: "theta_upright_error <= upright_theta and abs(omega) <= upright_omega"
+    action_updates:
+      u_current: "0.0"
+      u_positive: "0"
+      u_negative: "0"
+      u_zero: "1"
+
+  - name: DetectFailureBalance
+    duration: 0.01
+    priority: 100
+    input_arcs: {Balance: 1}
+    output_arcs: {Failed: 1}
+    guard: "abs(omega) > omega_limit or energy <= 0 or time_used >= target_time"
+    action_updates:
+      u_current: "0.0"
+      u_positive: "0"
+      u_negative: "0"
+      u_zero: "1"
+
+  - name: BalancePushLeft
+    duration: 0.05
+    priority: 25
+    input_arcs: {Balance: 1}
+    output_arcs: {Balance: 1}
+    guard: "(theta_upright_signed + 0.18 * omega) > deadband_theta"
+    action_ctx:
+      u: -4.0
+      g: 3.0
+      damping: 0.28
+      cart_gain: 60.0
+      cart_friction: 0.96
+      energy_drain: 0.30
+    action_updates:
+      omega: "omega + (g * theta_upright_signed - damping * omega + 0.24 * u) * dt"
+      theta: "((theta + omega * dt + pi) % two_pi) - pi"
+      cart_v: "max(-cart_v_limit, min(cart_v_limit, cart_friction * cart_v + cart_gain * u * dt))"
+      cart_x: "max(cart_min_x, min(cart_max_x, cart_x + cart_v * dt))"
+      pivot_x: "cart_x"
+      pivot_y: "cart_y"
+      u_current: "u"
+      u_positive: "0"
+      u_negative: "1"
+      u_zero: "0"
+      theta_upright_signed: "((theta + pi) % two_pi) - pi"
+      theta_upright_error: "abs(theta_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      stable_time: "0.0"
+      mass_x: "pivot_x + L * sin(theta)"
+      mass_y: "pivot_y - L * cos(theta)"
+
+  - name: BalancePushRight
+    duration: 0.05
+    priority: 25
+    input_arcs: {Balance: 1}
+    output_arcs: {Balance: 1}
+    guard: "(theta_upright_signed + 0.18 * omega) < -deadband_theta"
+    action_ctx:
+      u: 4.0
+      g: 3.0
+      damping: 0.28
+      cart_gain: 60.0
+      cart_friction: 0.96
+      energy_drain: 0.30
+    action_updates:
+      omega: "omega + (g * theta_upright_signed - damping * omega + 0.24 * u) * dt"
+      theta: "((theta + omega * dt + pi) % two_pi) - pi"
+      cart_v: "max(-cart_v_limit, min(cart_v_limit, cart_friction * cart_v + cart_gain * u * dt))"
+      cart_x: "max(cart_min_x, min(cart_max_x, cart_x + cart_v * dt))"
+      pivot_x: "cart_x"
+      pivot_y: "cart_y"
+      u_current: "u"
+      u_positive: "1"
+      u_negative: "0"
+      u_zero: "0"
+      theta_upright_signed: "((theta + pi) % two_pi) - pi"
+      theta_upright_error: "abs(theta_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      stable_time: "0.0"
+      mass_x: "pivot_x + L * sin(theta)"
+      mass_y: "pivot_y - L * cos(theta)"
+
+  - name: BalanceSoftDamping
+    duration: 0.05
+    priority: 10
+    input_arcs: {Balance: 1}
+    output_arcs: {Balance: 1}
+    guard: "theta_upright_error <= upright_theta"
+    action_ctx:
+      u: 0.0
+      g: 3.0
+      damping: 0.42
+      cart_friction: 0.92
+      energy_drain: 0.04
+    action_updates:
+      omega: "omega + (g * theta_upright_signed - damping * omega) * dt"
+      theta: "((theta + omega * dt + pi) % two_pi) - pi"
+      cart_v: "cart_friction * cart_v"
+      cart_x: "max(cart_min_x, min(cart_max_x, cart_x + cart_v * dt))"
+      pivot_x: "cart_x"
+      pivot_y: "cart_y"
+      u_current: "0.0"
+      u_positive: "0"
+      u_negative: "0"
+      u_zero: "1"
+      theta_upright_signed: "((theta + pi) % two_pi) - pi"
+      theta_upright_error: "abs(theta_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      stable_time: "stable_time + dt if theta_upright_error <= deadband_theta and abs(omega) <= deadband_omega else 0.0"
+      mass_x: "pivot_x + L * sin(theta)"
+      mass_y: "pivot_y - L * cos(theta)"
+
+  - name: DetectBalanced
+    duration: 0.01
+    priority: 80
+    input_arcs: {Balance: 1}
+    output_arcs: {Balanced: 1}
+    guard: "theta_upright_error <= balanced_enter_theta and abs(omega) <= balanced_omega"
+    action_updates:
+      u_current: "0.0"
+      u_positive: "0"
+      u_negative: "0"
+      u_zero: "1"
+
+  - name: LoseBalancedState
+    duration: 0.01
+    priority: 60
+    input_arcs: {Balanced: 1}
+    output_arcs: {Balance: 1}
+    guard: "theta_upright_error > balanced_leave_theta or abs(omega) > balanced_omega"
+    action_updates:
+      stable_time: "0.0"
+
+  - name: HoldUpright
+    duration: 0.05
+    priority: 40
+    input_arcs: {Balanced: 1}
+    output_arcs: {Balanced: 1}
+    guard: "stable_time < required_stable_time"
+    action_ctx:
+      g: 3.0
+      damping: 0.55
+      cart_friction: 0.90
+      energy_drain: 0.03
+    action_updates:
+      omega: "omega + (g * theta_upright_signed - damping * omega) * dt"
+      theta: "((theta + omega * dt + pi) % two_pi) - pi"
+      cart_v: "cart_friction * cart_v"
+      cart_x: "max(cart_min_x, min(cart_max_x, cart_x + cart_v * dt))"
+      pivot_x: "cart_x"
+      pivot_y: "cart_y"
+      u_current: "0.0"
+      u_positive: "0"
+      u_negative: "0"
+      u_zero: "1"
+      theta_upright_signed: "((theta + pi) % two_pi) - pi"
+      theta_upright_error: "abs(theta_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      stable_time: "stable_time + dt if theta_upright_error <= deadband_theta and abs(omega) <= deadband_omega else 0.0"
+      mass_x: "pivot_x + L * sin(theta)"
+      mass_y: "pivot_y - L * cos(theta)"
+
+  - name: FinishExperiment
+    duration: 0.01
+    priority: 100
+    input_arcs: {Balanced: 1}
+    output_arcs: {Done: 1}
+    guard: "stable_time >= required_stable_time"
+    action_updates:
+      u_current: "0.0"
+      u_positive: "0"
+      u_negative: "0"
+      u_zero: "1"

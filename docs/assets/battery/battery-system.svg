@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="432pt" viewBox="0 0 792 432" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-14T14:35:36.463601</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 432 
+L 792 432 
+L 792 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 13.718415 418.349772 
+L 778.281585 418.349772 
+Q 781.85431 418.349772 781.85431 414.799776 
+L 781.85431 17.200224 
+Q 781.85431 13.650228 778.281585 13.650228 
+L 13.718415 13.650228 
+Q 10.14569 13.650228 10.14569 17.200224 
+L 10.14569 414.799776 
+Q 10.14569 418.349772 13.718415 418.349772 
+z
+" clip-path="url(#pe6a4db06e3)" style="fill: #f6f9fa; stroke: #66818d; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 38.727491 276.349932 
+L 253.090996 276.349932 
+Q 256.663721 276.349932 256.663721 272.799936 
+L 256.663721 123.700104 
+Q 256.663721 120.150108 253.090996 120.150108 
+L 38.727491 120.150108 
+Q 35.154766 120.150108 35.154766 123.700104 
+L 35.154766 272.799936 
+Q 35.154766 276.349932 38.727491 276.349932 
+z
+" clip-path="url(#pe6a4db06e3)" style="fill: #e0f0ef; stroke: #66818d; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 288.818247 276.349932 
+L 503.181753 276.349932 
+Q 506.754478 276.349932 506.754478 272.799936 
+L 506.754478 123.700104 
+Q 506.754478 120.150108 503.181753 120.150108 
+L 288.818247 120.150108 
+Q 285.245522 120.150108 285.245522 123.700104 
+L 285.245522 272.799936 
+Q 285.245522 276.349932 288.818247 276.349932 
+z
+" clip-path="url(#pe6a4db06e3)" style="fill: #e8edf8; stroke: #66818d; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 538.909004 276.349932 
+L 753.272509 276.349932 
+Q 756.845234 276.349932 756.845234 272.799936 
+L 756.845234 123.700104 
+Q 756.845234 120.150108 753.272509 120.150108 
+L 538.909004 120.150108 
+Q 535.336279 120.150108 535.336279 123.700104 
+L 535.336279 272.799936 
+Q 535.336279 276.349932 538.909004 276.349932 
+z
+" clip-path="url(#pe6a4db06e3)" style="fill: #f1e7f1; stroke: #66818d; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 38.727491 400.599792 
+L 753.272509 400.599792 
+Q 756.845234 400.599792 756.845234 397.049796 
+L 756.845234 333.149868 
+Q 756.845234 329.599872 753.272509 329.599872 
+L 38.727491 329.599872 
+Q 35.154766 329.599872 35.154766 333.149868 
+L 35.154766 397.049796 
+Q 35.154766 400.599792 38.727491 400.599792 
+z
+" clip-path="url(#pe6a4db06e3)" style="fill: #ffffff; stroke: #66818d; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: middle" x="396" y="45.600192" transform="rotate(-0 396 45.600192)">Robot energy system: one RAPN net</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="396" y="77.550156" transform="rotate(-0 396 77.550156)">net.yaml: composition, parameters and initial marking</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle" x="145.909244" y="148.550076" transform="rotate(-0 145.909244 148.550076)">Mobility</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="145.909244" y="176.950044" transform="rotate(-0 145.909244 176.950044)">RAPN subnet: mobility.yaml</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="145.909244" y="211.75786" transform="rotate(-0 145.909244 211.75786)">drive</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(113.78815 248.09703)">Select speed</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(103.4569 260.098983)">Consume energy</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 145.909244 327.922821 
+Q 145.909244 303.329902 145.909244 278.736982 
+" style="fill: none; stroke: #355564; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 148.909244 321.922821 
+L 145.909244 327.922821 
+L 142.909244 321.922821 
+" style="fill: none; stroke: #355564; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 142.909244 284.736982 
+L 145.909244 278.736982 
+L 148.909244 284.736982 
+" style="fill: none; stroke: #355564; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="156.627419" y="304.958145" transform="rotate(-0 156.627419 304.958145)">read / update</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle" x="396" y="148.550076" transform="rotate(-0 396 148.550076)">Charging</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="396" y="176.950044" transform="rotate(-0 396 176.950044)">RAPN subnet: charging.yaml</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="396" y="211.75786" transform="rotate(-0 396 211.75786)">recharge</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(337.457031 248.09664)">Calculate charging rate</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(352.689844 260.099374)">Replenish energy</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 396 327.922821 
+Q 396 303.329902 396 278.736982 
+" style="fill: none; stroke: #355564; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 399 321.922821 
+L 396 327.922821 
+L 393 321.922821 
+" style="fill: none; stroke: #355564; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 393 284.736982 
+L 396 278.736982 
+L 399 284.736982 
+" style="fill: none; stroke: #355564; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="406.718175" y="304.958145" transform="rotate(-0 406.718175 304.958145)">read / update</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle" x="646.090756" y="148.550076" transform="rotate(-0 646.090756 148.550076)">Control</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="646.090756" y="176.950044" transform="rotate(-0 646.090756 176.950044)">RAPN subnet: control.yaml</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(603.917788 205.156356)">begin_charging</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'" transform="translate(598.728881 218.359363)">charge_complete</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(613.790756 248.09664)">Switch mode</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(601.246225 260.099374)">Signal completion</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 646.090756 327.922821 
+Q 646.090756 303.329902 646.090756 278.736982 
+" style="fill: none; stroke: #355564; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 649.090756 321.922821 
+L 646.090756 327.922821 
+L 643.090756 321.922821 
+" style="fill: none; stroke: #355564; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 643.090756 284.736982 
+L 646.090756 278.736982 
+L 649.090756 284.736982 
+" style="fill: none; stroke: #355564; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="656.808932" y="304.958145" transform="rotate(-0 656.808932 304.958145)">read / update</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="396" y="352.319846" transform="rotate(-0 396 352.319846)">Shared marking</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="396" y="379.299816" transform="rotate(-0 396 379.299816)">battery: energy     charging: mode     idle: shared token     fully_recharged: completion</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe6a4db06e3">
+   <rect x="3.00024" y="3.00024" width="785.99952" height="425.99952"/>
+  </clipPath>
+ </defs>
+</svg>

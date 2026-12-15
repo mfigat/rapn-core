@@ -1,0 +1,103 @@
+site_name: RAPN Core
+site_url: https://mfigat.github.io/rapn-core/
+repo_url: https://github.com/mfigat/rapn-core
+repo_name: mfigat/rapn-core
+site_description: Resource-Aware Petri Nets — model, execute and evaluate robotic architectures
+strict: true
+theme:
+  name: material
+  language: en
+  font: false
+  icon:
+    logo: material/graph-outline
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+nav:
+  - Home: index.md
+  - Start:
+      - Installation: installation.md
+      - Docker: containers.md
+      - First execution: getting-started.md
+      - Learning paths: learning-paths.md
+      - Examples: examples.md
+      - Templates: templates.md
+  - Tutorials:
+      - Overview: tutorials/00-roadmap.md
+      - Battery example:
+          - 1. Drive and recharge: tutorials/07-battery-cycle.md
+          - 2. Variable rates: tutorials/07-battery-variable-rates.md
+          - 3. Modular system: tutorials/07-battery-modules.md
+      - 1. Define a model: tutorials/01-model-definition.md
+      - 2. Headless execution: tutorials/02-headless-config.md
+      - 3. Interactive scenes: tutorials/03-pygame-scene.md
+      - 4. Monte Carlo: tutorials/04-monte-carlo.md
+      - 5. Architecture campaigns: tutorials/05-campaigns.md
+      - 6. External actions: tutorials/06-ros2.md
+      - External models and campaigns: tutorials/08-external-projects.md
+  - User guide:
+      - Concepts: concepts.md
+      - Model format: model-format.md
+      - Headless runs: headless.md
+      - Outputs and reports: reports.md
+      - Trace configuration: tracing.md
+      - Transition outcomes: transition-outcomes.md
+      - Visualization: visualization.md
+      - Pygame: pygame.md
+      - Monte Carlo: monte-carlo.md
+      - Statistics: mc_statistics.md
+      - Campaigns: campaigns.md
+      - Model documentation: model-documentation.md
+      - Python API: api.md
+  - Research Applications and Case Studies:
+      - Publications and repositories: research-applications.md
+      - Research context: research.md
+      - Case study: article-case-study.md
+      - Release scope and reproducibility: reproducibility.md
+      - Simulation step: time-step-sensitivity.md
+      - Formalism comparison: formalism-comparison.md
+      - Citation: citation.md
+  - Contributing:
+      - License: license.md
+      - Development: development.md
+      - Local validation: local-testing.md
+      - Manual release checklist: release-checklist.md
+      - Release and archiving: release.md
+      - Zenodo and companion releases: zenodo.md
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: false
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+extra_css:
+  - stylesheets/extra.css
+extra:
+  generator: false

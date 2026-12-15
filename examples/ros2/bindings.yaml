@@ -1,0 +1,18 @@
+# Use with the rapn_ros2 tutorial_navigation_server mock action server.
+engine:
+  tick_period: 0.1
+  state_topic: /rapn/state
+  pause_while_action_pending: false
+actions:
+  - transition: Navigate
+    action_name: /tutorial/navigate_to_pose
+    action_type: nav2_msgs/action/NavigateToPose
+    completion_mode: external
+    timeout_sec: 10.0
+    goal:
+      pose:
+        header: {frame_id: map}
+        pose:
+          position: {x: 2.0, y: 1.0, z: 0.0}
+          orientation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}
+      behavior_tree: ''

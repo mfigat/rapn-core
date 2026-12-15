@@ -1,0 +1,57 @@
+# Contributing to RAPN
+
+Thank you for your interest in RAPN. The project is research software, so changes
+should preserve executable semantics, reproducibility, and small, reviewable
+commits.
+
+## License
+
+Contributions to RAPN are accepted under the project's [MIT License](LICENSE).
+Submit code and documentation that you have the right to contribute under these
+terms, and retain any applicable third-party copyright and license notices.
+
+## Development setup
+
+```bash
+bash scripts/setup/setup_dev.sh
+source scripts/setup/activate_dev.sh
+```
+
+## Before opening a pull request
+
+Run:
+
+```bash
+./scripts/validation/check_release.sh
+```
+
+At minimum, a change should:
+
+1. include or update tests for modified behavior;
+2. keep existing YAML examples working;
+3. update documentation when CLI/model behavior changes;
+4. avoid committing generated traces, Monte Carlo results, caches, or build artifacts;
+5. keep long-run trace growth bounded unless full diagnostic tracing is explicitly requested.
+
+## Tests
+
+Fast tests:
+
+```bash
+./scripts/dev/test.sh -m "not slow"
+```
+
+All tests, including long-run scalability checks:
+
+```bash
+./scripts/dev/test.sh
+```
+
+## Style
+
+RAPN uses Ruff for linting and formatting:
+
+```bash
+./scripts/dev/fix.sh
+./scripts/dev/check.sh
+```

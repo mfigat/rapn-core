@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: Cite this software artifact and the associated paper. Record the exact artifact
+  version and version DOI when assigned.
+title: 'RAPN Core: A Python Framework for Resource-Aware Petri Nets'
+type: software
+repository-code: https://github.com/mfigat/rapn-core
+url: https://github.com/mfigat/rapn-core
+abstract: General-purpose RAPN modeling, execution, Monte Carlo evaluation and reporting.
+license: MIT
+authors:
+- family-names: Figat
+  given-names: Maksym
+version: 0.2.0
+keywords:
+- Petri nets
+- robotics
+- architecture evaluation
+- Monte Carlo simulation
+- resource-aware modeling
+preferred-citation:
+  type: article
+  title: Resource-Aware Petri Nets for Robotic Architecture Evaluation
+  authors:
+  - family-names: Figat
+    given-names: Maksym
+  - family-names: Pinto
+    given-names: Alessandro
+  - family-names: Mackey
+    given-names: Ryan M.
+  journal: IEEE Robotics and Automation Letters
+  year: 2026
+  doi: 10.1109/LRA.2026.3754631
+  url: https://ieeexplore.ieee.org/document/11802924

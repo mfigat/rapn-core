@@ -1,0 +1,52 @@
+# Deterministic witnesses for three unsuccessful paths and a successful control.
+# These are separate transitions with independent inputs, not a probabilistic campaign.
+delta_t: 0.5
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+marking:
+  StartReady: 1
+  StartRejected: 0
+  StartDone: 0
+  CompletionReady: 1
+  CompletionRejected: 0
+  CompletionDone: 0
+  AbortReady: 1
+  AbortDone: 0
+  AbortCompletionRejected: 0
+  StopReady: 1
+  StopSignal: 0
+  StopElapsed: 0.0
+  SuccessReady: 1
+  SuccessDone: 0
+transitions:
+  - name: StartFailure
+    duration: 2.0
+    input_arcs: {StartReady: 1}
+    output_arcs: {StartDone: 1}
+    fire_probability: 0.0
+    fire_failure_output_arcs: {StartRejected: 1}
+    inhibitor_arcs: {StartRejected: 1}
+  - name: CompletionFailure
+    duration: 2.0
+    input_arcs: {CompletionReady: 1}
+    output_arcs: {CompletionDone: 1}
+    completion_probability: 0.0
+    completion_failure_output_arcs: {CompletionRejected: 1}
+  - name: InhibitedWork
+    duration: 4.0
+    input_arcs: {AbortReady: 1}
+    output_arcs: {AbortDone: 1}
+    inhibitor_arcs: {StopSignal: 1}
+    completion_failure_output_arcs: {AbortCompletionRejected: 1}
+  - name: RaiseStop
+    duration: 1.0
+    input_arcs: {StopReady: 1}
+    # Update the signal during execution; an ordinary future output could
+    # prevent InhibitedWork from starting through look-ahead inhibition.
+    action_updates:
+      StopSignal: "1 if StopElapsed + dt >= 1.0 else StopSignal"
+      StopElapsed: "StopElapsed + dt"
+  - name: SuccessfulWork
+    duration: 2.0
+    input_arcs: {SuccessReady: 1}
+    output_arcs: {SuccessDone: 1}

@@ -1,0 +1,32 @@
+# RAPN headless run configuration
+# Run with: rapn --config run.yaml
+
+model: net.yaml
+
+simulation:
+  steps: 100
+
+trace:
+  # compact: recommended for long runs; full: detailed short-run diagnostics
+  trace_detail: compact
+  # Optional overrides:
+  # step_log_interval: 10
+  # record_execution_markings: false
+  # record_blocked_transitions: false
+  # record_failed_transitions: true
+  save_trace_json: false
+
+output:
+  trace_mode: latest
+  save_trace: true
+  output_dir: generated
+
+analysis:
+  save_html_analysis: false
+  full_marking_hover: false
+
+html:
+  # cdn keeps generated files small; embed creates self-contained offline HTML
+  mode: cdn
+  auto_open: false
+  live: null

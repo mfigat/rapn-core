@@ -1,0 +1,38 @@
+includes:
+  - subnetworks/robot_a.yaml
+  - subnetworks/robot_b.yaml
+
+delta_t: 1.0
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  # robot A
+  A_Available: 1
+  A_BoxFound: 0
+  A_AtBox: 0
+  A_Holding: 0
+  A_AtHangar: 0
+  A_ToCharger: 0
+  A_AtCharger: 0
+  A_Charging: 0
+  A_energy: 100
+
+  # robot B
+  B_Available: 1
+  B_BoxFound: 0
+  B_AtBox: 0
+  B_Holding: 0
+  B_AtConstruction: 0
+  B_ToCharger: 0
+  B_AtCharger: 0
+  B_Charging: 0
+  B_energy: 100
+
+  # environment
+  BoxesAtSource: 5
+  BoxesAtHangar: 0
+  BoxesAtConstruction: 0
+
+  # shared resource
+  ChargerAvailable: 1

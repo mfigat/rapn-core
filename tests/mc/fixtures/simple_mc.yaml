@@ -1,0 +1,36 @@
+model: simple_net.yaml
+
+runs: 10
+steps: 100
+seed: 123
+
+sampling:
+  type: grid
+
+parameters:
+  - name: t1_duration
+    target: transitions.t1.duration
+    values: [2.0, 3.0, 4.0]
+
+success:
+  places: 
+    B:
+      # OPTIONS:
+      # gt: 0 - means that if M(B) > 0 then the run is a success
+      # ge: 0 - means that if M(B) >= 0 then the run is a success
+      # min: 0 - means that if M(B) >= 0 then the run is a success
+      # lt: 0 - means that if M(B) < 0 then the run is a success
+      # le: 0 - means that if M(B) <= 0 then the run
+      # max: 0 - means that if M(B) <= 0 then the run is a success
+      # eq: 0 - means that if M(B) == 0 then the run is a success
+      # or instead of a value you can specify a marking:
+      # initial.A
+      # current.A
+      
+      min: 3
+
+failure:
+  places:
+    # means that if M(C) >= 1 then the run is a failure
+    C:
+      lt: 3

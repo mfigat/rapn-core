@@ -1,0 +1,188 @@
+# Soft/worm-like chain robot moving toward randomly selected targets.
+# The model uses a simplified scalar distance_to_target and a five-segment
+# contraction wave. When the tip reaches the target neighborhood, a new target
+# distance is generated.
+
+metadata:
+  name: soft_chain_robot_target_seeking
+  category: 05_advanced
+  description: >
+    Resource-aware Petri net model of a worm-like chain robot. The net models
+    target assignment, peristaltic wave propagation, segment contraction/release,
+    tip progress, target detection, and repeated random target sampling.
+  version: 0.1
+
+
+delta_t: 0.2
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  NeedTarget: 1
+  Move: 0
+  TargetReached: 0
+  Done: 0
+  Failed: 0
+
+  Segment1Ready: 1
+  Segment2Ready: 1
+  Segment3Ready: 1
+  Segment4Ready: 1
+  Segment5Ready: 1
+
+  Wave1: 0
+  Wave2: 0
+  Wave3: 0
+  Wave4: 0
+  Wave5: 0
+  WaveDone: 0
+
+
+
+
+  distance_to_target: 0.0
+  target_tolerance: 0.25
+  progress_per_wave: 0.35
+
+  targets_reached: 0.0
+  target_goal: 5.0
+
+  energy: 180.0
+  grip: 60.0
+  grip_max: 60.0
+  cycles: 0.0
+
+transitions:
+  - name: SampleTarget
+    duration: 0.2
+    priority: 10
+    input_arcs:
+      NeedTarget: 1
+    output_arcs:
+      Move: 1
+    guard: "energy > 0 and grip > 0 and Done == 0"
+    action_ctx:
+      initial_distance: 4.0
+    action_updates:
+      distance_to_target: "initial_distance"
+      TargetReached: "0"
+
+  - name: StartWave
+    duration: 0.1
+    priority: 8
+    input_arcs:
+      Move: 1
+      Segment1Ready: 1
+    output_arcs:
+      Segment1Ready: 1
+      Wave1: 1
+    guard: "distance_to_target > target_tolerance and energy > 0 and grip > 0 and Done == 0"
+
+  - name: ContractSegment1
+    duration: 0.2
+    priority: 7
+    input_arcs:
+      Wave1: 1
+    output_arcs:
+      Wave2: 1
+    guard: "energy > 0 and grip > 0"
+    action_updates:
+      energy: "max(0.0, energy - 0.4)"
+
+  - name: ContractSegment2
+    duration: 0.2
+    priority: 7
+    input_arcs:
+      Wave2: 1
+    output_arcs:
+      Wave3: 1
+    guard: "energy > 0 and grip > 0"
+    action_updates:
+      energy: "max(0.0, energy - 0.4)"
+
+  - name: ContractSegment3
+    duration: 0.2
+    priority: 7
+    input_arcs:
+      Wave3: 1
+    output_arcs:
+      Wave4: 1
+    guard: "energy > 0 and grip > 0"
+    action_updates:
+      energy: "max(0.0, energy - 0.4)"
+
+  - name: ContractSegment4
+    duration: 0.2
+    priority: 7
+    input_arcs:
+      Wave4: 1
+    output_arcs:
+      Wave5: 1
+    guard: "energy > 0 and grip > 0"
+    action_updates:
+      energy: "max(0.0, energy - 0.4)"
+
+  - name: ContractSegment5
+    duration: 0.2
+    priority: 7
+    input_arcs:
+      Wave5: 1
+    output_arcs:
+      WaveDone: 1
+    guard: "energy > 0 and grip > 0"
+    action_updates:
+      energy: "max(0.0, energy - 0.4)"
+
+  - name: CompleteWave
+    duration: 0.2
+    priority: 8
+    input_arcs:
+      WaveDone: 1
+    output_arcs:
+      Move: 1
+    guard: "distance_to_target > target_tolerance"
+    action_updates:
+      distance_to_target: "max(0.0, distance_to_target - progress_per_wave)"
+      cycles: "cycles + 1.0"
+      energy: "max(0.0, energy - 0.8)"
+      grip: "min(grip_max, grip + 1.0)"
+
+  - name: DetectTargetReached
+    duration: 0.1
+    priority: 10
+    input_arcs:
+      Move: 1
+    output_arcs:
+      TargetReached: 1
+    guard: "distance_to_target <= target_tolerance"
+
+  - name: CountTargetAndResample
+    duration: 0.1
+    priority: 9
+    input_arcs:
+      TargetReached: 1
+    output_arcs:
+      NeedTarget: 1
+    guard: "energy > 0 and grip > 0 and targets_reached + 1.0 < target_goal"
+    action_updates:
+      targets_reached: "targets_reached + 1.0"
+
+  - name: CountFinalTarget
+    duration: 0.1
+    priority: 10
+    input_arcs:
+      TargetReached: 1
+    output_arcs:
+      Done: 1
+    guard: "targets_reached + 1.0 >= target_goal"
+    action_updates:
+      targets_reached: "targets_reached + 1.0"
+
+  - name: FailNoResources
+    duration: 0.1
+    priority: 10
+    input_arcs:
+      Move: 1
+    output_arcs:
+      Failed: 1
+    guard: "energy <= 0 or grip <= 0"

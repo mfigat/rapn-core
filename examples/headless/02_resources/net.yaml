@@ -1,0 +1,23 @@
+delta_t: 1.0
+selection_policy: priority 
+allow_multiple_instances_of_same_transition: false
+
+resource_places:
+  - energy
+
+marking:
+  Ready: 2
+  Done: 0
+  energy: 10.0
+
+transitions:
+  - name: Work
+    duration: 2.0
+    input_arcs:
+      Ready: 1
+    output_arcs:
+      Done: 1
+    resource_rates:
+      energy: -2.0
+    resource_limits:
+      energy: [0.0, 100.0]

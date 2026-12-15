@@ -1,0 +1,430 @@
+# RAPN controller for an inverted double pendulum.
+# The pendulum initially hangs downward. After 2 seconds, RAPN starts
+# swing-up control and then switches to balancing near the upright position.
+#
+# Angles:
+# - theta = 0 means upright.
+# - theta = pi means hanging downward.
+# - theta is wrapped to [-pi, pi] after each control update.
+
+metadata:
+  name: inverted_double_pendulum_swingup_rapn_controller
+  category: 04_system_examples
+  description: >
+    RAPN-based discrete controller for an inverted double pendulum. The model starts
+    with the pendulum hanging downward, waits for 2 seconds, performs swing-up control,
+    and then maintains the upright position.
+  version: 0.6
+
+delta_t: 0.05
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  Idle: 1
+  SwingUp: 0
+  Balance: 0
+  Balanced: 0
+  Done: 0
+  Failed: 0
+
+  theta1: 3.14159
+  theta2: 0.0
+  omega1: 0.0
+  omega2: 0.0
+
+  energy: 500.0
+  time_used: 0.0
+  stable_time: 0.0
+
+  start_delay: 2.0
+  target_time: 25.0
+  required_stable_time: 5.0
+
+  balance_theta_limit: 1.2
+  omega_limit: 12.0
+  upright_theta: 0.60
+  upright_omega: 3.5
+
+  balanced_enter_theta: 0.25 # threshold for entering Balanced from Balance
+  balanced_leave_theta: 0.35
+  balanced_omega: 1.0
+
+  deadband_theta: 0.03
+  deadband_omega: 0.1
+
+  pi: 3.141592653589793
+  two_pi: 6.283185307179586
+
+  theta1_upright_error: 3.14159
+  theta2_upright_error: 0.0
+
+  swingup_brake_omega: 4.0
+
+  theta1_upright_signed: 3.14159
+  theta2_upright_signed: 0.0
+
+transitions:
+  - name: WaitBeforeStart
+    duration: 0.05
+    priority: 5
+    input_arcs:
+      Idle: 1
+    output_arcs:
+      Idle: 1
+    guard: "time_used < start_delay"
+    action_updates:
+      time_used: "time_used + dt"
+
+  - name: StartSwingUp
+    duration: 0.05
+    priority: 10
+    input_arcs:
+      Idle: 1
+    output_arcs:
+      SwingUp: 1
+    guard: "time_used >= start_delay"
+
+  - name: DetectBalanced
+    duration: 0.01
+    priority: 30
+    input_arcs:
+      Balance: 1
+    output_arcs:
+      Balanced: 1
+    guard: "theta1_upright_error <= balanced_enter_theta and theta2_upright_error <= balanced_enter_theta and abs(omega1) <= balanced_omega and abs(omega2) <= balanced_omega"
+    
+  - name: DetectFailureSwingUp
+    duration: 0.01
+    priority: 100
+    input_arcs:
+      SwingUp: 1
+    output_arcs:
+      Failed: 1
+    guard: "abs(omega1) > omega_limit or abs(omega2) > omega_limit or energy <= 0 or time_used >= target_time"
+
+  - name: SwitchToBalance
+    duration: 0.05
+    priority: 20
+    input_arcs:
+      SwingUp: 1
+    output_arcs:
+      Balance: 1
+    guard: "theta1_upright_error <= upright_theta and theta2_upright_error <= upright_theta and abs(omega1) <= upright_omega and abs(omega2) <= upright_omega"
+
+  - name: LoseBalancedState
+    duration: 0.01
+    priority: 40
+    input_arcs:
+      Balanced: 1
+    output_arcs:
+      Balance: 1
+    guard: "theta1_upright_error > balanced_leave_theta or theta2_upright_error > balanced_leave_theta or abs(omega1) > balanced_omega or abs(omega2) > balanced_omega"
+    action_updates:
+      stable_time: "0.0"
+
+  - name: SwingUpApproachUprightBrake
+    duration: 0.05
+    priority: 15
+    input_arcs:
+      SwingUp: 1
+    output_arcs:
+      SwingUp: 1
+    guard: "theta1_upright_error <= upright_theta and (theta2_upright_error > upright_theta or abs(omega1) > upright_omega or abs(omega2) > upright_omega)"
+    action_ctx:
+      damping_near_upright: 0.75
+      energy_drain: 0.15
+    action_updates:
+      omega1: "omega1 * damping_near_upright"
+      omega2: "omega2 * damping_near_upright"
+      theta1: "((theta1 + omega1 * dt + pi) % two_pi) - pi"
+      theta2: "((theta2 + omega2 * dt + pi) % two_pi) - pi"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      theta1_upright_signed: "((theta1 + pi) % two_pi) - pi"
+      theta2_upright_signed: "((theta2 + pi) % two_pi) - pi"
+      theta1_upright_error: "abs(theta1_upright_signed)"
+      theta2_upright_error: "abs(theta2_upright_signed)"
+
+  - name: SwingUpBrakeHighVelocity
+    duration: 0.05
+    priority: 12
+    input_arcs:
+      SwingUp: 1
+    output_arcs:
+      SwingUp: 1
+    guard: "abs(omega1) > swingup_brake_omega"
+    action_ctx:
+      damping_high: 0.6
+      energy_drain: 0.2
+    action_updates:
+      omega1: "omega1 * damping_high"
+      omega2: "omega2 * damping_high"
+      theta1: "((theta1 + omega1 * dt + pi) % two_pi) - pi"
+      theta2: "((theta2 + omega2 * dt + pi) % two_pi) - pi"
+      theta1_upright_signed: "((theta1 + pi) % two_pi) - pi"
+      theta2_upright_signed: "((theta2 + pi) % two_pi) - pi"
+      theta1_upright_error: "abs(theta1_upright_signed)"
+      theta2_upright_error: "abs(theta2_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+
+  - name: SwingUpPushPositive
+    duration: 0.05
+    priority: 8
+    input_arcs:
+      SwingUp: 1
+    output_arcs:
+      SwingUp: 1
+    guard: "omega1 >= 0 and theta1_upright_error > upright_theta"
+    action_ctx:
+      u: 2.0
+      g1: 4.0
+      g2: 2.5
+      coupling: 0.7
+      damping: 0.04
+      energy_drain: 1.2
+    action_updates:
+      omega1: "omega1 + (u - g1 * sin(theta1) + coupling * sin(theta2) - damping * omega1) * dt"
+      omega2: "omega2 + (0.6 * u - g2 * sin(theta2) + coupling * sin(theta1) - damping * omega2) * dt"
+      theta1: "((theta1 + omega1 * dt + pi) % two_pi) - pi"
+      theta2: "((theta2 + omega2 * dt + pi) % two_pi) - pi"
+      theta1_upright_signed: "((theta1 + pi) % two_pi) - pi"
+      theta2_upright_signed: "((theta2 + pi) % two_pi) - pi"
+      theta1_upright_error: "abs(theta1_upright_signed)"
+      theta2_upright_error: "abs(theta2_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+
+  - name: SwingUpPushNegative
+    duration: 0.05
+    priority: 8
+    input_arcs:
+      SwingUp: 1
+    output_arcs:
+      SwingUp: 1
+    guard: "omega1 < 0 and theta1_upright_error > upright_theta"
+    action_ctx:
+      u: -2.0
+      g1: 4.0
+      g2: 2.5
+      coupling: 0.7
+      damping: 0.04
+      energy_drain: 1.2
+    action_updates:
+      omega1: "omega1 + (u - g1 * sin(theta1) + coupling * sin(theta2) - damping * omega1) * dt"
+      omega2: "omega2 + (0.6 * u - g2 * sin(theta2) + coupling * sin(theta1) - damping * omega2) * dt"
+      theta1: "((theta1 + omega1 * dt + pi) % two_pi) - pi"
+      theta2: "((theta2 + omega2 * dt + pi) % two_pi) - pi"
+      theta1_upright_signed: "((theta1 + pi) % two_pi) - pi"
+      theta2_upright_signed: "((theta2 + pi) % two_pi) - pi"
+      theta1_upright_error: "abs(theta1_upright_signed)"
+      theta2_upright_error: "abs(theta2_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+
+  - name: DetectFailureBalance
+    duration: 0.01
+    priority: 100
+    input_arcs:
+      Balance: 1
+    output_arcs:
+      Failed: 1
+    guard: "abs(omega1) > omega_limit or abs(omega2) > omega_limit or energy <= 0 or time_used >= target_time"
+
+  - name: BalanceBrakeHighVelocity
+    duration: 0.05
+    priority: 10
+    input_arcs:
+      Balance: 1
+    output_arcs:
+      Balance: 1
+    guard: "abs(omega1) > upright_omega or abs(omega2) > upright_omega"
+    action_ctx:
+      damping_balance: 0.75
+      energy_drain: 0.1
+    action_updates:
+      omega1: "omega1 * damping_balance"
+      omega2: "omega2 * damping_balance"
+      theta1: "((theta1 + omega1 * dt + pi) % two_pi) - pi"
+      theta2: "((theta2 + omega2 * dt + pi) % two_pi) - pi"
+      theta1_upright_signed: "((theta1 + pi) % two_pi) - pi"
+      theta2_upright_signed: "((theta2 + pi) % two_pi) - pi"
+      theta1_upright_error: "abs(theta1_upright_signed)"
+      theta2_upright_error: "abs(theta2_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      stable_time: "0.0"
+
+  - name: BalancePushLeft
+    duration: 0.05
+    priority: 8
+    input_arcs:
+      Balance: 1
+    output_arcs:
+      Balance: 1
+    guard: "(theta1_upright_signed + 0.5 * theta2_upright_signed + 0.2 * omega1 + 0.1 * omega2) > deadband_theta"
+    action_ctx:
+      u: -1.2
+      g1: 5.0
+      g2: 3.0
+      coupling: 0.8
+      damping: 0.25
+      energy_drain: 0.4
+    action_updates:
+      omega1: "omega1 + (u - g1 * theta1_upright_signed + coupling * theta2_upright_signed - damping * omega1) * dt"
+      omega2: "omega2 + (0.6 * u - g2 * theta2_upright_signed + coupling * theta1_upright_signed - damping * omega2) * dt"
+      theta1: "((theta1 + omega1 * dt + pi) % two_pi) - pi"
+      theta2: "((theta2 + omega2 * dt + pi) % two_pi) - pi"
+      theta1_upright_signed: "((theta1 + pi) % two_pi) - pi"
+      theta2_upright_signed: "((theta2 + pi) % two_pi) - pi"
+      theta1_upright_error: "abs(theta1_upright_signed)"
+      theta2_upright_error: "abs(theta2_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      stable_time: "0.0"
+
+  - name: BalancePushRight
+    duration: 0.05
+    priority: 8
+    input_arcs:
+      Balance: 1
+    output_arcs:
+      Balance: 1
+    guard: "(theta1_upright_signed + 0.5 * theta2_upright_signed + 0.2 * omega1 + 0.1 * omega2) < -deadband_theta"
+    action_ctx:
+      u: 1.2
+      g1: 5.0
+      g2: 3.0
+      coupling: 0.8
+      damping: 0.25
+      energy_drain: 0.4
+    action_updates:
+      omega1: "omega1 + (u - g1 * theta1_upright_signed + coupling * theta2_upright_signed - damping * omega1) * dt"
+      omega2: "omega2 + (0.6 * u - g2 * theta2_upright_signed + coupling * theta1_upright_signed - damping * omega2) * dt"
+      theta1: "((theta1 + omega1 * dt + pi) % two_pi) - pi"
+      theta2: "((theta2 + omega2 * dt + pi) % two_pi) - pi"
+      theta1_upright_signed: "((theta1 + pi) % two_pi) - pi"
+      theta2_upright_signed: "((theta2 + pi) % two_pi) - pi"
+      theta1_upright_error: "abs(theta1_upright_signed)"
+      theta2_upright_error: "abs(theta2_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      stable_time: "0.0"
+
+  - name: BalanceSoftDamping
+    duration: 0.05
+    priority: 3
+    input_arcs:
+      Balance: 1
+    output_arcs:
+      Balance: 1
+    guard: "abs(theta1_upright_error) <= upright_theta and abs(theta2_upright_error) <= upright_theta"
+    action_ctx:
+      damping: 0.3
+      energy_drain: 0.05
+    action_updates:
+      omega1: "omega1 + (-damping * omega1) * dt"
+      omega2: "omega2 + (-damping * omega2) * dt"
+      theta1: "((theta1 + omega1 * dt + pi) % two_pi) - pi"
+      theta2: "((theta2 + omega2 * dt + pi) % two_pi) - pi"
+      theta1_upright_signed: "((theta1 + pi) % two_pi) - pi"
+      theta2_upright_signed: "((theta2 + pi) % two_pi) - pi"
+      theta1_upright_error: "abs(theta1_upright_signed)"
+      theta2_upright_error: "abs(theta2_upright_signed)"
+      time_used: "time_used + dt"
+
+  - name: HoldUpright
+    duration: 0.05
+    priority: 20
+    input_arcs:
+      Balanced: 1
+    output_arcs:
+      Balanced: 1
+    guard: "theta1_upright_error <= balanced_leave_theta and theta2_upright_error <= balanced_leave_theta and abs(omega1) <= balanced_omega and abs(omega2) <= balanced_omega"
+    action_ctx:
+      u: 0.0
+      g1: 5.0
+      g2: 3.0
+      coupling: 0.8
+      damping: 0.3
+      energy_drain: 0.05
+    action_updates:
+      omega1: "omega1 + (u - g1 * theta1_upright_signed + coupling * theta2_upright_signed - damping * omega1) * dt"
+      omega2: "omega2 + (0.6 * u - g2 * theta2_upright_signed + coupling * theta1_upright_signed - damping * omega2) * dt"
+      theta1: "((theta1 + omega1 * dt + pi) % two_pi) - pi"
+      theta2: "((theta2 + omega2 * dt + pi) % two_pi) - pi"
+      theta1_upright_signed: "((theta1 + pi) % two_pi) - pi"
+      theta2_upright_signed: "((theta2 + pi) % two_pi) - pi"
+      theta1_upright_error: "abs(theta1_upright_signed)"
+      theta2_upright_error: "abs(theta2_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      stable_time: "stable_time + dt if theta1_upright_error <= deadband_theta and theta2_upright_error <= deadband_theta and abs(omega1) <= deadband_omega and abs(omega2) <= deadband_omega else 0.0"
+
+  - name: BalanceCoast
+    duration: 0.05
+    priority: 1
+    input_arcs:
+      Balance: 1
+    output_arcs:
+      Balance: 1
+    guard: "time_used < target_time"
+    action_ctx:
+      damping: 0.3
+      energy_drain: 0.02
+    action_updates:
+      omega1: "omega1 + (-damping * omega1) * dt"
+      omega2: "omega2 + (-damping * omega2) * dt"
+      theta1: "((theta1 + omega1 * dt + pi) % two_pi) - pi"
+      theta2: "((theta2 + omega2 * dt + pi) % two_pi) - pi"
+      theta1_upright_signed: "((theta1 + pi) % two_pi) - pi"
+      theta2_upright_signed: "((theta2 + pi) % two_pi) - pi"
+      theta1_upright_error: "abs(theta1_upright_signed)"
+      theta2_upright_error: "abs(theta2_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+      stable_time: "0.0"
+
+  - name: SwingUpCoast
+    duration: 0.05
+    priority: 1
+    input_arcs:
+      SwingUp: 1
+    output_arcs:
+      SwingUp: 1
+    guard: "time_used < target_time"
+    action_ctx:
+      damping: 0.02
+      energy_drain: 0.02
+    action_updates:
+      omega1: "omega1 + (-damping * omega1) * dt"
+      omega2: "omega2 + (-damping * omega2) * dt"
+      theta1: "((theta1 + omega1 * dt + pi) % two_pi) - pi"
+      theta2: "((theta2 + omega2 * dt + pi) % two_pi) - pi"
+      theta1_upright_signed: "((theta1 + pi) % two_pi) - pi"
+      theta2_upright_signed: "((theta2 + pi) % two_pi) - pi"
+      theta1_upright_error: "abs(theta1_upright_signed)"
+      theta2_upright_error: "abs(theta2_upright_signed)"
+      energy: "max(0.0, energy - energy_drain * dt)"
+      time_used: "time_used + dt"
+
+  - name: LeaveBalanceAndRecover
+    duration: 0.05
+    priority: 90
+    input_arcs:
+      Balance: 1
+    output_arcs:
+      SwingUp: 1
+    guard: "theta1_upright_error > balance_theta_limit or theta2_upright_error > balance_theta_limit"
+    action_updates:
+      stable_time: "0.0"
+
+  - name: FinishExperiment
+    duration: 0.01
+    priority: 100
+    input_arcs:
+      Balanced: 1
+    output_arcs:
+      Done: 1
+    guard: "stable_time >= required_stable_time"

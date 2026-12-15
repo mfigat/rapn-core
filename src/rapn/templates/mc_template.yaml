@@ -1,0 +1,34 @@
+# RAPN Monte Carlo configuration
+# Run with: rapn-mc --config mc.yaml
+
+model: net.yaml
+runs: 10
+steps: 1000
+seed: 42
+output_dir: mc_results
+
+sampling:
+  mode: grid
+
+# Add parameters as needed, for example:
+# parameters:
+#   - name: transition_duration
+#     target: transitions.t1.duration
+#     values: [1.0, 2.0, 3.0]
+parameters: []
+
+# Replace these example conditions with places used by your model.
+success:
+  places:
+    Done:
+      ge: 1
+
+failure:
+  places:
+    Failed:
+      ge: 1
+
+report:
+  html: true
+  analysis: true
+  plots: false

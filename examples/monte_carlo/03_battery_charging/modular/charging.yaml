@@ -1,0 +1,18 @@
+# Included fragment: shared state is initialized in net.yaml.
+transitions:
+
+# Repeat charging actions until capacity is reached.
+- name: recharge
+  duration: 1.0  # Action duration; updates use smaller simulation steps.
+  # Take the shared idle token at activation; return it on completion.
+  input_arcs:
+    idle: 1
+  output_arcs:
+    idle: 1
+  guard: charging and battery < battery_max_capacity
+  action_updates:
+    # Compute the rate from energy BEFORE this update, with a positive floor.
+    charge_rate: battery_charging_rate * max(minimum_charge_fraction, 1 - battery / battery_max_capacity)
+    # Apply the newly computed rate and clamp the resulting energy to capacity.
+    battery: min(battery_max_capacity, battery + charge_rate * dt)
+

@@ -1,0 +1,28 @@
+model: net.yaml
+runs: 5
+steps: 200
+seed: 123
+output_dir: results
+sampling:
+  mode: grid
+parameters:
+  - name: max_speed
+    target: marking.max_speed
+    values: [1.0, 2.0, 3.0]
+  - name: fire_probability
+    target: transitions.drive.fire_probability
+    values: [0.5, 0.8, 1.0]
+success:
+  places:
+    reached:
+      ge: 1
+failure: {}
+report_places:
+  - name: final_distance
+    target: marking.dist
+  - name: elapsed_time
+    target: marking.time_elapsed
+report:
+  html: true
+  analysis: true
+  plots: false

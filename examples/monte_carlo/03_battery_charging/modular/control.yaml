@@ -1,0 +1,30 @@
+# Included fragment: shared state is initialized in net.yaml.
+transitions:
+
+# Switch mode after driving ends; no travel to a charger is represented.
+- name: begin_charging
+  duration: 0.1
+  # Take the shared idle token at activation; return it on completion.
+  input_arcs:
+    idle: 1
+  output_arcs:
+    idle: 1
+  guard: battery <= battery_min_capacity and not charging
+  action_updates:
+    charging: '1'
+    speed: '0'
+    consumption_rate: '0'
+
+# Signal completion and clear the reported charging rate.
+- name: charge_complete
+  duration: 0.1
+  # Take the shared idle token at activation; return it on completion.
+  input_arcs:
+    idle: 1
+  output_arcs:
+    idle: 1
+  guard: charging and battery >= battery_max_capacity
+  action_updates:
+    charging: '0'
+    fully_recharged: '1'
+    charge_rate: '0'

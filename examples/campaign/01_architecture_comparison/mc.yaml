@@ -1,0 +1,32 @@
+model: net.yaml
+runs: 20
+steps: 100
+seed: 42
+workers: 1
+output_dir: generated/mc
+sampling:
+  mode: grid
+parameters:
+  - name: mission_duration
+    target: transitions.ExecuteMission.duration
+    values: [2.0]
+  - name: completion_reliability
+    target: transitions.ExecuteMission.completion_probability
+    values: [0.95]
+success:
+  places:
+    Done:
+      ge: 1
+failure:
+  places:
+    Failed:
+      ge: 1
+report_places:
+  - name: done
+    target: marking.Done
+  - name: failed
+    target: marking.Failed
+report:
+  html: false
+  analysis: true
+  plots: false

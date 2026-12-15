@@ -1,0 +1,18 @@
+delta_t: 0.1
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  A: 3
+  B: 0
+  C: 0
+
+transitions:
+  - name: t1
+    duration: 3.0
+    input_arcs:
+      A: 1
+    output_arcs:
+      B: 1
+      C: 1
+    

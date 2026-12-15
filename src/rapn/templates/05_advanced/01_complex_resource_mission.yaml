@@ -1,0 +1,43 @@
+delta_t: 1.0
+selection_policy: priority    # "priority", "random", "priority_prob"
+allow_multiple_instances_of_same_transition: false
+
+resource_places:
+  - energy
+  - memory
+
+marking:
+  Ready: 2
+  Found: 0
+  Done: 0
+  energy: 15.0
+  memory: 10.0
+
+transitions:
+  - name: FindBox
+    duration: 2.0
+    input_arcs:
+      Ready: 1
+    output_arcs:
+      Found: 1
+    resource_rates:
+      energy: -1.0
+      memory: -0.5
+    resource_limits:
+      energy: [0.0, 100.0]
+      memory: [0.0, 100.0]
+    priority: 2
+    fire_probability: 1.0
+
+  - name: CarryBox
+    duration: 3.0
+    input_arcs:
+      Found: 1
+    output_arcs:
+      Done: 1
+    resource_rates:
+      energy: -2.0
+    resource_limits:
+      energy: [0.0, 100.0]
+    priority: 1
+    fire_probability: 1.0

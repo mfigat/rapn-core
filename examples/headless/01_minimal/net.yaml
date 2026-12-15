@@ -1,0 +1,15 @@
+delta_t: 1.0
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  Ready: 1
+  Done: 0
+
+transitions:
+  - name: Work
+    duration: 1.0
+    input_arcs:
+      Ready: 1
+    output_arcs:
+      Done: 1

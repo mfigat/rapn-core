@@ -1,0 +1,18 @@
+# This example presents how to enable only a specific transition to fire several instances. Set allow_multiple_instances to true for a specific transition. Even if you allow globally multiple instances for all transitions (i.e. allow_multiple_instances_of_same_transition: true), then you can also disable a specific transition by setting allow_multiple_instances: false for that transition.
+
+delta_t: 1.0
+selection_policy: priority   
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  Ready: 3
+  Done: 0
+
+transitions:
+  - name: Work
+    duration: 3.0
+    input_arcs:
+      Ready: 1
+    output_arcs:
+      Done: 1
+    allow_multiple_instances: true

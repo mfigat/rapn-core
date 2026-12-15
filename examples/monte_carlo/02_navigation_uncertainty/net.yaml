@@ -1,0 +1,43 @@
+delta_t: 0.1
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  idle: 1
+  poseX: 0
+  poseY: 0
+  targetX: 10
+  targetY: 0
+  max_speed: 2
+  tolerance: 0.05
+  dist: 100
+  reached: 0
+  time_elapsed: 0
+
+transitions:
+  - name: drive
+    fire_probability: 0.7
+    duration: 1.0
+    input_arcs:
+      idle: 1
+    output_arcs:
+      idle: 1
+    guard: "dist > tolerance and not reached"
+    action_updates:
+      dist: "max(sqrt((targetX - poseX)*(targetX - poseX) + (targetY - poseY)*(targetY - poseY)), tolerance)"
+      poseX: "poseX + min(max_speed * dt, dist) * (targetX - poseX) / dist"
+      poseY: "poseY + min(max_speed * dt, dist) * (targetY - poseY) / dist"
+
+  - name: reach_target
+    duration: 0.1
+    output_arcs:
+      reached: 1
+    guard: "dist <= tolerance and not reached"
+    action_updates:
+      dist: "0"
+
+  - name: update_time
+    duration: 0.1
+    action_updates:
+      time_elapsed: "time_elapsed + dt"
+    guard: "time_elapsed < 100 and not reached"

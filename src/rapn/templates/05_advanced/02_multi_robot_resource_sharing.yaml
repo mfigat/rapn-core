@@ -1,0 +1,89 @@
+# Two robots share a charging station and execute inspection tasks.
+# Demonstrates resources, priorities, and repeated task execution.
+
+delta_t: 0.5
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+
+resource_places:
+  - station_free
+
+marking:
+  R1Ready: 1
+  R2Ready: 1
+  R1Done: 0
+  R2Done: 0
+  station_free: 1
+  r1_battery: 3.0
+  r2_battery: 2.0
+  r1_progress: 0.0
+  r2_progress: 0.0
+
+transitions:
+  - name: R1Inspect
+    duration: 0.5
+    priority: 2
+    input_arcs:
+      R1Ready: 1
+    output_arcs:
+      R1Ready: 1
+    guard: "r1_battery > 0.6 and r1_progress < 1.0"
+    action_updates:
+      r1_progress: "min(1.0, r1_progress + 0.25 * dt)"
+      r1_battery: "max(0.0, r1_battery - 0.4 * dt)"
+
+  - name: R2Inspect
+    duration: 0.5
+    priority: 2
+    input_arcs:
+      R2Ready: 1
+    output_arcs:
+      R2Ready: 1
+    guard: "r2_battery > 0.6 and r2_progress < 1.0"
+    action_updates:
+      r2_progress: "min(1.0, r2_progress + 0.2 * dt)"
+      r2_battery: "max(0.0, r2_battery - 0.35 * dt)"
+
+  - name: R1Recharge
+    duration: 1.0
+    priority: 5
+    input_arcs:
+      R1Ready: 1
+      station_free: 1
+    output_arcs:
+      R1Ready: 1
+      station_free: 1
+    guard: "r1_battery <= 0.6 and r1_progress < 1.0"
+    action_updates:
+      r1_battery: "min(3.0, r1_battery + 1.0 * dt)"
+
+  - name: R2Recharge
+    duration: 1.0
+    priority: 5
+    input_arcs:
+      R2Ready: 1
+      station_free: 1
+    output_arcs:
+      R2Ready: 1
+      station_free: 1
+    guard: "r2_battery <= 0.6 and r2_progress < 1.0"
+    action_updates:
+      r2_battery: "min(3.0, r2_battery + 1.0 * dt)"
+
+  - name: R1Complete
+    duration: 0.1
+    priority: 10
+    input_arcs:
+      R1Ready: 1
+    output_arcs:
+      R1Done: 1
+    guard: "r1_progress >= 1.0"
+
+  - name: R2Complete
+    duration: 0.1
+    priority: 10
+    input_arcs:
+      R2Ready: 1
+    output_arcs:
+      R2Done: 1
+    guard: "r2_progress >= 1.0"

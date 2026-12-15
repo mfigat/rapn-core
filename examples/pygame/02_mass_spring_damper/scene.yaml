@@ -1,0 +1,142 @@
+model: mass_spring_damper.yaml
+
+window:
+  width: 1280
+  height: 820
+  fps: 60
+  title: RAPN Pygame Template - mass spring damper
+
+simulation:
+  auto_start: false
+  steps_per_second: 20
+  max_steps: 2000
+  stop_when_terminated: true
+
+layout:
+  right_panel_width: 470
+
+world:
+  background: [25, 26, 30]
+  grid:
+    enabled: true
+    step: 50
+    color: [38, 40, 46]
+
+panels:
+  show_marking: true
+  show_enabled: true
+  show_active: true
+  show_controls: true
+  show_timeline: true
+  show_chart: true
+
+hud:
+  places:
+    - Oscillating
+    - Settled
+    - x
+    - v
+    - m
+    - k
+    - c
+
+chart:
+  series:
+    - x
+    - v
+    - Oscillating
+    - Settled
+  max_points: 300
+  height: 230
+
+timeline:
+  transitions:
+    - UpdateDynamics
+    - StopOscillation
+  max_points: 300
+  height: 170
+
+controls: []
+
+parameter_controls:
+  selected_default: x
+  previous_key: left
+  next_key: right
+  increase_key: up
+  decrease_key: down
+  select:
+    - {key: "1", place: x, label: position x, step: 2.0, min: -5, max: 5}
+    - {key: "2", place: v, label: velocity v, step: 2.0, min: -5, max: 5}
+    - {key: "3", place: k, label: stiffness k, step: 0.5, min: 0, max: 20}
+    - {key: "4", place: c, label: damping c, step: 0.1, min: 0, max: 5}
+
+
+
+objects:
+  - id: wall
+    type: rect
+    x: 160
+    y: 280
+    width: 28
+    height: 200
+    color: gray
+    label: Wall
+
+  - id: wall_label
+    type: label
+    text: Fixed wall
+    x: 125
+    y: 245
+    color: white
+
+  - id: spring
+    type: spring
+    x1: 180
+    y1: 380
+    x2: x
+    x2_scale: 120
+    x2_offset: 472
+    y2: 380
+    coils: 12
+    amplitude: 12
+    color: white
+
+  - id: spring_label
+    type: label
+    text: "spring-damper"
+    x: 230
+    y: 320
+    color: gray
+
+  - id: equilibrium
+    type: circle
+    x: 500
+    y: 380
+    radius: 5
+    color: green
+
+  - id: mass
+    type: circle
+    x: x
+    x_scale: 120
+    x_offset: 500
+    y: 380
+    radius: 28
+    color: blue
+    label: m
+
+  - id: settled_label
+    type: label
+    text: SETTLED
+    x: 40
+    y: 760
+    color: green
+    visible_if: Settled
+
+  - id: oscillating_label
+    type: label
+    text: OSCILLATING
+    x: 40
+    y: 760
+    color: yellow
+    visible_if: Oscillating

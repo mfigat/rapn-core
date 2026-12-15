@@ -1,0 +1,221 @@
+model: inverted_single_pendulum_supervisor.yaml
+
+window:
+  width: 1280
+  height: 820
+  fps: 60
+  title: RAPN Pygame Template - cart single inverted pendulum
+
+simulation:
+  auto_start: false
+  steps_per_second: 20
+  max_steps: 1500
+  stop_when_terminated: true
+
+layout:
+  right_panel_width: 470
+
+world:
+  background: [25, 26, 30]
+  grid:
+    enabled: true
+    step: 50
+    color: [38, 40, 46]
+
+panels:
+  show_marking: true
+  show_enabled: true
+  show_active: true
+  show_controls: true
+  show_timeline: true
+  show_chart: true
+
+hud:
+  places:
+    - Idle
+    - SwingUp
+    - Balance
+    - Balanced
+    - Done
+    - Failed
+    - cart_x
+    - cart_v
+    - u_current
+    - theta
+    - omega
+    - theta_upright_error
+    - energy
+    - time_used
+    - stable_time
+
+chart:
+  series:
+    - cart_x
+    - cart_v
+    - u_current
+    - theta_upright_error
+    - omega
+    - stable_time
+    - energy
+  max_points: 300
+  height: 230
+
+timeline:
+  transitions:
+    - WaitBeforeStart
+    - StartSwingUp
+    - SwingUpPushPositive
+    - SwingUpPushNegative
+    - SwingUpBrakeHighVelocity
+    - SwitchToBalance
+    - BalancePushLeft
+    - BalancePushRight
+    - BalanceSoftDamping
+    - DetectBalanced
+    - LoseBalancedState
+    - HoldUpright
+    - FinishExperiment
+    - DetectFailureSwingUp
+    - DetectFailureBalance
+  max_points: 300
+  height: 170
+
+controls: []
+
+parameter_controls:
+  selected_default: theta
+  previous_key: left
+  next_key: right
+  increase_key: up
+  decrease_key: down
+  select:
+    - {key: "1", place: theta, label: angle theta, step: 0.1, min: -3.14, max: 3.14}
+    - {key: "2", place: omega, label: angular velocity omega, step: 0.2, min: -14, max: 14}
+    - {key: "3", place: cart_x, label: cart position, step: 10.0, min: 170, max: 690}
+    - {key: "4", place: cart_v, label: cart velocity, step: 5.0, min: -140, max: 140}
+    - {key: "5", place: energy, label: control energy, step: 10.0, min: 0, max: 500}
+
+objects:
+  - id: rail
+    type: line
+    x1: 150
+    y1: 470
+    x2: 730
+    y2: 470
+    color: gray
+    width: 3
+
+  - id: cart
+    type: rect
+    x: cart_x
+    y: 450
+    width: 90
+    height: 28
+    color: gray
+    label: cart
+
+  - id: pivot
+    type: circle
+    x: pivot_x
+    y: pivot_y
+    radius: 10
+    color: white
+    label: pivot
+
+  - id: upright_reference
+    type: line
+    x1: pivot_x
+    y1: pivot_y
+    x2: pivot_x
+    y2: 140
+    color: gray
+    width: 2
+
+  - id: link
+    type: line
+    x1: pivot_x
+    y1: pivot_y
+    x2: mass_x
+    y2: mass_y
+    color: yellow
+    width: 5
+
+  - id: pendulum_mass
+    type: circle
+    x: mass_x
+    y: mass_y
+    radius: 18
+    color: orange
+    label: m
+
+  - id: push_right_label
+    type: label
+    text: "push ->"
+    x: 760
+    y: 500
+    color: green
+    visible_if: u_positive
+
+  - id: push_left_label
+    type: label
+    text: "<- push"
+    x: 760
+    y: 500
+    color: red
+    visible_if: u_negative
+
+  - id: no_push_label
+    type: label
+    text: "u = 0"
+    x: 760
+    y: 500
+    color: gray
+    visible_if: u_zero
+
+  - id: state_idle
+    type: label
+    text: IDLE
+    x: 40
+    y: 720
+    color: gray
+    visible_if: Idle
+
+  - id: state_swingup
+    type: label
+    text: SWING-UP
+    x: 40
+    y: 720
+    color: yellow
+    visible_if: SwingUp
+
+  - id: state_balance
+    type: label
+    text: BALANCE
+    x: 40
+    y: 720
+    color: blue
+    visible_if: Balance
+
+  - id: state_balanced
+    type: label
+    text: BALANCED
+    x: 40
+    y: 720
+    color: green
+    visible_if: Balanced
+
+  - id: done_label
+    type: label
+    text: DONE
+    x: 40
+    y: 760
+    color: green
+    visible_if: Done
+
+  - id: failed_label
+    type: label
+    text: FAILED
+    x: 40
+    y: 760
+    color: red
+    visible_if: Failed

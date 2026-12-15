@@ -1,0 +1,48 @@
+# RAPN Core 0.2.0
+
+Standalone, general-purpose framework implementing the formalism introduced in
+*Resource-Aware Petri Nets for Robotic Architecture Evaluation*, IEEE Robotics and Automation Letters,
+DOI [10.1109/LRA.2026.3754631](https://doi.org/10.1109/LRA.2026.3754631).
+
+## Included
+
+- Python engine for timed and stochastic Petri-net execution with resources.
+- CLI tools for simulation, traces, Monte Carlo studies and architecture campaigns.
+- Reusable templates, runnable examples and Markdown documentation.
+- A generator and step-by-step tutorial for external models and campaigns.
+- Pygame scenes and optional visualization tools.
+- An offline example of externally completed actions; ROS is not required.
+- MIT License and machine-readable citation metadata.
+
+## Install
+
+Download and extract the source archive, then run in its root directory:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+rapn examples/headless/01_minimal/net.yaml --steps 5 --no-save-html-analysis
+```
+
+The minimal model finishes with `Ready=0` and `Done=1`.
+See the [installation guide](https://mfigat.github.io/rapn-core/installation/)
+and [tutorials](https://mfigat.github.io/rapn-core/tutorials/00-roadmap/).
+
+## Scope
+
+The full paper experiment archive and live ROS 2/Gazebo bridge are not included.
+The paper companion `rapn-ral-2026` is prepared locally as a separate, unpublished candidate. The distribution name
+is `rapn-core`; the `rapn` import namespace and existing CLI commands are preserved.
+These examples demonstrate software execution, not complete reproduction of the
+paper's numerical results. Python 3.12/Linux was checked locally; other configured
+Python versions require successful CI. Optional Docker validation is reported
+separately in the container guide. APIs may change in later research releases.
+
+Please cite the RA-L article when using the formalism, and record the software
+version used in computational work. The Zenodo DOI will identify this archived
+software release separately from the article.
+
+Zenodo metadata now uses `.zenodo.json`, synchronized with `CITATION.cff`.
+The proposed archive title is “RAPN Core: A Python Framework for Resource-Aware Petri Nets”.
+See `docs/zenodo.md` before publishing. No DOI or public release was created.

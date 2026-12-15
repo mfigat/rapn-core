@@ -1,0 +1,37 @@
+
+# Choose for selection_policy one of possible options:
+# 1) priority - transitions are selected only based on priorities, by default all transitions have priority=1. Transition with higher priority is selected to be fired.
+# 2) random - priority is not taken into account while selecting the transition to be fired
+# 3) priority_prob - based on the provided priority, the probability of firing for a transition is calculated. If there are three transitions: t1 with priority 1, t2 with priority 2, and t3 with priority 3, then the probability that t1 fires is (1)/(1+2+3), for t2 is (2)/(1+2+3), and for t3 is (3)/(1+2+3).
+delta_t: 0.1
+selection_policy: priority_prob
+allow_multiple_instances_of_same_transition: false
+
+marking:
+  idle: 1
+
+transitions:
+  - name: t1
+    duration: 3.0
+    priority: 1
+    input_arcs:
+      idle: 1
+    output_arcs:
+      idle: 1
+    
+
+  - name: t2
+    duration: 3.0
+    priority: 5
+    input_arcs:
+      idle: 1
+    output_arcs:
+      idle: 1
+  
+  - name: t3
+    duration: 3.0
+    priority: 1
+    input_arcs:
+      idle: 1
+    output_arcs:
+      idle: 1

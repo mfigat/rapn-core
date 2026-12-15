@@ -1,0 +1,36 @@
+# Assemble one model; paths are relative to this file.
+includes:
+- mobility.yaml
+- charging.yaml
+- control.yaml
+# Simulation step in abstract time units.
+delta_t: 0.1
+selection_policy: priority
+# Do not start overlapping instances of the same transition.
+allow_multiple_instances_of_same_transition: false
+
+# Initial tokens, state variables and configurable parameters.
+marking:
+  idle: 1  # One shared token serializes driving and charging actions.
+  battery: 70.0  # Initial energy; abstract units, not measured battery data.
+  battery_charging_rate: 10.0  # Nominal rate, scaled during recharge.
+  battery_max_capacity: 100.0  # Upper clamp used in the recharge expression.
+  battery_min_capacity: 30.0  # Activation threshold, not a hard lower bound.
+  charging: 0  # Mode flag: 0 for driving, 1 for charging.
+  fully_recharged: 0  # The example runner stops when this becomes 1.
+
+  # Speed profile and accumulated driving time.
+  speed: 0.0  # Current speed; selected by drive updates, zero while charging.
+  speed_initial: 1.0  # Speed before the switch.
+  speed_after_switch: 2.0  # Speed after the switch.
+  speed_switch_time: 4.0  # Switch after four units spent driving.
+  drive_elapsed: 0.0  # Updated only by drive; not reset in this first-cycle example.
+
+  # Driving demand = base_consumption + speed_cost * speed squared.
+  base_consumption: 1.0
+  speed_cost: 2.0
+
+  # Calculated rates, recorded in the CSV traces.
+  consumption_rate: 0.0
+  charge_rate: 0.0
+  minimum_charge_fraction: 0.2  # Keep charging at least at 20% of nominal rate.

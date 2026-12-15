@@ -1,0 +1,64 @@
+delta_t: 0.5
+selection_policy: priority
+allow_multiple_instances_of_same_transition: false
+# rng_seed: 42 # Optional: Set a seed for reproducibility, e.g. 42. If not set, the RNG will be initialized randomly.
+
+marking:
+  p1: 2
+  p2: 0
+  work_failed: 0
+  work_not_started: 0
+
+# Simple: recover and work transitions may fire simultaneously (when the work fails). To prevent this, we can add guard for recover and introduce negative output token (removing a token from the output places - see below).
+# transitions:
+#   - name: work
+#     duration: 2.0
+#     input_arcs:
+#       p1: 1
+#     output_arcs:
+#       p2: 1
+#     fire_probability: 1.0
+#     completion_probability: 0.5
+    
+#     fire_failure_output_arcs:
+#       work_not_started: 1
+#     completion_failure_output_arcs:
+#       work_failed: 1
+
+#     inhibitor_arcs:
+#       work_failed: 1
+
+#   - name: recover
+#     duration: 5.0
+#     priority: 2
+#     input_arcs:
+#       work_failed: 1
+#     output_arcs:
+#       p1: 1
+
+
+# Complex: with guards and negative output tokens. Now the work transition can only run if there is no token in work_failed, and when a token appears in work_failed due to a work failure, then the recover transition "consumes" this token (its specified as a negative token in the output arc) and thus prevents the work transition from firing until the recover transition has fired and removed the token from work_failed.
+transitions:
+  - name: work
+    duration: 2.0
+    input_arcs:
+      p1: 1
+    output_arcs:
+      p2: 1
+    fire_probability: 1.0
+    completion_probability: 0.5
+    fire_failure_output_arcs:
+      work_not_started: 1
+    completion_failure_output_arcs:
+      work_failed: 1
+
+    inhibitor_arcs:
+      work_failed: 1
+
+  - name: recover
+    duration: 5.0
+    priority: 2
+    guard: "work_failed >= 1"
+    output_arcs:
+      p1: 1
+      work_failed: -1

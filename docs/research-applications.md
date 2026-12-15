@@ -1,0 +1,54 @@
+# Research Applications and Case Studies
+
+RAPN Core provides reusable modeling, execution and evaluation tools. Publication-specific
+inputs and results belong in separately versioned companion repositories.
+
+## Resource-Aware Petri Nets for Robotic Architecture Evaluation
+
+**Maksym Figat, Alessandro Pinto, and Ryan M. Mackey.**
+“Resource-Aware Petri Nets for Robotic Architecture Evaluation.”
+*IEEE Robotics and Automation Letters*, 2026.
+DOI: [10.1109/LRA.2026.3754631](https://doi.org/10.1109/LRA.2026.3754631).
+
+The application evaluates robotic architectures before detailed controller
+implementation. Resource-aware models combine task progression, energy limits,
+operating capabilities and uncertain outcomes. Stochastic simulation and Monte
+Carlo analysis compare alternative power systems, operating policies and rover
+teams using mission success, completion time and resource consumption.
+
+The case study described in the existing project materials is **Mars Sample
+Return-inspired**. The same modeling workflow can be applied to lunar robotic
+missions, but this release does not provide or validate a lunar mission study.
+See the [case-study overview](article-case-study.md) and [citation guide](citation.md).
+
+### Companion source and archival status
+
+The separate **[rapn-ral-2026](https://github.com/mfigat/rapn-ral-2026) v1.0.0 candidate** contains S1–S15 mission models,
+E1–E4 full-grid configurations, an explicitly adapted E5 campaign, a complete
+three-stage Mars mission tutorial, and real Quick Start reports. It requires
+**RAPN Core 0.2.0** as an external package. The detailed tutorial remains in
+that companion's `docs/tutorial.md`; it is not duplicated here.
+
+Tagged releases and the companion's Zenodo DOI are pending. Source checkouts
+can be used for testing with the repository's existing access permissions;
+follow the [companion tutorial](https://github.com/mfigat/rapn-ral-2026/blob/main/docs/tutorial.md).
+The full 58,000-run results, original E5 seed schedule, ROS 2/Gazebo checks and
+paired time-step experiments are not claimed as reproduced by this candidate.
+See [Zenodo preparation](zenodo.md) for archival coordination.
+
+## Repository responsibilities
+
+| Repository | Contents | Status |
+| --- | --- | --- |
+| `rapn-core` | General-purpose library, CLI, reusable examples, tutorials and tests | This release |
+| `rapn-research` | Ongoing research, experimental algorithms and unpublished prototypes | Private; not a runtime dependency |
+| `rapn-ral-2026` | Paper-specific models, campaigns and reproduction materials | Source checkout for testing; archival release pending |
+
+Live ROS 2/Gazebo integrations and other simulator bridges remain separate.
+The core supports headless execution and an optional Pygame frontend.
+
+An external repository only needs an installed RAPN Core package and its own
+model/configuration files. Follow [External models and campaigns](tutorials/08-external-projects.md)
+for a working example today. Companions can use the same commands and pin
+the tested core version without changing the engine. See also
+[reproduction and archival requirements](reproducibility.md).
