@@ -24,6 +24,7 @@ results/
 release/local/
 spakowane/
 *.zip
+!docs/assets/interactive/tutorial-inputs.zip
 release/PREPARATION_REPORT.md
 release/validation-environment.txt
 release/PRZED_PUBLIKACJA.md

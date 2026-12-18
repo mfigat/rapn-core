@@ -1,5 +1,9 @@
 # Guided tutorials
 
+Start without installation: [Interactive mission](09-interactive-mission.md) or
+[Architecture lab](10-interactive-architectures.md). Both replay real Core results
+and include downloadable models.
+
 Start with [installation](../installation.md) and [your first execution](../getting-started.md).
 Then work through the topics relevant to your model. Commands assume the repository
 root and an active environment unless a step explicitly changes directory.

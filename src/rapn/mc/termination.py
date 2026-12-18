@@ -22,6 +22,11 @@ def _check_places(
     initial_marking: dict[str, Any],
 ) -> bool:
     for place, condition in places.items():
+        if isinstance(condition, dict) and (
+            not condition or set(condition) - {"gt", "ge", "min", "lt", "le", "max", "eq"}
+        ):
+            raise ValueError(f"Invalid termination condition for {place!r}: {condition!r}")
+    for place, condition in places.items():
         value = _place_value(marking, place)
 
         if isinstance(condition, dict):
@@ -90,8 +95,16 @@ def time_limit_reached(final_time: float, max_time: float | None) -> bool:
     )
 
 
+def _reject_resource_error(marking: dict[str, Any]) -> None:
+    # Numerical/model-contract errors are not stochastic mission failures.
+    # Reject before reporting, even when final markings are not saved.
+    if _place_value(marking, "_resource_error") != 0:
+        raise ValueError("Resource integration error: Monte Carlo run is invalid")
+
+
 def should_stop_mc(simulator, max_time, success, failure, initial_marking) -> bool:
     marking = _marking(simulator)
+    _reject_resource_error(marking)
     return bool(
         (failure.get("places") and _check_places(marking, failure["places"], initial_marking))
         or (success.get("places") and _check_places(marking, success["places"], initial_marking))
@@ -111,6 +124,7 @@ def classify_termination(
 ) -> tuple[str, str]:
 
     marking = _marking(simulator)
+    _reject_resource_error(marking)
     initial_marking = initial_marking or marking
     executed_steps = getattr(simulator, "step_index", steps)
     final_time = getattr(simulator, "time", 0.0)
@@ -122,12 +136,13 @@ def classify_termination(
     if failure.get("places") and _check_places(marking, failure["places"], initial_marking):
         return "failed", "failure_condition_reached"
 
+    if _place_value(marking, "Failed") > 0:
+        return "failed", "failed_reached"
+
     if success.get("places") and _check_places(marking, success["places"], initial_marking):
         return "completed", "success_condition_reached"
 
-    # Backward-compatible defaults.
-    if _place_value(marking, "Failed") > 0:
-        return "failed", "failed_reached"
+    # Backward-compatible default success.
 
     if _place_value(marking, "Done") > 0:
         return "completed", "done_reached"

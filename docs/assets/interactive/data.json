@@ -1,0 +1,3449 @@
+{
+  "schema": 1,
+  "core_version": "0.2.0",
+  "seed": 42,
+  "runs_per_configuration": 50,
+  "replays": {
+    "10": [
+      {
+        "time": 0.0,
+        "marking": {
+          "Ready": 1,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 10,
+          "_resource_error": 0
+        },
+        "active": []
+      },
+      {
+        "time": 0.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 9.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Drive"
+        ]
+      },
+      {
+        "time": 1.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 8.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Drive"
+        ]
+      },
+      {
+        "time": 1.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 7.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Drive"
+        ]
+      },
+      {
+        "time": 2.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 6.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Drive"
+        ]
+      },
+      {
+        "time": 2.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 5.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Drive"
+        ]
+      },
+      {
+        "time": 3.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 1,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 4.0,
+          "_resource_error": 0
+        },
+        "active": []
+      },
+      {
+        "time": 3.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 3.5,
+          "_resource_error": 0
+        },
+        "active": [
+          "Collect"
+        ]
+      },
+      {
+        "time": 4.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 3.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Collect"
+        ]
+      },
+      {
+        "time": 4.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 2.5,
+          "_resource_error": 0
+        },
+        "active": [
+          "Collect"
+        ]
+      },
+      {
+        "time": 5.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 1,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 2.0,
+          "_resource_error": 0
+        },
+        "active": []
+      }
+    ],
+    "18": [
+      {
+        "time": 0.0,
+        "marking": {
+          "Ready": 1,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 18,
+          "_resource_error": 0
+        },
+        "active": []
+      },
+      {
+        "time": 0.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 17.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Drive"
+        ]
+      },
+      {
+        "time": 1.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 16.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Drive"
+        ]
+      },
+      {
+        "time": 1.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 15.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Drive"
+        ]
+      },
+      {
+        "time": 2.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 14.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Drive"
+        ]
+      },
+      {
+        "time": 2.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 13.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Drive"
+        ]
+      },
+      {
+        "time": 3.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 1,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 12.0,
+          "_resource_error": 0
+        },
+        "active": []
+      },
+      {
+        "time": 3.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 11.5,
+          "_resource_error": 0
+        },
+        "active": [
+          "Collect"
+        ]
+      },
+      {
+        "time": 4.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 11.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Collect"
+        ]
+      },
+      {
+        "time": 4.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 10.5,
+          "_resource_error": 0
+        },
+        "active": [
+          "Collect"
+        ]
+      },
+      {
+        "time": 5.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 1,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 10.0,
+          "_resource_error": 0
+        },
+        "active": []
+      },
+      {
+        "time": 5.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 9.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Return"
+        ]
+      },
+      {
+        "time": 6.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 8.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Return"
+        ]
+      },
+      {
+        "time": 6.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 7.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Return"
+        ]
+      },
+      {
+        "time": 7.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 6.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Return"
+        ]
+      },
+      {
+        "time": 7.5,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 0,
+          "Failed": 0,
+          "energy": 5.0,
+          "_resource_error": 0
+        },
+        "active": [
+          "Return"
+        ]
+      },
+      {
+        "time": 8.0,
+        "marking": {
+          "Ready": 0,
+          "AtSample": 0,
+          "Collected": 0,
+          "Delivered": 1,
+          "Failed": 0,
+          "energy": 4.0,
+          "_resource_error": 0
+        },
+        "active": []
+      }
+    ]
+  },
+  "experiments": {
+    "battery-10": [
+      {
+        "run_id": 0,
+        "seed": 478163327,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 1,
+        "seed": 107420369,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 2,
+        "seed": 1181241943,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 3,
+        "seed": 1051802512,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 4,
+        "seed": 958682846,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 5,
+        "seed": 599310825,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 6,
+        "seed": 440213415,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 7,
+        "seed": 373399426,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 8,
+        "seed": 1812140441,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 9,
+        "seed": 136505587,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 10,
+        "seed": 127978094,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 11,
+        "seed": 402418010,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 12,
+        "seed": 939042955,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 13,
+        "seed": 999270936,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 14,
+        "seed": 113971123,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 15,
+        "seed": 854001193,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 16,
+        "seed": 1801823908,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 17,
+        "seed": 946785248,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 18,
+        "seed": 1929338154,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 19,
+        "seed": 1194819984,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 20,
+        "seed": 27911967,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 21,
+        "seed": 685731524,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 22,
+        "seed": 1815115025,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 23,
+        "seed": 1461364854,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 24,
+        "seed": 1193448329,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 25,
+        "seed": 667779376,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 26,
+        "seed": 924765563,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 27,
+        "seed": 1445662585,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 28,
+        "seed": 438989805,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 29,
+        "seed": 398340369,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 30,
+        "seed": 1631775357,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 31,
+        "seed": 415393687,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 32,
+        "seed": 1541804686,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 33,
+        "seed": 1477278577,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 34,
+        "seed": 1136108454,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 35,
+        "seed": 186618211,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 36,
+        "seed": 1973214822,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 37,
+        "seed": 536124280,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 38,
+        "seed": 1625792787,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 39,
+        "seed": 338444264,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 40,
+        "seed": 1259191105,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 41,
+        "seed": 1553210608,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 42,
+        "seed": 825873196,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 43,
+        "seed": 298737106,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 44,
+        "seed": 196814233,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 45,
+        "seed": 978815630,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 46,
+        "seed": 1242911821,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 47,
+        "seed": 342703921,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 48,
+        "seed": 999829240,
+        "status": "terminated",
+        "termination_reason": "normal_termination",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 2.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 49,
+        "seed": 433797840,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 4.0,
+        "resource_error": 0
+      }
+    ],
+    "solar-10": [
+      {
+        "run_id": 0,
+        "seed": 478163327,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 1,
+        "seed": 107420369,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 2,
+        "seed": 1181241943,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 3,
+        "seed": 1051802512,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 4,
+        "seed": 958682846,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 4.0,
+        "delivered": 0,
+        "energy": 6.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 5,
+        "seed": 599310825,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 6,
+        "seed": 440213415,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 7,
+        "seed": 373399426,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 8,
+        "seed": 1812140441,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 9,
+        "seed": 136505587,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 10,
+        "seed": 127978094,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 11,
+        "seed": 402418010,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 12,
+        "seed": 939042955,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 13,
+        "seed": 999270936,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 14,
+        "seed": 113971123,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 15,
+        "seed": 854001193,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 16,
+        "seed": 1801823908,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 17,
+        "seed": 946785248,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 18,
+        "seed": 1929338154,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 19,
+        "seed": 1194819984,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 20,
+        "seed": 27911967,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 21,
+        "seed": 685731524,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 10.0,
+        "delivered": 0,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 22,
+        "seed": 1815115025,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 4.0,
+        "delivered": 0,
+        "energy": 6.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 23,
+        "seed": 1461364854,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 6.0,
+        "delivered": 0,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 24,
+        "seed": 1193448329,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 4.0,
+        "delivered": 0,
+        "energy": 6.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 25,
+        "seed": 667779376,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 26,
+        "seed": 924765563,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 27,
+        "seed": 1445662585,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 28,
+        "seed": 438989805,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 29,
+        "seed": 398340369,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 30,
+        "seed": 1631775357,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 6.0,
+        "delivered": 0,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 31,
+        "seed": 415393687,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 32,
+        "seed": 1541804686,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 10.0,
+        "delivered": 0,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 33,
+        "seed": 1477278577,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 34,
+        "seed": 1136108454,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 4.0,
+        "delivered": 0,
+        "energy": 6.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 35,
+        "seed": 186618211,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 36,
+        "seed": 1973214822,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 37,
+        "seed": 536124280,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 38,
+        "seed": 1625792787,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 39,
+        "seed": 338444264,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 40,
+        "seed": 1259191105,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 41,
+        "seed": 1553210608,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 42,
+        "seed": 825873196,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 43,
+        "seed": 298737106,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 44,
+        "seed": 196814233,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 45,
+        "seed": 978815630,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 10.0,
+        "delivered": 0,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 46,
+        "seed": 1242911821,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 6.0,
+        "delivered": 0,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 47,
+        "seed": 342703921,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 48,
+        "seed": 999829240,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 0.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 49,
+        "seed": 433797840,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 4.0,
+        "delivered": 0,
+        "energy": 6.0,
+        "resource_error": 0
+      }
+    ],
+    "rtg-10": [
+      {
+        "run_id": 0,
+        "seed": 478163327,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 1,
+        "seed": 107420369,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 2,
+        "seed": 1181241943,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 3,
+        "seed": 1051802512,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 4,
+        "seed": 958682846,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 7.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 5,
+        "seed": 599310825,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 6,
+        "seed": 440213415,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 7,
+        "seed": 373399426,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 8,
+        "seed": 1812140441,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 9,
+        "seed": 136505587,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 10,
+        "seed": 127978094,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 11,
+        "seed": 402418010,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 12,
+        "seed": 939042955,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 13,
+        "seed": 999270936,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 14,
+        "seed": 113971123,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 15,
+        "seed": 854001193,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 16,
+        "seed": 1801823908,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 17,
+        "seed": 946785248,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 18,
+        "seed": 1929338154,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 19,
+        "seed": 1194819984,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 20,
+        "seed": 27911967,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 21,
+        "seed": 685731524,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 8.0,
+        "delivered": 0,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 22,
+        "seed": 1815115025,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 7.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 23,
+        "seed": 1461364854,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 5.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 24,
+        "seed": 1193448329,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 7.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 25,
+        "seed": 667779376,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 26,
+        "seed": 924765563,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 27,
+        "seed": 1445662585,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 28,
+        "seed": 438989805,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 29,
+        "seed": 398340369,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 30,
+        "seed": 1631775357,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 5.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 31,
+        "seed": 415393687,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 32,
+        "seed": 1541804686,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 8.0,
+        "delivered": 0,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 33,
+        "seed": 1477278577,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 34,
+        "seed": 1136108454,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 7.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 35,
+        "seed": 186618211,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 36,
+        "seed": 1973214822,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 37,
+        "seed": 536124280,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 38,
+        "seed": 1625792787,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 39,
+        "seed": 338444264,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 40,
+        "seed": 1259191105,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 41,
+        "seed": 1553210608,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 42,
+        "seed": 825873196,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 43,
+        "seed": 298737106,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 44,
+        "seed": 196814233,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 45,
+        "seed": 978815630,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 8.0,
+        "delivered": 0,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 46,
+        "seed": 1242911821,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 5.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 47,
+        "seed": 342703921,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 48,
+        "seed": 999829240,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 3.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 49,
+        "seed": 433797840,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 7.75,
+        "resource_error": 0
+      }
+    ],
+    "battery-18": [
+      {
+        "run_id": 0,
+        "seed": 478163327,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 1,
+        "seed": 107420369,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 2,
+        "seed": 1181241943,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 3,
+        "seed": 1051802512,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 4,
+        "seed": 958682846,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 12.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 5,
+        "seed": 599310825,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 6,
+        "seed": 440213415,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 7,
+        "seed": 373399426,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 8,
+        "seed": 1812140441,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 9,
+        "seed": 136505587,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 10,
+        "seed": 127978094,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 11,
+        "seed": 402418010,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 12,
+        "seed": 939042955,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 13,
+        "seed": 999270936,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 14,
+        "seed": 113971123,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 15,
+        "seed": 854001193,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 16,
+        "seed": 1801823908,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 17,
+        "seed": 946785248,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 18,
+        "seed": 1929338154,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 19,
+        "seed": 1194819984,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 20,
+        "seed": 27911967,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 21,
+        "seed": 685731524,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 8.0,
+        "delivered": 0,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 22,
+        "seed": 1815115025,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 12.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 23,
+        "seed": 1461364854,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 10.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 24,
+        "seed": 1193448329,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 12.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 25,
+        "seed": 667779376,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 26,
+        "seed": 924765563,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 27,
+        "seed": 1445662585,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 28,
+        "seed": 438989805,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 29,
+        "seed": 398340369,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 30,
+        "seed": 1631775357,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 10.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 31,
+        "seed": 415393687,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 32,
+        "seed": 1541804686,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 8.0,
+        "delivered": 0,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 33,
+        "seed": 1477278577,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 34,
+        "seed": 1136108454,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 12.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 35,
+        "seed": 186618211,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 36,
+        "seed": 1973214822,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 37,
+        "seed": 536124280,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 38,
+        "seed": 1625792787,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 39,
+        "seed": 338444264,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 40,
+        "seed": 1259191105,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 41,
+        "seed": 1553210608,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 42,
+        "seed": 825873196,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 43,
+        "seed": 298737106,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 44,
+        "seed": 196814233,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 45,
+        "seed": 978815630,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 8.0,
+        "delivered": 0,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 46,
+        "seed": 1242911821,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 10.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 47,
+        "seed": 342703921,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 48,
+        "seed": 999829240,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 4.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 49,
+        "seed": 433797840,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 12.0,
+        "resource_error": 0
+      }
+    ],
+    "solar-18": [
+      {
+        "run_id": 0,
+        "seed": 478163327,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 1,
+        "seed": 107420369,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 2,
+        "seed": 1181241943,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 3,
+        "seed": 1051802512,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 4,
+        "seed": 958682846,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 4.0,
+        "delivered": 0,
+        "energy": 14.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 5,
+        "seed": 599310825,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 6,
+        "seed": 440213415,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 7,
+        "seed": 373399426,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 8,
+        "seed": 1812140441,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 9,
+        "seed": 136505587,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 10,
+        "seed": 127978094,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 11,
+        "seed": 402418010,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 12,
+        "seed": 939042955,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 13,
+        "seed": 999270936,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 14,
+        "seed": 113971123,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 15,
+        "seed": 854001193,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 16,
+        "seed": 1801823908,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 17,
+        "seed": 946785248,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 18,
+        "seed": 1929338154,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 19,
+        "seed": 1194819984,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 20,
+        "seed": 27911967,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 21,
+        "seed": 685731524,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 10.0,
+        "delivered": 0,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 22,
+        "seed": 1815115025,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 4.0,
+        "delivered": 0,
+        "energy": 14.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 23,
+        "seed": 1461364854,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 6.0,
+        "delivered": 0,
+        "energy": 12.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 24,
+        "seed": 1193448329,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 4.0,
+        "delivered": 0,
+        "energy": 14.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 25,
+        "seed": 667779376,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 26,
+        "seed": 924765563,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 27,
+        "seed": 1445662585,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 28,
+        "seed": 438989805,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 29,
+        "seed": 398340369,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 30,
+        "seed": 1631775357,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 6.0,
+        "delivered": 0,
+        "energy": 12.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 31,
+        "seed": 415393687,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 32,
+        "seed": 1541804686,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 10.0,
+        "delivered": 0,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 33,
+        "seed": 1477278577,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 34,
+        "seed": 1136108454,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 4.0,
+        "delivered": 0,
+        "energy": 14.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 35,
+        "seed": 186618211,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 36,
+        "seed": 1973214822,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 37,
+        "seed": 536124280,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 38,
+        "seed": 1625792787,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 39,
+        "seed": 338444264,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 40,
+        "seed": 1259191105,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 41,
+        "seed": 1553210608,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 42,
+        "seed": 825873196,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 43,
+        "seed": 298737106,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 44,
+        "seed": 196814233,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 45,
+        "seed": 978815630,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 10.0,
+        "delivered": 0,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 46,
+        "seed": 1242911821,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 6.0,
+        "delivered": 0,
+        "energy": 12.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 47,
+        "seed": 342703921,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 48,
+        "seed": 999829240,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 10.0,
+        "delivered": 1,
+        "energy": 8.0,
+        "resource_error": 0
+      },
+      {
+        "run_id": 49,
+        "seed": 433797840,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 4.0,
+        "delivered": 0,
+        "energy": 14.0,
+        "resource_error": 0
+      }
+    ],
+    "rtg-18": [
+      {
+        "run_id": 0,
+        "seed": 478163327,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 1,
+        "seed": 107420369,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 2,
+        "seed": 1181241943,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 3,
+        "seed": 1051802512,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 4,
+        "seed": 958682846,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 15.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 5,
+        "seed": 599310825,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 6,
+        "seed": 440213415,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 7,
+        "seed": 373399426,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 8,
+        "seed": 1812140441,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 9,
+        "seed": 136505587,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 10,
+        "seed": 127978094,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 11,
+        "seed": 402418010,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 12,
+        "seed": 939042955,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 13,
+        "seed": 999270936,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 14,
+        "seed": 113971123,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 15,
+        "seed": 854001193,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 16,
+        "seed": 1801823908,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 17,
+        "seed": 946785248,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 18,
+        "seed": 1929338154,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 19,
+        "seed": 1194819984,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 20,
+        "seed": 27911967,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 21,
+        "seed": 685731524,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 8.0,
+        "delivered": 0,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 22,
+        "seed": 1815115025,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 15.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 23,
+        "seed": 1461364854,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 13.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 24,
+        "seed": 1193448329,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 15.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 25,
+        "seed": 667779376,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 26,
+        "seed": 924765563,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 27,
+        "seed": 1445662585,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 28,
+        "seed": 438989805,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 29,
+        "seed": 398340369,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 30,
+        "seed": 1631775357,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 13.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 31,
+        "seed": 415393687,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 32,
+        "seed": 1541804686,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 8.0,
+        "delivered": 0,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 33,
+        "seed": 1477278577,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 34,
+        "seed": 1136108454,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 15.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 35,
+        "seed": 186618211,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 36,
+        "seed": 1973214822,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 37,
+        "seed": 536124280,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 38,
+        "seed": 1625792787,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 39,
+        "seed": 338444264,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 40,
+        "seed": 1259191105,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 41,
+        "seed": 1553210608,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 42,
+        "seed": 825873196,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 43,
+        "seed": 298737106,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 44,
+        "seed": 196814233,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 45,
+        "seed": 978815630,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 8.0,
+        "delivered": 0,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 46,
+        "seed": 1242911821,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 5.0,
+        "delivered": 0,
+        "energy": 13.75,
+        "resource_error": 0
+      },
+      {
+        "run_id": 47,
+        "seed": 342703921,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 48,
+        "seed": 999829240,
+        "status": "completed",
+        "termination_reason": "success_condition_reached",
+        "time": 8.0,
+        "delivered": 1,
+        "energy": 11.5,
+        "resource_error": 0
+      },
+      {
+        "run_id": 49,
+        "seed": 433797840,
+        "status": "failed",
+        "termination_reason": "failure_condition_reached",
+        "time": 3.0,
+        "delivered": 0,
+        "energy": 15.75,
+        "resource_error": 0
+      }
+    ]
+  },
+  "hashes": {
+    "mc-battery-10.yaml": "c1e9a8991848c4f3b16deb7cd0c4d661139f664fa7e20e6144ffb6b042d7bd88",
+    "mc-battery-18.yaml": "fa8fdaf98a745cd5a1d725390c803376435f27a3284fedec1c122e5fdfe03a32",
+    "mc-rtg-10.yaml": "751956a565ac4a8fbc07beccda093351e886dc9ad8b7290bf583735b9ce64461",
+    "mc-rtg-18.yaml": "b6d5b37b65121641d63479259205f553d34e1671e6bd90385b18fea2631fcac5",
+    "mc-solar-10.yaml": "acc20195603cd080c454c8c429ba06f6cfa45b5b46329ef8c4732a587d94fc70",
+    "mc-solar-18.yaml": "809d4d29cc1fcadeaa0280c95185b45cbe8a07f2e6ddb8126c4220511b780308",
+    "models/battery-10.yaml": "56f21c9044c56e28ab8897c57312734b5072c0ceb97fc7e01d0a4e3b904ed957",
+    "models/battery-18.yaml": "d65a56b40b87fbe7d7799c3f00105a83928858ae83b4d6e81825a30b4a69f2f0",
+    "models/mission-10.yaml": "5f225768cd64b7fbab6f8799df42e6f2f9a61b8e5fa7a8d0de817491cc42f354",
+    "models/mission-18.yaml": "f7a77dfa1cf1d6c4c15631764e9d75794895aed61182b78c80b3d2db90c3e4e3",
+    "models/rtg-10.yaml": "d250567bdc93e7c07071988d69109fd4efb69f0d3762d062c563a592164ed6c2",
+    "models/rtg-18.yaml": "2f7c09c3de684390ce0ed34db2228258a147bfe4d27c786719139e4ea9b1183f",
+    "models/solar-10.yaml": "b57c485d766b9767b3c8a5e17c3274250f2c0807300c061cc3df9211d5f2e8dc",
+    "models/solar-18.yaml": "11e83c03ddcdd6648ac3348990061bd0188e37f673da7ed59d51749e18f71f99"
+  },
+  "core_python_sha256": "26b8eaf36c0819d7e225995c1dadb659106b9a78da954c53754905d30d068397"
+}

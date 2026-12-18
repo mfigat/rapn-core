@@ -133,3 +133,15 @@ plots/
 The RAPN manuscript uses this mode to compare alternative power architectures,
 day/night assumptions, night-operation capability, collection policy, and
 single- versus multi-rover configurations. See [Article case study](article-case-study.md).
+
+## Invalid executions and stop criteria
+
+Monte Carlo aborts with an error when `_resource_error` is nonzero, even if
+final markings are not saved. Such a run violates the resource integration
+contract; it must not enter mission-success or reliability statistics. Inspect
+the model and rerun into a new output directory. Any live report from an
+interrupted campaign is partial evidence only.
+
+Failure conditions, including the default `Failed` place, take precedence over
+success conditions. Dictionary conditions accept only `gt`, `ge`, `min`, `lt`,
+`le`, `max`, and `eq`; empty conditions and unknown operators raise an error.

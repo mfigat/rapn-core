@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlsplit
 
 import yaml
 
@@ -50,7 +51,7 @@ def main() -> int:
         for target in LINK_RE.findall(text):
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
-            relative = target.split("#", 1)[0]
+            relative = unquote(urlsplit(target).path)
             if not relative:
                 continue
             destination = (markdown.parent / relative).resolve()

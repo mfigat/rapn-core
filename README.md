@@ -156,3 +156,19 @@ RAPN Core is distributed under the [MIT License](LICENSE), which permits researc
 commercial use, modification and redistribution with the required copyright and
 license notices. Citation of the article is appreciated and is not a condition
 of the license. See [the release guide](docs/release.md) for archiving.
+
+## Inspect and reproduce a resource-aware mission
+
+The [interactive mission tutorial](docs/tutorials/09-interactive-mission.md)
+explains why collection can succeed while return remains blocked. The
+[architecture tutorial](docs/tutorials/10-interactive-architectures.md) compares
+recorded stochastic outcomes. Both run as static pages; new simulations run locally.
+
+For an independent numerical check after installation:
+
+```bash
+python examples/headless/03_resource_accounting/check_budget.py
+```
+
+Expected: 117 analytical budget matches and zero resource errors. See the
+[example assumptions and outputs](examples/headless/03_resource_accounting/README.md).

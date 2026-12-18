@@ -43,6 +43,8 @@ nav:
       - Templates: templates.md
   - Tutorials:
       - Overview: tutorials/00-roadmap.md
+      - Interactive mission (5 min): tutorials/09-interactive-mission.md
+      - Interactive architecture lab: tutorials/10-interactive-architectures.md
       - Battery example:
           - 1. Drive and recharge: tutorials/07-battery-cycle.md
           - 2. Variable rates: tutorials/07-battery-variable-rates.md

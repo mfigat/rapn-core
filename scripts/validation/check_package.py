@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import tarfile
 import tempfile
 import zipfile
 from pathlib import Path
@@ -67,6 +68,34 @@ def main() -> int:
         print(
             f"Package check: PASS ({wheel.name}, {len(packaged_templates)} YAML template/config files)"
         )
+        subprocess.run(
+            [sys.executable, "-m", "build", "--sdist", "--no-isolation", "--outdir", tmp],
+            cwd=root,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        sdists = list(Path(tmp).glob("rapn_core-*.tar.gz"))
+        if len(sdists) != 1:
+            print("Package check: FAIL (expected one source distribution)")
+            return 1
+        with tarfile.open(sdists[0]) as archive:
+            names = {name.split("/", 1)[-1] for name in archive.getnames()}
+        required_sources = [
+            path.relative_to(root).as_posix()
+            for directory in (
+                root / "docs/assets/interactive",
+                root / "examples/headless/03_resource_accounting",
+                root / "tests/js",
+            )
+            for path in directory.rglob("*")
+            if path.is_file() and "__pycache__" not in path.parts
+        ]
+        missing = sorted(set(required_sources) - names)
+        if missing:
+            print(f"Package check: FAIL (missing source content: {missing})")
+            return 1
+        print(f"Source package check: PASS ({len(required_sources)} tutorial/example files)")
         return 0
 
 

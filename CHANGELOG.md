@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Include interactive tutorial assets and downloadable inputs in source archives.
+- Keep the tutorial input ZIP eligible for Git tracking.
+- Check tutorial and example contents when validating source distributions.
+- Add an independent 117-case mission resource-budget example.
+
+- Add two static interactive tutorials with engine-generated mission traces, 300 seeded teaching trials, downloadable inputs and provenance checks.
+
+- Reject resource integration errors in Monte Carlo before reporting; enforce failure precedence and reject malformed stop predicates.
+
 ## 0.2.0 - first public release candidate
 
 - Added public example/benchmark, feature/feedback and research-collaboration forms with a community review guide and label setup.

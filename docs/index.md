@@ -14,6 +14,8 @@ uncertainty. RAPN provides a Python engine, a YAML model format and tools for
 simulation and architecture comparison before detailed controller implementation.
 
 [Get started](getting-started.md){ .md-button .md-button--primary }
+[Try the interactive mission](tutorials/09-interactive-mission.md){ .md-button }
+[Compare architectures](tutorials/10-interactive-architectures.md){ .md-button }
 [Read the tutorials](tutorials/00-roadmap.md){ .md-button }
 </div>
 

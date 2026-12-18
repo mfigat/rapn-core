@@ -35,6 +35,18 @@ One-command demo:
 ./scripts/demo/run_headless_demo.sh
 ```
 
+### Independent mission-budget check
+
+```bash
+python examples/headless/03_resource_accounting/check_budget.py
+```
+
+The checker compares 117 deterministic executions with `E0 >= 8 + 2 * return_duration`.
+Expected: 117 matches and zero resource errors. It also checks final energy and
+completion time for successful runs. Outputs are saved in a new
+`generated/resource-accounting/` directory. Use `--output-dir PATH` for another run.
+The scope is a finite grid of sequential, constant-rate, step-aligned actions.
+
 ## Pygame
 
 Available scene examples include:

@@ -34,10 +34,14 @@ tools; use your experiment environment for RAPN commands.
 python -m mkdocs serve --dev-addr 127.0.0.1:8000
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser and keep
+Open [http://127.0.0.1:8000/rapn-core/](http://127.0.0.1:8000/rapn-core/) in your browser and keep
 the terminal running. MkDocs rebuilds the site and refreshes the browser when
 you save a documentation change. Press Ctrl+C in the terminal to stop it.
 For later sessions, activate `.venv-docs` and run the same serve command.
+
+MkDocs preserves the `/rapn-core/` path from `site_url` during local preview.
+Keep this prefix in direct page addresses: `/tutorials/...` without the prefix
+returns 404. Use the complete address printed by MkDocs when the server starts.
 
 The Core guide uses port 8000 and the companion guide uses port 8001, so you can
 preview both at once. If a port is already in use, choose another, for example
@@ -96,3 +100,49 @@ Until both sites are deployed and verified, use the
 documentation. Replace planned addresses with live links after checking them.
 GitHub Pages is documentation hosting; it does not create a software release or
 Zenodo DOI. Follow [the publication guide](release.md) for those separate steps.
+
+## Try the two interactive tutorials locally
+
+After starting the server above, open:
+
+- [Mission: will the robot finish?](tutorials/09-interactive-mission.md)
+- [Architecture comparison](tutorials/10-interactive-architectures.md)
+
+Direct local addresses with the default preview configuration:
+
+- Mission: `http://127.0.0.1:8000/rapn-core/tutorials/09-interactive-mission/`
+- Architecture lab: `http://127.0.0.1:8000/rapn-core/tutorials/10-interactive-architectures/`
+
+The full-page labs also work at `/rapn-core/assets/interactive/index.html?lesson=mission`
+and `/rapn-core/assets/interactive/index.html?lesson=architectures` under your local server.
+On GitHub Pages the repository prefix is retained automatically by relative links.
+Use HTTP preview rather than double-clicking the HTML file: the guide fetches its
+local JSON recordings, which browsers may block under `file:` URLs.
+
+Manual checks before publication:
+
+1. Mission: Play, Pause, Next time step, Reset and the frame slider work. The
+   18-unit battery delivers at 8 s with 4 units left. The 10-unit battery blocks
+   Return at 5 s with 2 units left. Switching battery resets playback.
+2. Architecture lab: reveal 1, 11, then 50 recorded trials. At 10 units Battery
+   has 0/50 successes; Solar and RTG each have 39/50. At 18 units all have 39/50.
+   Successful times are 8 s for Battery/RTG and 10 s for Solar. A configuration
+   with no successes displays N/A for successful completion time.
+3. Navigate every guide step with keyboard and mouse. Check a narrow screen,
+   dark mode, the embedded page and the full-page lab. Verify downloads.
+4. Review the assumptions and recorded-execution labels. No control should imply
+   running a live simulation or reproducing the paper's full experiments.
+
+Maintainers can regenerate all 300 small trials and check their provenance:
+
+```bash
+python scripts/validation/build_interactive_tutorials.py
+python -m pytest tests/test_interactive_tutorials.py
+node tests/js/test_interactive_tutorials.cjs
+python -m mkdocs build --strict
+python scripts/validation/check_site.py
+```
+
+The optional Node.js command tests controller behavior using a DOM test double;
+it does not replace the manual browser checks. Node.js is not needed to view the
+site or execute RAPN. Python tests check the recordings against the engine.

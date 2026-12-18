@@ -3,8 +3,8 @@ include .gitignore .gitattributes .zenodo.json requirements-docs.txt requirement
 recursive-include .github *.yml *.md
 recursive-include src/rapn/templates *.yaml *.md
 recursive-include examples *.yaml *.py *.md
-recursive-include docs *.md *.css *.svg *.png *.bib
-recursive-include tests *.py *.yaml *.json *.csv *.png *.md
+recursive-include docs *.md *.css *.svg *.png *.bib *.html *.js *.json *.yaml *.zip
+recursive-include tests *.py *.yaml *.json *.csv *.png *.md *.cjs
 recursive-include scripts *.py *.sh *.md
 include release/requirements-py312-linux.txt release/RELEASE_NOTES.md
 prune release/local

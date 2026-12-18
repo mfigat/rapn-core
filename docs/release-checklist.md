@@ -26,7 +26,12 @@ checks separately.
 
 ## Website and presentation
 
-- [ ] Build and serve the site; visit every top-level section and all six tutorials.
+- [ ] Build and serve the site; visit every top-level section and all tutorials listed in the roadmap.
+- [ ] Open the [mission](tutorials/09-interactive-mission.md) and
+      [architecture](tutorials/10-interactive-architectures.md) labs. Check stepping,
+      playback, reset, scenario selection, plots and YAML downloads. Confirm that
+      recorded data load on a narrow screen and under the `/rapn-core/` site prefix.
+      See [local preview URLs](pages.md).
 - [ ] Test search, code-copy buttons, light/dark mode and a narrow browser window.
 - [ ] Open diagrams and generated reports. Check clipping, legibility and captions.
 - [ ] Open the IEEE article and DOI links; download BibTeX and verify the citation.

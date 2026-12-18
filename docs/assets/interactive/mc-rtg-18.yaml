@@ -1,0 +1,18 @@
+model: models/rtg-18.yaml
+runs: 50
+steps: 100
+seed: 42
+max_time: 50
+workers: 1
+save_final_marking: true
+success:
+  places:
+    Delivered: 1
+failure:
+  places:
+    Failed: 1
+report:
+  html: false
+  analysis: false
+  plots: false
+output_dir: results/rtg-18

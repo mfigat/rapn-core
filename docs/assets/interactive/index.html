@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAPN interactive lab</title><link rel="stylesheet" href="tutorial.css"><script src="tutorial.js" defer></script></head>
+<body><main id="lab">
+<header><p class="eyebrow">RAPN / INTERACTIVE LAB</p><h1 id="title">Loading recorded RAPN executions…</h1><p id="subtitle">No installation needed. All results come from the Python engine.</p><span class="badge">Recorded RAPN execution · no live simulation</span></header>
+<p id="error" role="alert" hidden></p><noscript>Enable JavaScript for the interactive guide. Download the models and results below to explore them locally.</noscript>
+<section class="guide" aria-label="Step-by-step tutorial"><div><span id="step-count" class="eyebrow"></span><h2 id="step-title"></h2><p id="step-text"></p></div><div class="toolbar"><button id="back" type="button">Back</button><button id="next" type="button">Next</button></div></section>
+<section id="mission" hidden>
+<div class="toolbar"><label>Initial battery <select id="battery"><option value="18">18 units — sufficient</option><option value="10">10 units — limited</option></select></label><a id="model-link" href="models/mission-18.yaml" download>Download this model ↓</a></div>
+<div id="network" class="network" aria-label="Mission Petri net"></div>
+<p id="node-help">Select a place or action to understand its role.</p>
+<div class="metrics"><div><span>Battery remaining</span><strong id="energy">—</strong><meter id="battery-meter" min="0" max="18" value="18">18</meter></div><div><span>Simulated time</span><strong id="time">—</strong></div><div><span>Samples delivered</span><strong id="samples">—</strong></div></div>
+<div class="toolbar"><button id="play" type="button">Play</button><button id="tick" type="button">Next time step</button><button id="reset" type="button">Reset</button><label class="scrubber">Execution frame <input id="frame" type="range" min="0" max="16" value="0"></label></div>
+<svg id="energy-chart" viewBox="0 0 640 160" role="img" aria-label="Recorded battery energy versus simulated time"></svg>
+<p id="outcome" class="notice" role="status" aria-live="polite"></p>
+</section>
+<section id="architectures" hidden>
+<div class="toolbar"><label>Your initial choice <select id="prediction"><option>Battery</option><option>Solar-assisted</option><option>RTG-assisted</option></select></label><label>Battery capacity <select id="capacity"><option value="10">10 units</option><option value="18">18 units</option></select></label><label>Compare <select id="metric"><option value="success">Mission success</option><option value="delivered">Delivered samples</option><option value="time">Time of successful missions</option></select></label></div>
+<p>Same one-sample mission and 0.92 completion probability per action. These are teaching models, not the paper’s S1–S3 scenarios.</p>
+<div id="cards" class="cards"></div>
+<div class="toolbar"><button id="reveal" type="button">Show next 10 trials</button><button id="all" type="button">Show all 50 trials</button><button id="restart" type="button">Back to one trial</button><span id="count" role="status"></span></div>
+<p id="comparison" class="notice" aria-live="polite"></p>
+<details><summary>Inspect the recorded trials</summary><label>Architecture <select id="records-design"><option value="battery">Battery</option><option value="solar">Solar-assisted</option><option value="rtg">RTG-assisted</option></select></label><div class="table-scroll"><table><thead><tr><th>Trial</th><th>Outcome</th><th>Time (s)</th><th>Delivered</th><th>Energy left</th></tr></thead><tbody id="records"></tbody></table></div></details>
+<details><summary>Assumptions and limits of this comparison</summary><p>Drive and return each last 3 s for Battery/RTG and 4 s for Solar. Net battery drains are respectively 2, 0.75 and 1 unit/s. Collect lasts 2 s and drains 1 unit/s. These chosen rates abstract power assistance; no charging dynamics, weather, mass or cost model is included. Solar is deliberately slower. Changing several attributes compares complete designs, not the isolated effect of a power source.</p><p>Each fixed configuration has 50 seeded repetitions. Configurations share the base seed and are paired rather than independent architecture samples. Pointwise Wilson intervals describe individual success probabilities, not confidence in differences or simultaneous rankings. With one sample, mean delivered samples equals the success fraction; use a multi-sample mission to study partial delivery.</p></details>
+</section>
+
+<footer><a href="tutorial-inputs.zip" download>Download models, MC configurations & results ↓</a> · <a href="data.json" download>Recorded data & provenance</a><p id="provenance"></p><p>Replay speed is for presentation only. Values use illustrative model units, not calibrated robot measurements.</p></footer>
+</main></body></html>
