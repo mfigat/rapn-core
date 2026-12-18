@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import logging
 import math
+from functools import lru_cache
 from typing import Any
 
 import pygame
@@ -67,6 +69,18 @@ def coord(m: dict[str, Any], o: dict[str, Any], axis: str, default: float = 0.0)
     return v
 
 
+@lru_cache(maxsize=256)
+def _warn_visibility_expression(expression: str, default: bool, error_type: str) -> None:
+    # Bound memory and avoid repeating the same diagnostic on every rendered frame.
+    logging.getLogger(__name__).warning(
+        "Could not evaluate visible_if %r (%s); using fallback %s. "
+        "Check the expression and marking names in the scene configuration.",
+        expression,
+        error_type,
+        default,
+    )
+
+
 def truth(m: dict[str, Any], s: Any, default: bool = True) -> bool:
     if s is None:
         return default
@@ -82,7 +96,8 @@ def truth(m: dict[str, Any], s: Any, default: bool = True) -> bool:
         # Case 2: visible_if: "mission_phase == 4"
         try:
             return bool(eval(s, {"__builtins__": {}}, m))
-        except Exception:
+        except Exception as exc:
+            _warn_visibility_expression(s, default, type(exc).__name__)
             return default
 
     return bool(s)

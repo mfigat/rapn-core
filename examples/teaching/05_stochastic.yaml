@@ -1,0 +1,21 @@
+delta_t: 0.1
+selection_policy: priority
+rng_seed: 7
+allow_multiple_instances_of_same_transition: false
+marking:
+  idle: 1
+  x: 0.0
+  y: 1.0
+  energy: 8.0
+transitions:
+- name: MoveRight
+  duration: 2.0
+  input_arcs:
+    idle: 1
+  output_arcs:
+    idle: 1
+    x: 1
+  guard: x < 1
+  priority: 2
+  sigma: 0.4
+  distribution: normal

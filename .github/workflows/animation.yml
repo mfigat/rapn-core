@@ -1,0 +1,28 @@
+name: Optional trace rendering
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y pkg-config libcairo2-dev libpango1.0-dev graphviz ffmpeg fonts-dejavu-core
+      - run: python -m pip install -e '.[manim,dev]'
+      - run: pytest tests/test_replay.py
+      - run: |
+          rapn examples/headless/03_resource_accounting/mission.yaml --steps 16 --trace-detail full --step-log-interval 1 --save-trace-json --save-trace --no-save-html-analysis --output-dir generated/mission
+          rapn-animate examples/headless/03_resource_accounting/mission.yaml --trace generated/mission/trace_mission/trace.json --output generated/mission/mission.mp4
+          rapn examples/monte_carlo/03_battery_charging/net.yaml --steps 152 --trace-detail full --step-log-interval 1 --save-trace-json --save-trace --no-save-html-analysis --output-dir generated/battery
+          rapn-animate examples/monte_carlo/03_battery_charging/net.yaml --trace generated/battery/trace_net/trace.json --output 'generated/battery/space test/battery.mp4' --watch battery --watch charging --watch fully_recharged
+          ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames generated/mission/mission.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames 'generated/battery/space test/battery.mp4'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trace-replay-review
+          path: generated/
+          retention-days: 7

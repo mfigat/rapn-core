@@ -238,3 +238,17 @@ and the [article case study](../article-case-study.md) for the S1–S15 / E1–E
 [Then read: generated reports and outputs](../reports.md)
 
 </div>
+
+## Compare outcomes in the campaign overview
+
+Each completed campaign writes `index.html` beside `campaign_summary.csv` and
+`campaign_summary.json`. Open it to compare scenario rates and termination times,
+search scenario names, download the aggregate data, and follow links to detailed
+reports. If HTML generation was disabled for a scenario, the overview marks its
+detail report as unavailable. Copy the whole output directory to keep links valid.
+
+The five outcome categories are `completed`, `failed`, `terminated`, `timeout`,
+and `deadlock`. The overview includes `terminated` explicitly. Normal termination
+without success is not automatically a resource blockage: inspect the run's
+reason and final state. JSON and CSV also contain the count for each category.
+See [complete outcome accounting](../reports.md#complete-outcome-accounting).

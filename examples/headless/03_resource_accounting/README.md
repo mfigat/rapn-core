@@ -31,3 +31,5 @@ They do not establish correctness for nonlinear rates, concurrent activities or
 durations that are not aligned with the simulation step. A mismatch raises an
 exception and produces a nonzero exit status, including with Python optimization
 enabled.
+
+See [replay a recorded mission](../../../docs/tutorials/06-trace-animation.md) for an optional MP4 generated from the exact full JSON trace.

@@ -46,7 +46,8 @@ The manuscript defines execution in three conceptual phases:
    residual time decreases, and transitions complete, fail, or are aborted.
 
 The implementation in `src/rapn/core/timed_petri_net.py` is the executable engine
-for these semantics.
+for this workflow. Its resource-admission contract differs in the respects
+described below.
 
 ## Why RAPN is aimed at architecture evaluation
 
@@ -62,3 +63,26 @@ modeling languages.
 See [Transition outcomes](transition-outcomes.md) for the differences between
 unsuccessful activation, unsuccessful completion, and inhibition of an active
 transition, including a deterministic executable example and observed outputs.
+
+## Resource admission in this implementation
+
+Core stores outstanding reservation **magnitudes**: `abs(rate) × remaining_time`.
+For a new constant-rate activity, consumption checks available energy above the
+effective lower bound; production checks headroom below the effective upper bound.
+Previously granted reservations in the same selection step also count. Reservation
+changes admission bookkeeping, while actual resource marking evolves during execution.
+
+This differs from the signed reservation sum in the article. Concurrent production
+does not offset a new consumption reservation in Core. For example, with energy 5,
+a production reservation of 3, and a proposed consumption of 6, the signed net
+forecast is 2, whereas Core's consumption admission budget is −4 and the candidate
+waits. Different activity end times can also make a net-final-balance test unsafe:
+intermediate resource levels matter.
+
+Timed admission checks the bound in the direction of the candidate rate. It does
+not promise rejection solely because the initial marking violates the opposite
+bound. External execution additionally checks both bounds while integrating.
+Variable rates and action updates require separate analysis; an initial admission
+check is not a proof of arbitrary future state safety. Regression tests in
+`tests/test_resource_semantics_review.py` record these implementation/formalism
+differences as strict expected failures. General equivalence is not established.

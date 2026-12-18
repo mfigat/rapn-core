@@ -136,3 +136,43 @@ Use campaigns when you want to answer questions such as:
 | I want a static picture of the model | `rapn-draw` output (`.svg`) |
 | I want aggregate stochastic results | Monte Carlo summary + plots |
 | I want to compare scenarios | campaign summary |
+
+## Complete outcome accounting
+
+Statistics now include `terminated_runs`, `terminated_rate`, and pointwise
+`terminated_ci95_low`/`terminated_ci95_high` intervals under the same assumptions
+as the other outcome intervals. They appear in `stats.json`, grouped statistics,
+parameter-effect CSV, and campaign summaries. Campaign summaries include counts
+for all five outcome categories. Existing fields and per-run CSV/JSON layouts
+are preserved; readers should select columns by name and allow additional fields.
+
+| Status | Meaning |
+| --- | --- |
+| `completed` | A success condition or the compatible default was reached. |
+| `failed` | A configured failure condition or `Failed` was reached. |
+| `terminated` | Execution stopped normally before the step limit without success or failure. |
+| `timeout` | A time or step limit was reached without an accepted success. |
+| `deadlock` | Reserved outcome supported by aggregation; the current classifier does not infer it from normal termination. |
+
+A terminated run is not automatically a blocked mission. Interpret its final
+marking and reason in the context of the model. Resource integration and model
+errors abort execution; they are not counted as stochastic mission failures.
+For valid recorded runs, category counts sum to `total_runs` and rates sum to one
+(up to rounding). Empty result sets have zero counts and rates; successful-run
+statistics and confidence intervals are unavailable rather than fabricated.
+
+`status_counts.png` includes every observed status. The additional
+`status_rates_by_<parameter>.png` plots show all five categories as stacked
+fractions. Parameter effects pool the other parameters and are descriptive.
+
+The HTML report initially previews 50 records. Load `summary.json` to search,
+filter, and sort the full dataset, including reported mission values. The full
+table uses pages of 500 rows; use Previous/Next to inspect every matching run.
+Serve the result directory with `python -m http.server 8000` if local-file JSON
+loading is blocked by the browser. A failed load displays recovery instructions.
+
+Imported or externally constructed results may contain statuses outside these
+five categories. `unknown_runs` and `unknown_rate` account for them separately;
+their original status remains in the raw records. The HTML report warns when
+such records occur and allows filtering by their original names. Do not treat
+this accounting bucket as an additional outcome produced by the engine.

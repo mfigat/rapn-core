@@ -3,7 +3,7 @@
 [![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-blue)](CHANGELOG.md)
 [![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
-[![CI candidate pending](https://img.shields.io/badge/CI-candidate_pending-lightgrey)](https://github.com/mfigat/rapn-core/actions/workflows/ci.yml)
+[![Validate](https://github.com/mfigat/rapn-core/actions/workflows/ci.yml/badge.svg)](https://github.com/mfigat/rapn-core/actions/workflows/ci.yml)
 [![IEEE RA-L paper](https://img.shields.io/badge/IEEE_RA--L-paper-00629B)](https://doi.org/10.1109/LRA.2026.3754631)
 
 A Python framework for **resource-aware Petri nets**, executable robotic tasks,
@@ -18,10 +18,13 @@ Pygame scenes or compare architectures with Monte Carlo campaigns.
 ![A minimal executable RAPN model with task and resource places](docs/assets/minimal_overview.svg)
 
 **Release candidate: 0.2.0.** The import namespace and CLI are `rapn`.
-The API may change in future releases. Remote CI for this candidate is pending; local checks and a prepared workflow
-do not establish a successful GitHub Actions run.
+The API may change in future releases. The workflow badge describes the remote branch. Local uncommitted changes require
+their own validation and are not covered by that badge.
 
 ## Start in a few commands
+
+Use only trusted model files: YAML expressions, includes, actions, and scene expressions
+can execute code. See [security](SECURITY.md).
 
 From this checkout, using Python 3.10 or newer:
 
@@ -36,6 +39,33 @@ rapn examples/headless/01_minimal/net.yaml --steps 5 \
 The `Work` transition moves the token from `Ready` to `Done`. CSV traces are
 written below `generated/first-run/`. The [first-run tutorial](docs/getting-started.md)
 shows how to inspect the result and generate your own project.
+
+For a resource-budget check, run:
+
+```bash
+python examples/headless/03_resource_accounting/check_budget.py --output-dir generated/budget-check
+```
+
+Expected: 117 cases agree with the analytical budget. Choose a new output directory
+for each run. Then try [one task graph across three workflows](examples/sample_return/README.md).
+If you installed a wheel outside this checkout, generate a project with
+`rapn-init --template 01_basics/01_minimal my-project`; packaged templates do not
+require a neighboring source checkout.
+
+## Replay an exact recorded run
+
+![Mission trace replay with energy and execution state](docs/assets/replay/mission.png)
+
+Follow the [self-contained mission tutorial](docs/tutorials/06-trace-animation.md)
+to generate full JSON and an MP4 with `rapn-animate`. Replay never simulates again.
+Manim is optional and separate from `all`; normal Core use does not require it.
+
+| Choose | When you need |
+| --- | --- |
+| `rapn-draw` | Annotated static network snapshots |
+| `rapn-draw --video` | Diagnostic frames from a new simulation |
+| `rapn-animate` | Replay of one selected JSON trace |
+| `rapn-pygame` | Interactive environment/system scenes |
 
 ## What you can do
 

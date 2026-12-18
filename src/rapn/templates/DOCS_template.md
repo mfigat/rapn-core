@@ -133,3 +133,11 @@ rapn-mc --config mc.yaml
 ## Model-specific documentation
 
 `MODEL.md` is generated from `net.yaml` and summarizes the selected template.
+
+## Optional trace animation
+
+With the optional Manim dependencies installed, record a short full JSON trace
+using `--trace-detail full --step-log-interval 1 --save-trace-json --save-trace`.
+For `net.yaml` and output directory `generated/replay`, replay it with
+`rapn-animate net.yaml --trace generated/replay/trace_net/trace.json --output generated/replay/net.mp4`.
+The renderer does not simulate again. `rapn-animate --help` works without Manim.

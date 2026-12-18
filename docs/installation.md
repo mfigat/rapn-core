@@ -88,3 +88,25 @@ python -c "import rapn; print(rapn.__file__)"
 
 The path must point to `src/rapn` in this checkout, or to the installed wheel in
 your selected environment. Remove an inherited `PYTHONPATH` if it selects another copy.
+
+## Optional Manim replay
+
+From a source checkout (no claim of a published PyPI release):
+
+```bash
+# Debian/Ubuntu native packages; install with your system package manager.
+sudo apt-get install build-essential python3-dev pkg-config libcairo2-dev libpango1.0-dev graphviz ffmpeg fonts-dejavu-core
+python -m pip install -e '.[manim]'
+rapn-animate --help
+```
+
+Manim is deliberately excluded from `all`, `viz`, `pygame` and the base install:
+it has additional native dependencies. The optional range is Manim Community
+0.19–0.21; package resolution must respect each release's Python requirement.
+The tested renderer environment is Linux, Python 3.12.3, Manim 0.21.0 (requires
+Python >=3.11), Cairo 1.18.0, Pango 1.52.1, Graphviz 2.43.0, FFmpeg 6.1.1 and
+DejaVu Sans. Older compatible Manim on Python 3.10 has not been render-tested;
+use Python 3.12 for the verified workflow. Base Python support remains unchanged.
+Neither LaTeX nor the Python `graphviz` package is needed by replay. A successful
+help command checks the CLI only; run the [mission tutorial](tutorials/06-trace-animation.md)
+to verify the renderer and native libraries.

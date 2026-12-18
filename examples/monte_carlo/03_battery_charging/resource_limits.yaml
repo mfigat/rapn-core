@@ -1,0 +1,15 @@
+# Full-activity admission: no implicit clipping or partial charging.
+delta_t: 0.1
+selection_policy: priority
+resource_places: [energy]
+marking:
+  Ready: 1
+  Done: 0
+  energy: 95.0
+transitions:
+  - name: Charge
+    duration: 1.0
+    input_arcs: {Ready: 1}
+    output_arcs: {Done: 1}
+    resource_rates: {energy: 5.0}
+    resource_limits: {energy: [0.0, 100.0]}

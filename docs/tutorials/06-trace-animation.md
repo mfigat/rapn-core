@@ -1,0 +1,124 @@
+# Replay a recorded execution with Manim
+
+The optional `rapn-animate` command renders **an existing full JSON trace**. It does
+not run a simulation, execute actions, draw random values or evaluate guards.
+Start from a source checkout; no private media repository is needed.
+
+## Install
+
+Follow the [Manim installation instructions](../installation.md#optional-manim-replay).
+The renderer uses Manim Community, Cairo/Pango, DejaVu Sans and Graphviz's `dot`
+executable for a fixed layout. It uses `Text`, not LaTeX. The Python `graphviz`
+package and the full `viz` extra are unnecessary for replay.
+
+```bash
+python -m pip install -e '.[manim]'
+rapn-animate --help
+```
+
+## Record the mission once
+
+From the repository root, choose a fresh output directory:
+
+```bash
+model=examples/headless/03_resource_accounting/mission.yaml
+rapn "$model" --steps 16 --trace-detail full --step-log-interval 1 \
+  --save-trace-json --save-trace --no-save-html-analysis --output-dir generated/mission
+rapn-animate "$model" --trace generated/mission/trace_mission/trace.json \
+  --output generated/mission/mission.mp4
+```
+
+![Mission replay: recorded marking, execution and declared energy range](../assets/replay/mission.png)
+
+There are 17 state samples, including time zero. Drive runs from 0 to 3, Collect
+from 3 to 5 and Return from 5 to 8. Energy changes from 18 to 12, 10 and 4;
+`Delivered` ends at 1. The energy range `[0, 18]` comes from declared
+`resource_limits`. A token is shown only when the corresponding **step sample**
+contains it. Execution events can coincide with a sample taken before another
+start at that same time; the panel identifies the state sampling time separately.
+
+## Replay without simulating again
+
+```bash
+rapn-animate examples/headless/03_resource_accounting/mission.yaml \
+  --trace generated/mission/trace_mission/trace.json \
+  --output 'generated/mission/slow replay.mp4' --speed 0.5 --fps 30
+```
+
+The input trace is unchanged. `--speed` is model-time units per video second;
+`--fps` controls image sampling, not simulation `delta_t`. One-second opening and
+closing holds freeze the displayed clock. State values use a zero-order hold;
+only the clock advances between observations. Starts, active execution IDs,
+completions, enabled states, recorded blocks and failures are distinguished.
+Concurrent executions retain their IDs; a `fired_transitions` entry is not
+interpreted as a successful completion. A running execution without `end_time`
+remains active through the last observation.
+
+## A second example: battery state
+
+```bash
+model=examples/monte_carlo/03_battery_charging/net.yaml
+rapn "$model" --steps 152 --trace-detail full --step-log-interval 1 \
+  --save-trace-json --save-trace --no-save-html-analysis --output-dir generated/battery
+rapn-animate "$model" --trace generated/battery/trace_net/trace.json \
+  --output generated/battery/battery.mp4 \
+  --watch battery --watch charging --watch fully_recharged
+```
+
+This produces 153 samples ending at approximately 15.2, with `battery=100` and
+`fully_recharged=1`. All four transitions loop through `idle`. The renderer shows
+that topology, not a fictional chain of phases. Battery is an `action_updates`
+marking variable: 30 is a control threshold and 100 is a cap in `min`, **not** a
+pair of declared resource limits. Therefore it gets a numeric state panel, not a
+resource-limit gauge. Charger availability is an assumption of this example.
+See the [battery tutorial](07-battery-cycle.md) for its unchanged baseline results.
+
+## Contract, limitations and troubleshooting
+
+- Use full logging from step 0 with consecutive step indices. Missing initial
+  states, gaps, non-finite numbers, unknown IDs and incompatible model fields
+  are rejected with regeneration guidance. Existing JSON contains four logs;
+  CSV is not accepted. No new trace format or engine changes are required.
+- Names and the initial state are consistency checks, not proof of model
+  identity. Keep the exact YAML (including relative includes), trace, command,
+  parameters, source revision and local changes together. A seed alone is not
+  enough to reproduce a chosen stochastic realization.
+- Relative YAML includes use the existing loader's merge rules. Replay uses its
+  data-collection stage only; it does not evaluate expressions. Numeric initial
+  markings (including aliases), literal numeric arc weights and consistent
+  per-resource display limits are supported. Unknown constructs or ambiguous
+  display ranges are rejected where they would misrepresent the topology.
+- The MVP targets small networks (up to 24 displayed nodes and four watch/resource
+  fields). Inspect your layout: arbitrary dense graphs may be unreadable. Arc
+  places are shown as circles, transitions as bars. Resource-only fields use the
+  panel; other non-arc fields require `--watch`. Inhibitors have an open circle;
+  failure outputs have red dashed/dotted paths. This is not a layout editor or a
+  replacement for Graphviz's complete static annotations.
+- Empty blocked/failed logs do not establish that no block/failure happened:
+  the JSON does not retain the logging configuration. Reasons are taken from
+  recorded diagnostics, never inferred from battery levels. Full reasons remain
+  in the original JSON. The `Simulation Termination` meta-event is not a node.
+- Video frame sampling can merge events closer than one frame. Their identities
+  and times remain in the recorded-event list; reduce speed or increase FPS to
+  see short actions. Physical values are never interpolated.
+- Missing Manim gives an installation hint; `--help` works without it. Missing
+  `dot` requires the system Graphviz package. Ordinary labels need no TeX.
+- A render uses a private temporary directory and replaces the destination only
+  after success. An existing movie survives a failed render. MP4 is the only
+  output format. No renderer cache or `media/` is left in the current directory.
+- There is no burned narrative subtitle track. Text in the image consists of
+  diagram labels, state values and the event/status panel. Any later narration
+  should use separate subtitle files.
+
+## Verify your result
+
+```bash
+ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+  generated/mission/mission.mp4
+ffmpeg -ss 4 -i generated/mission/mission.mp4 -frames:v 1 generated/mission/frame.png
+```
+
+Expected defaults: H.264, 1920 × 1080, 30 fps. At speed 1 the mission is 10 seconds
+and the battery is about 17.2 seconds, including the two frozen holds. Inspect
+start, middle, end and action boundaries. Compare numbers against `trace.json`,
+not against a separately rerun simulation.

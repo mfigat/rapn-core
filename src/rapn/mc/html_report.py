@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import time
 from html import escape
 from pathlib import Path
@@ -63,6 +64,12 @@ def _parameter_effect_rows(result: MonteCarloExperimentResult) -> str:
                 <td>{int(row["total_runs"])}</td>
                 <td>{float(row["success_rate"]):.3f}</td>
                 <td>{float(row["failure_rate"]):.3f}</td>
+                <td>{row["terminated_runs"]}</td>
+                <td>{float(row["terminated_rate"]):.3f}</td>
+                <td>{float(row["timeout_rate"]):.3f}</td>
+                <td>{float(row["deadlock_rate"]):.3f}</td>
+                <td>{row["unknown_runs"]}</td>
+                <td>{float(row["unknown_rate"]):.3f}</td>
                 <td>{float(row["mean_final_time"]):.4f}</td>
                 <td>{float(row["p95_final_time"]):.4f}</td>
             </tr>
@@ -182,7 +189,22 @@ def generate_html_report(
     completed_runs: int | None = None,
     total_runs: int | None = None,
 ) -> None:
+    reported_keys_json = json.dumps(
+        sorted({k for r in result.runs for k in r.reported_values})
+    ).replace("<", "\\u003c")
+    unknown_statuses = sorted(
+        {r.status for r in result.runs}
+        - {"completed", "failed", "terminated", "timeout", "deadlock"}
+    )
+    unknown_options = "".join(
+        f'<option value="{escape(status)}">{escape(status)}</option>' for status in unknown_statuses
+    )
     stats = compute_basic_stats(result)
+    unknown_note = (
+        f"<p><b>Unknown status records: {stats['unknown_runs']} ({stats['unknown_rate']:.4f}).</b> These retain their original status in the raw exports and are not classified as mission failures.</p>"
+        if stats["unknown_runs"]
+        else ""
+    )
     groups = compute_grouped_stats(result)
     artifacts = artifacts or []
 
@@ -232,6 +254,12 @@ def generate_html_report(
                 <td>{_fmt(row["p95_wall_time"])}</td>
                 <td>{float(row.get("success_rate", 0.0)):.3f}</td>
                 <td>{float(row.get("failure_rate", 0.0)):.3f}</td>
+                <td>{row["terminated_runs"]}</td>
+                <td>{float(row["terminated_rate"]):.3f}</td>
+                <td>{float(row["timeout_rate"]):.3f}</td>
+                <td>{float(row["deadlock_rate"]):.3f}</td>
+                <td>{row["unknown_runs"]}</td>
+                <td>{float(row["unknown_rate"]):.3f}</td>
                 <td>{float(row.get("mean_final_time", 0.0)):.4f}</td>
                 <td>{float(row.get("p95_final_time", 0.0)):.4f}</td>
             </tr>
@@ -278,6 +306,7 @@ def generate_html_report(
     <html lang="en">
     <head>
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>RAPN Monte Carlo Report</title>
         {refresh_html}
         <style>
@@ -293,7 +322,7 @@ def generate_html_report(
             .metric {{ padding: 0.9rem; border: 1px solid #ddd; border-radius: 0.7rem; background: #fafafa; }}
             .metric b {{ display: block; color: #555; font-size: 0.85rem; margin-bottom: 0.25rem; }}
             .metric span {{ font-size: 1.35rem; }}
-            .gallery {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem; }}
+            .gallery {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1rem; }}
             figure {{ margin: 0; border: 1px solid #ddd; padding: 0.75rem; border-radius: 0.7rem; background: #fff; }}
             figure img {{ width: 100%; height: auto; cursor: zoom-in; transition: transform 0.15s ease; }}
             figure img:hover {{ transform: scale(1.02); }}
@@ -358,6 +387,7 @@ def generate_html_report(
             }}
             .note {{ color: #555; font-size: 0.92rem; }}
             .table-wrapper {{ overflow-x: auto; }}
+            @media (max-width: 600px) {{ body {{ margin: 1rem; }} }}
 
             #full-runs-table th {{
                 cursor: pointer;
@@ -375,15 +405,20 @@ def generate_html_report(
         {progress_html}
 
         <h2>Summary</h2>
+        {unknown_note}
         <div class="metrics">
             <div class="metric"><b>Total runs</b><span>{stats["total_runs"]}</span></div>
             <div class="metric"><b>Success rate</b><span>{stats["success_rate"]:.3f}</span></div>
             <div class="metric"><b>Failure rate</b><span>{stats["failure_rate"]:.3f}</span></div>
             <div class="metric"><b>Timeout rate</b><span>{stats["timeout_rate"]:.3f}</span></div>
+            <div class="metric"><b>Terminated runs / rate</b><span>{stats["terminated_runs"]} / {stats["terminated_rate"]:.3f}</span></div>
+            <div class="metric"><b>Deadlock rate</b><span>{stats["deadlock_rate"]:.3f}</span></div>
             <div class="metric"><b>Mean final time</b><span>{stats["mean_final_time"]:.4f}</span></div>
             <div class="metric"><b>P95 final time</b><span>{stats["p95_final_time"]:.4f}</span></div>
         </div>
 
+        <p><code>terminated</code> means normal execution stopped without success or failure.
+        It is not automatically a blocked mission. Model and resource integration errors abort the experiment; they are not mission outcomes.</p>
         <p>Rates pooled across configurations are descriptive. Pointwise Wilson 95% intervals
         below apply to repeated runs of each exact configuration, assuming independent trials.
         Ten runs are an execution check, not evidence of precise estimates. P95 is a percentile, not a confidence interval.
@@ -404,7 +439,7 @@ def generate_html_report(
         <h2>Parameter effects</h2>
         <div class="table-wrapper">
         <table>
-            <tr><th>Parameter</th><th>Value</th><th>Runs</th><th>Success rate</th><th>Failure rate</th><th>Mean final time</th><th>P95 final time</th></tr>
+            <tr><th>Parameter</th><th>Value</th><th>Runs</th><th>Success rate</th><th>Failure rate</th><th>Terminated runs</th><th>Terminated rate</th><th>Timeout rate</th><th>Deadlock rate</th><th>Unknown runs</th><th>Unknown rate</th><th>Mean final time</th><th>P95 final time</th></tr>
             {_parameter_effect_rows(result)}
         </table>
         </div>
@@ -415,7 +450,7 @@ def generate_html_report(
         <h2>Grouped results</h2>
         <div class="table-wrapper">
         <table>
-            <tr><th>Parameters</th><th>Runs</th><th>Success 95% CI</th><th>Mean successful time</th><th>Median wall time (s)</th><th>P95 wall time (s)</th><th>Success rate</th><th>Failure rate</th><th>Mean final time</th><th>P95 final time</th></tr>
+            <tr><th>Parameters</th><th>Runs</th><th>Success 95% CI</th><th>Mean successful time</th><th>Median wall time (s)</th><th>P95 wall time (s)</th><th>Success rate</th><th>Failure rate</th><th>Terminated runs</th><th>Terminated rate</th><th>Timeout rate</th><th>Deadlock rate</th><th>Unknown runs</th><th>Unknown rate</th><th>Mean final time</th><th>P95 final time</th></tr>
             {"".join(group_rows_html)}
         </table>
         </div>
@@ -431,6 +466,8 @@ def generate_html_report(
                     <option value="failed">failed</option>
                     <option value="timeout">timeout</option>
                     <option value="terminated">terminated</option>
+                    <option value="deadlock">deadlock</option>
+                    {unknown_options}
                 </select>
             </label>
 
@@ -488,6 +525,7 @@ python3 -m http.server 8000</pre>
 
         function getRunValue(run, key) {{
             if (key === "params") return paramsToText(run.parameters);
+            if (key.startsWith("report:")) return (run.reported_values || {{}})[key.slice(7)];
             return run[key];
         }}
 
@@ -519,6 +557,7 @@ python3 -m http.server 8000</pre>
                 fullRunsSortKey = key;
                 fullRunsSortAsc = true;
             }}
+            fullRunsPage = 0;
             renderFullRuns();
         }}
 
@@ -560,8 +599,11 @@ python3 -m http.server 8000</pre>
         </script>
 
         <script>
+        const reportedKeys = {reported_keys_json};
         let fullRuns = [];
         let fullRunsLoaded = false;
+        let fullRunsPage = 0;
+        const pageSize = 500;
 
         function paramsToText(parameters) {{
             if (!parameters) return "";
@@ -612,9 +654,11 @@ python3 -m http.server 8000</pre>
             const info = document.getElementById("full-runs-info");
             const filtered = fullRuns.filter(runMatchesFilters);
             const sorted = sortFullRuns(filtered);
-            const visible = sorted.slice(0, 500);
+            const pages = Math.max(1, Math.ceil(sorted.length / pageSize));
+            fullRunsPage = Math.min(fullRunsPage, pages - 1);
+            const visible = sorted.slice(fullRunsPage * pageSize, (fullRunsPage + 1) * pageSize);
 
-            info.innerText = ` Loaded ${{fullRuns.length}} runs, matching ${{filtered.length}}, showing ${{visible.length}}.`;
+            info.innerText = ` Loaded ${{fullRuns.length}} runs, matching ${{filtered.length}}, showing ${{visible.length}}, page ${{fullRunsPage + 1}} of ${{pages}}.`;
 
             let html = `
                 <div class="table-wrapper">
@@ -628,6 +672,7 @@ python3 -m http.server 8000</pre>
                         <th onclick="setFullRunsSort('final_time')">Final time</th>
                         <th onclick="setFullRunsSort('wall_time')">Wall time</th>
                         <th onclick="setFullRunsSort('params')">Parameters</th>
+                        ${{reportedKeys.map((key, i) => `<th onclick="setFullRunsSort('report:' + reportedKeys[${{i}}])">${{escapeHtml(key)}}</th>`).join("")}}
                     </tr>
             `;
 
@@ -647,11 +692,14 @@ python3 -m http.server 8000</pre>
                         <td>${{Number.isFinite(finalTime) ? finalTime.toFixed(4) : ""}}</td>
                         <td>${{Number.isFinite(wallTime) ? wallTime.toFixed(6) : ""}}</td>
                         <td>${{escapeHtml(params)}}</td>
+                        ${{reportedKeys.map(key => `<td>${{escapeHtml((r.reported_values || {{}})[key])}}</td>`).join("")}}
                     </tr>
                 `;
             }});
 
             html += "</table></div>";
+            html += `<p><button onclick="fullRunsPage--; renderFullRuns()" ${{fullRunsPage === 0 ? "disabled" : ""}}>Previous page</button>
+            <button onclick="fullRunsPage++; renderFullRuns()" ${{fullRunsPage + 1 >= pages ? "disabled" : ""}}>Next page</button></p>`;
             container.innerHTML = html;
         }}
 
@@ -688,7 +736,8 @@ python3 -m http.server 8000</pre>
                     <p>Then open: <code>http://localhost:8000/report.html</code></p>
                     <p>Error: ${{escapeHtml(error)}}</p>
                 `;
-                info.innerText = "";
+                document.getElementById("full-runs-block").style.display = "block";
+                info.innerText = "Loading failed; see instructions below.";
             }}
         }}
 
@@ -715,6 +764,7 @@ python3 -m http.server 8000</pre>
             }}
 
             if (fullRunsLoaded) {{
+                fullRunsPage = 0;
                 renderFullRuns();
             }}
         }}

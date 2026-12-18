@@ -9,12 +9,26 @@ from rapn.mc.runner import run_monte_carlo
 from rapn.mc.statistics import compute_basic_stats
 
 from .config import build_scenario_mc_config
+from .html_report import generate_campaign_html
 
 
 def _summary_row(name: str, stats: dict[str, Any], output_dir: Path) -> dict[str, Any]:
     return {
         "scenario": name,
         "total_runs": stats.get("total_runs", 0),
+        **{
+            key: stats.get(key, 0)
+            for key in (
+                "completed_runs",
+                "failed_runs",
+                "terminated_runs",
+                "timeout_runs",
+                "deadlock_runs",
+                "unknown_runs",
+            )
+        },
+        "terminated_rate": stats.get("terminated_rate", 0.0),
+        "unknown_rate": stats.get("unknown_rate", 0.0),
         "success_rate": stats.get("success_rate", 0.0),
         "failure_rate": stats.get("failure_rate", 0.0),
         "timeout_rate": stats.get("timeout_rate", 0.0),
@@ -39,6 +53,8 @@ def save_campaign_summary(rows: list[dict[str, Any]], output_dir: Path) -> None:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
+
+    generate_campaign_html(rows, output_dir / "index.html")
 
 
 def run_campaign(

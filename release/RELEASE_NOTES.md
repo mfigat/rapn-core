@@ -1,6 +1,6 @@
 # RAPN Core 0.2.0
 
-Standalone, general-purpose framework implementing the formalism introduced in
+Standalone, general-purpose framework for executable RAPN models, based on
 *Resource-Aware Petri Nets for Robotic Architecture Evaluation*, IEEE Robotics and Automation Letters,
 DOI [10.1109/LRA.2026.3754631](https://doi.org/10.1109/LRA.2026.3754631).
 
@@ -49,3 +49,23 @@ software release separately from the article.
 Zenodo metadata now uses `.zenodo.json`, synchronized with `CITATION.cff`.
 The proposed archive title is “RAPN Core: A Python Framework for Resource-Aware Petri Nets”.
 See `docs/zenodo.md` before publishing. No DOI or public release was created.
+
+## Local preparation after baseline 9e722fb
+
+The working candidate adds terminated counts/rates to aggregate reports, a campaign
+HTML index, a shared sample-return project, charging-admission examples, and
+optional educational animation sources. Existing per-run status meanings and
+resource execution algorithms remain unchanged. New aggregate fields require
+report regeneration; they do not by themselves require new stochastic runs.
+
+The earlier statement that execution algorithms were unchanged describes the
+initial cleanup. Baseline 9e722fb already included later Monte Carlo classification
+changes (resource errors, failure precedence, malformed predicates). Do not apply
+that historical statement to an arbitrary pair of 0.2.0 source trees. Record the
+source revision and artifact hashes used for each experiment.
+
+Resource admission uses unsigned reservation magnitudes. Its equivalence to the
+signed reservation formalism remains an author decision; local regression tests
+explicitly record the discrepancy. A resource-prefilter refusal may not appear in
+the blocked-transition log. Diagnose it from the marking and model rather than
+claiming the log supplies an explanation.

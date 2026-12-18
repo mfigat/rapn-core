@@ -1,0 +1,566 @@
+{
+  "step_log": [
+    {
+      "step": 0,
+      "time": 0.0,
+      "marking": {
+        "Ready": 1,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 18,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [],
+      "active_transition_times": {},
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 1,
+      "time": 0.5,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 17.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Drive"
+      ],
+      "active_transition_times": {
+        "Drive": [
+          2.5
+        ]
+      },
+      "fired_transition_ids": [
+        0
+      ],
+      "fired_transitions": [
+        "Drive"
+      ]
+    },
+    {
+      "step": 2,
+      "time": 1.0,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 16.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Drive"
+      ],
+      "active_transition_times": {
+        "Drive": [
+          2.0
+        ]
+      },
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 3,
+      "time": 1.5,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 15.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Drive"
+      ],
+      "active_transition_times": {
+        "Drive": [
+          1.5
+        ]
+      },
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 4,
+      "time": 2.0,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 14.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Drive"
+      ],
+      "active_transition_times": {
+        "Drive": [
+          1.0
+        ]
+      },
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 5,
+      "time": 2.5,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 13.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Drive"
+      ],
+      "active_transition_times": {
+        "Drive": [
+          0.5
+        ]
+      },
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 6,
+      "time": 3.0,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 1,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 12.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [
+        "Collect"
+      ],
+      "active_transitions": [],
+      "active_transition_times": {},
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 7,
+      "time": 3.5,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 11.5,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Collect"
+      ],
+      "active_transition_times": {
+        "Collect": [
+          1.5
+        ]
+      },
+      "fired_transition_ids": [
+        1
+      ],
+      "fired_transitions": [
+        "Collect"
+      ]
+    },
+    {
+      "step": 8,
+      "time": 4.0,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 11.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Collect"
+      ],
+      "active_transition_times": {
+        "Collect": [
+          1.0
+        ]
+      },
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 9,
+      "time": 4.5,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 10.5,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Collect"
+      ],
+      "active_transition_times": {
+        "Collect": [
+          0.5
+        ]
+      },
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 10,
+      "time": 5.0,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 1,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 10.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [
+        "Return"
+      ],
+      "active_transitions": [],
+      "active_transition_times": {},
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 11,
+      "time": 5.5,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 9.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Return"
+      ],
+      "active_transition_times": {
+        "Return": [
+          2.5
+        ]
+      },
+      "fired_transition_ids": [
+        2
+      ],
+      "fired_transitions": [
+        "Return"
+      ]
+    },
+    {
+      "step": 12,
+      "time": 6.0,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 8.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Return"
+      ],
+      "active_transition_times": {
+        "Return": [
+          2.0
+        ]
+      },
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 13,
+      "time": 6.5,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 7.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Return"
+      ],
+      "active_transition_times": {
+        "Return": [
+          1.5
+        ]
+      },
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 14,
+      "time": 7.0,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 6.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Return"
+      ],
+      "active_transition_times": {
+        "Return": [
+          1.0
+        ]
+      },
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 15,
+      "time": 7.5,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 5.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [
+        "Return"
+      ],
+      "active_transition_times": {
+        "Return": [
+          0.5
+        ]
+      },
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    },
+    {
+      "step": 16,
+      "time": 8.0,
+      "marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 1,
+        "Failed": 0,
+        "energy": 4.0,
+        "_resource_error": 0
+      },
+      "enabled_transitions": [],
+      "active_transitions": [],
+      "active_transition_times": {},
+      "fired_transition_ids": [],
+      "fired_transitions": []
+    }
+  ],
+  "transition_execution_log": [
+    {
+      "id": 0,
+      "name": "Drive",
+      "event_type": "transition",
+      "action_name": null,
+      "start_time": 0.0,
+      "end_time": 3.0,
+      "duration": 3.0,
+      "status": "completed",
+      "reason": null,
+      "initial_marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 18,
+        "_resource_error": 0
+      },
+      "final_marking": {
+        "Ready": 0,
+        "AtSample": 1,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 12.0,
+        "_resource_error": 0
+      },
+      "priority": 1,
+      "input_arcs": {
+        "Ready": 1
+      },
+      "output_arcs": {
+        "AtSample": 1,
+        "_resource_error": 1
+      },
+      "resource_rates": {
+        "energy": -2.0
+      },
+      "random_value": 0.25066012722557274,
+      "fire_probability": 1.0,
+      "fire_success": true
+    },
+    {
+      "id": 1,
+      "name": "Collect",
+      "event_type": "transition",
+      "action_name": null,
+      "start_time": 3.0,
+      "end_time": 5.0,
+      "duration": 2.0,
+      "status": "completed",
+      "reason": null,
+      "initial_marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 12.0,
+        "_resource_error": 0
+      },
+      "final_marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 1,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 10.0,
+        "_resource_error": 0
+      },
+      "priority": 1,
+      "input_arcs": {
+        "AtSample": 1
+      },
+      "output_arcs": {
+        "Collected": 1,
+        "_resource_error": 1
+      },
+      "resource_rates": {
+        "energy": -1.0
+      },
+      "random_value": 0.6338303127321292,
+      "fire_probability": 1.0,
+      "fire_success": true
+    },
+    {
+      "id": 2,
+      "name": "Return",
+      "event_type": "transition",
+      "action_name": null,
+      "start_time": 5.0,
+      "end_time": 8.0,
+      "duration": 3.0,
+      "status": "completed",
+      "reason": null,
+      "initial_marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 0,
+        "Failed": 0,
+        "energy": 10.0,
+        "_resource_error": 0
+      },
+      "final_marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 1,
+        "Failed": 0,
+        "energy": 4.0,
+        "_resource_error": 0
+      },
+      "priority": 1,
+      "input_arcs": {
+        "Collected": 1
+      },
+      "output_arcs": {
+        "Delivered": 1,
+        "_resource_error": 1
+      },
+      "resource_rates": {
+        "energy": -2.0
+      },
+      "random_value": 0.832447875782985,
+      "fire_probability": 1.0,
+      "fire_success": true
+    },
+    {
+      "id": null,
+      "name": "Simulation Termination",
+      "event_type": "meta",
+      "action_name": null,
+      "start_time": 8.0,
+      "end_time": 8.0,
+      "duration": 0.0,
+      "status": "terminated",
+      "reason": "No active: 0 / enabled 0 transitions left",
+      "initial_marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 1,
+        "Failed": 0,
+        "energy": 4.0,
+        "_resource_error": 0
+      },
+      "final_marking": {
+        "Ready": 0,
+        "AtSample": 0,
+        "Collected": 0,
+        "Delivered": 1,
+        "Failed": 0,
+        "energy": 4.0,
+        "_resource_error": 0
+      }
+    }
+  ],
+  "blocked_transitions_log": [],
+  "failed_transitions_log": []
+}

@@ -1,0 +1,51 @@
+# Charging: a control threshold is not a resource bound
+
+The [battery cycle](07-battery-cycle.md) updates energy through an action. Its low-energy guard selects charging and its `min()` expression caps the next value. It assumes immediate access to the charger. It does not demonstrate automatic resource admission or the cost of reaching a station.
+
+| Mechanism | What the model specifies |
+| --- | --- |
+| `action_updates` | An explicit state update during execution. |
+| `resource_rates` | Energy change per unit of execution time. |
+| `resource_limits` | Bounds used by resource admission and integration. |
+| `guard` | A Boolean prerequisite evaluated before starting. |
+| Reservation | Outstanding resource magnitude, not an immediate energy debit. |
+| `min()` / `max()` | Explicit clipping in an expression; it can discard a proposed increment. |
+
+Do not update the same energy twice through an action and a resource rate unless that combined effect is intentional. A threshold such as `battery <= 30` changes the control mode; it is not a hard guarantee that energy never drops below 30.
+
+## Full charging activity
+
+The executable model is `examples/monte_carlo/03_battery_charging/resource_limits.yaml`. A one-unit activity produces energy at +5 with bounds [0,100]. Before it starts, the engine checks room for the full planned production:
+
+| Initial energy | Planned increment | Admission | Final energy |
+| ---: | ---: | --- | ---: |
+| 94 | 5 | admitted | 99 |
+| 95 | 5 | admitted at the boundary | 100 |
+| 96 | 5 | refused | 96 |
+
+Refusal keeps the Ready token, produces no Done token, and does not set `_resource_error`. Actual energy changes during execution. Reservation does not instantly change 95 to 100.
+
+Run from the repository root with visualization dependencies installed:
+
+```bash
+python examples/monte_carlo/03_battery_charging/check_limits.py --output generated/charging-limits
+```
+
+The command checks all three boundaries and their explicitly shortened counterparts, then saves CSV traces, `summary.json`, and `charging-limits.png`. It refuses an existing output directory.
+
+![Engine traces for full and explicitly shortened charging](../assets/battery/charging-limits.png)
+
+The refused full-duration run stops after its first admission check; the green line
+is not extended as if charging continued.
+
+## Partial charging is a modeling decision
+
+For one isolated charging activity with a constant positive rate, choose duration `min(1, (100 - energy) / 5)` before admission. At energy 96, duration 0.8 produces exactly 4. The example changes that candidate's duration explicitly. This calculation assumes no competing activity changes the resource while charging; it is not a general concurrent controller.
+
+An action such as `min(100, energy + 5 * dt)` instead clips each increment. It permits a full nominal duration while discarding energy above capacity. These are different models and may have different timing and accounting consequences.
+
+For consumption, use a negative rate. A duration-2 activity at −2 requires 4 energy above its effective lower limit. Energy 4 reaches zero exactly; energy 3 refuses the full activity. With concurrent activities, Core uses outstanding reservation magnitudes and directional effective limits. Concurrent production does not offset a new consumption reservation. Do not infer safety from the final net balance alone: an intermediate bound can be crossed when activities finish at different times.
+
+**Try it:** change the initial energy to 96. Predict Ready, Done, energy, and duration for full reservation, shortened charging, and a clipped action before running each model.
+
+Continue with [variable rates](07-battery-variable-rates.md), [modules](07-battery-modules.md), or [campaigns](05-campaigns.md).

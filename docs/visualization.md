@@ -65,3 +65,29 @@ sudo apt install graphviz
 ```
 
 See [Installation](installation.md) for optional system dependencies.
+
+## Replay versus a new simulation
+
+| Tool | Purpose | Data source |
+| --- | --- | --- |
+| `rapn-draw` | Annotated structure and snapshots | Model; simulation for final snapshot |
+| `rapn-draw --video` | Diagnostic PNG sequence encoded with FFmpeg | A new simulation |
+| `rapn-animate MODEL --trace trace.json --output movie.mp4` | Fixed-layout Manim replay | One previously recorded realization |
+| `rapn-pygame` | Interactive system/environment scene | Live simulation and scene bindings |
+
+The legacy `--video` path runs its own simulator. Its stochastic result need not
+match the separately generated final diagram or an earlier report. Its existing
+sampling is unchanged: `--video-step N` samples simulation steps, `--video-fps`
+sets image playback rate, and neither changes model `delta_t`. The initial frame
+is included; a step budget not divisible by the sampling interval need not yield
+an extra final frame. Simulator termination and a requested step limit differ.
+Each export now uses fresh working frames and an explicit frame count. With
+`--video-keep-frames`, the usual `<name>_frames` directory is retained when free;
+collisions get a unique suffix printed by the command. Existing files are kept.
+Failed FFmpeg runs preserve the previous movie and clean only their own temporary
+workspace; requested kept frames remain available for diagnosis.
+
+For the exact run used in a report, use [trace replay](tutorials/06-trace-animation.md).
+It requires full JSON, does not simulate, and separates playback speed from FPS.
+It supports small fixed layouts and recorded states/events, not every annotation
+available in Graphviz. No Pygame replay/synchronization is implied.

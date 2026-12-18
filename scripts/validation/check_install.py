@@ -18,6 +18,7 @@ import importlib.util
 import importlib.metadata
 import json
 import sys
+import subprocess
 from pathlib import Path
 import rapn
 from rapn.io.yaml_loader import build_simulator_from_yaml
@@ -26,12 +27,17 @@ assert Path(rapn.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()),
 assert sys.prefix != sys.base_prefix
 assert importlib.metadata.version("rapn-core") == "0.2.0"
 assert importlib.util.find_spec("pygame") is None
+assert importlib.util.find_spec("manim") is None
 assert importlib.util.find_spec("plotly") is None
 sim = build_simulator_from_yaml("project/net.yaml", rng_seed=42)
 run_simulation(sim, steps=5)
 assert sim.marking["Ready"] == 0 and sim.marking["Done"] == 1
 assert "Work" in Path("MODEL.md").read_text()
 assert Path("trace/trace_net/step_log.csv").is_file()
+missing_renderer = subprocess.run([sys.executable, "-m", "rapn.client.animate_cli", "project/net.yaml", "--trace", "trace/trace_net/trace.json", "--output", "absent.mp4"], capture_output=True, text=True)
+assert missing_renderer.returncode == 1, missing_renderer.stderr
+assert "Manim renderer is not installed" in missing_renderer.stderr
+assert not Path("absent.mp4").exists()
 rows = json.loads(Path("mc/summary.json").read_text())
 assert len(rows) == 2 and all(r["status"] == "completed" for r in rows)
 campaign = json.loads(Path("architecture/generated/campaign/campaign_summary.json").read_text())
@@ -88,7 +94,7 @@ def main() -> int:
 
     run(str(python), "-m", "pip", "install", str(artifact))
     run(str(python), "-m", "pip", "check")
-    for module in ("cli", "init_cli", "mc_cli", "campaign_cli", "doc_cli"):
+    for module in ("cli", "init_cli", "mc_cli", "campaign_cli", "doc_cli", "animate_cli"):
         run(str(python), "-m", f"rapn.client.{module}", "--help")
     run(str(python), "-m", "rapn.client.init_cli", "--template", "01_basics/01_minimal", "project")
     run(
@@ -102,6 +108,11 @@ def main() -> int:
         "--output-dir",
         str(work / "trace"),
         "--save-trace",
+        "--trace-detail",
+        "full",
+        "--step-log-interval",
+        "1",
+        "--save-trace-json",
         "--no-save-html-analysis",
     )
     run(str(python), "-m", "rapn.client.doc_cli", "project/net.yaml", "--output", "MODEL.md")

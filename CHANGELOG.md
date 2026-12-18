@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Report terminated outcomes explicitly in Monte Carlo and campaign statistics, exports, and HTML; retain existing outcome classification. Regenerate reports to obtain the new fields.
+- Add a campaign HTML index linking scenario-level aggregates and detailed reports.
+- Add a shared sample-return model, deterministic adapter comparison, fixed-distance speed exercise, and charging admission tutorial.
+- Document resource-semantics discrepancies with strict expected-failure tests; do not change the execution engine.
+- Add educational Manim sources and engine-generated trace provenance with separate optional dependencies.
+
+### Earlier unreleased work already present at 9e722fb
+
 - Include interactive tutorial assets and downloadable inputs in source archives.
 - Keep the tutorial input ZIP eligible for Git tracking.
 - Check tutorial and example contents when validating source distributions.

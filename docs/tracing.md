@@ -83,3 +83,14 @@ This is a diagnostic threshold for the bundled stress model, not a universal RAP
 size guarantee. Transition-event volume remains model dependent. Monte Carlo runs
 disable trace recording by default, so large statistical campaigns do not normally
 accumulate these per-run files.
+
+## Admission diagnostics: coverage limit
+
+A resource-only refusal can be detected by the candidate prefilter before an entry
+is added to `blocked_transitions_log.csv`. An empty blocked log therefore does not
+establish that every activity had enough resources. For example, the limited
+sample-return model stops at time 5 with Collected=1 and energy=2; Return requires
+6. The charging-boundary model at energy=96 refuses a planned increment of 5
+under an upper bound of 100. In both cases, use the final marking together with
+the model's rate, duration, and bounds to explain the refusal. That numerical
+diagnosis is an analysis of the model and state, not a reason recorded by the log.

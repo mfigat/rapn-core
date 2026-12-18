@@ -45,10 +45,14 @@ nav:
       - Overview: tutorials/00-roadmap.md
       - Interactive mission (5 min): tutorials/09-interactive-mission.md
       - Interactive architecture lab: tutorials/10-interactive-architectures.md
+      - One graph, three workflows: tutorials/11-shared-model.md
+      - Trace animation: tutorials/06-trace-animation.md
+      - From Petri nets to RAPN: tutorials/from-petri-nets-to-rapn.md
       - Battery example:
           - 1. Drive and recharge: tutorials/07-battery-cycle.md
           - 2. Variable rates: tutorials/07-battery-variable-rates.md
           - 3. Modular system: tutorials/07-battery-modules.md
+          - 4. Resource limits: tutorials/07-battery-resource-limits.md
       - 1. Define a model: tutorials/01-model-definition.md
       - 2. Headless execution: tutorials/02-headless-config.md
       - 3. Interactive scenes: tutorials/03-pygame-scene.md
@@ -90,6 +94,7 @@ nav:
       - Manual release checklist: release-checklist.md
       - Release and archiving: release.md
       - Zenodo and companion releases: zenodo.md
+      - Publication sequence: publication-sequence.md
 plugins:
   - search
 markdown_extensions:
@@ -109,3 +114,6 @@ extra_css:
   - stylesheets/extra.css
 extra:
   generator: false
+
+extra_javascript:
+  - assets/javascripts/local-video.js

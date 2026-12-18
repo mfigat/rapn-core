@@ -63,3 +63,11 @@ RAPN uses Ruff for linting and formatting:
 ./scripts/dev/fix.sh
 ./scripts/dev/check.sh
 ```
+
+## Optional animation checks
+
+Replay tests run without Manim: `pytest tests/test_replay.py`.
+Legacy integration tests in `tests/test_draw_video_isolation.py` require dot,
+FFmpeg and ffprobe and skip when unavailable. The separate manually triggered
+animation workflow renders both examples. Inspect frames locally; codec checks
+are not visual-layout review. Ordinary CI does not install Manim.

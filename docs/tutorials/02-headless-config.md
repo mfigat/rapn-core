@@ -261,3 +261,10 @@ See [Generated reports and outputs](../reports.md) for a guided explanation.
 [Next: connect RAPN to Pygame](03-pygame-scene.md)
 
 </div>
+
+## Optional full JSON for animation
+
+For a short run, add `--trace-detail full --step-log-interval 1 --save-trace-json --save-trace`.
+With `--output-dir generated/mission` and `mission.yaml`, the combined file is
+`generated/mission/trace_mission/trace.json`. Follow [trace replay](06-trace-animation.md).
+This is optional; keep compact logging for large Monte Carlo campaigns.

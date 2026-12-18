@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import shutil  # used for checking ffmpeg and removing frames dir
 import subprocess  # used for calling ffmpeg to build video
+import tempfile
 from pathlib import Path
 
 from tqdm import tqdm  # used for showing progress when generating video frames
@@ -339,6 +340,7 @@ def build_video_from_frames(
     base_name: str,
     output_dir: Path,
     video_fps: int,
+    frame_count: int,
 ) -> Path:
     ffmpeg_path = shutil.which("ffmpeg")
     if ffmpeg_path is None:
@@ -358,6 +360,8 @@ def build_video_from_frames(
             str(video_fps),
             "-i",
             input_pattern,
+            "-frames:v",
+            str(frame_count),
             "-vf",
             "scale=trunc(iw/2)*2:trunc(ih/2)*2",
             "-pix_fmt",
@@ -459,28 +463,42 @@ def generate_video(
     visual_options: dict,
 ) -> Path:
     simulator_for_video = build_simulator_from_yaml(model_path)
-
-    _generated_frames, frames_dir = draw_video_frames(
-        simulator=simulator_for_video,
-        output_dir=output_dir,
-        base_name=base_name,
-        steps=args.steps,
-        dpi=args.dpi,
-        visual_options=visual_options,
-        video_step=args.video_step,
-    )
-
-    generated_video = build_video_from_frames(
-        frames_dir=frames_dir,
-        base_name=base_name,
-        output_dir=output_dir,
-        video_fps=args.video_fps,
-    )
-
-    if not args.video_keep_frames:
-        shutil.rmtree(frames_dir)
-
-    return generated_video
+    # Each invocation owns exactly one temporary directory. Never encode or
+    # remove frames belonging to an earlier run, even after an FFmpeg failure.
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".rapn-video-", dir=output_dir) as temporary:
+        workspace = Path(temporary)
+        frames_dir = workspace / f"{base_name}_frames"
+        try:
+            generated_frames, frames_dir = draw_video_frames(
+                simulator=simulator_for_video,
+                output_dir=workspace,
+                base_name=base_name,
+                steps=args.steps,
+                dpi=args.dpi,
+                visual_options=visual_options,
+                video_step=args.video_step,
+            )
+            generated_video = build_video_from_frames(
+                frames_dir=frames_dir,
+                base_name=base_name,
+                output_dir=workspace,
+                video_fps=args.video_fps,
+                frame_count=len(generated_frames),
+            )
+            destination = output_dir / f"{base_name}.mp4"
+            generated_video.replace(destination)
+        finally:
+            if args.video_keep_frames and frames_dir.exists():
+                kept = output_dir / f"{base_name}_frames"
+                try:
+                    kept.mkdir()
+                except FileExistsError:
+                    kept = Path(tempfile.mkdtemp(prefix=f"{base_name}_frames-", dir=output_dir))
+                for frame in frames_dir.iterdir():
+                    shutil.move(str(frame), kept / frame.name)
+                print(f"Retained frames: {kept}")
+    return destination
 
 
 def main() -> None:

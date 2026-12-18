@@ -85,6 +85,30 @@ def _plot_success_by_parameter(result: MonteCarloExperimentResult, output_dir: P
         plt.close(fig)
         paths.append(path)
 
+        fig, ax = plt.subplots(figsize=(7, 4))
+        bottom = [0.0] * len(rows)
+        for status, key in [
+            ("completed", "success"),
+            ("failed", "failure"),
+            ("terminated", "terminated"),
+            ("timeout", "timeout"),
+            ("deadlock", "deadlock"),
+            ("unknown", "unknown"),
+        ]:
+            rates = [float(row[f"{key}_rate"]) for row in rows]
+            ax.bar(labels, rates, bottom=bottom, label=status)
+            bottom = [a + b for a, b in zip(bottom, rates, strict=True)]
+        ax.set_ylim(0.0, 1.0)
+        ax.set_xlabel(name)
+        ax.set_ylabel("Fraction of runs")
+        ax.set_title(f"Outcomes vs {name}")
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.22), ncol=3, fontsize="small")
+        fig.tight_layout()
+        path = output_dir / f"status_rates_by_{name}.png"
+        fig.savefig(path, dpi=160)
+        plt.close(fig)
+        paths.append(path)
+
     return paths
 
 

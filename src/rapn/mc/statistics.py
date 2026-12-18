@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import warnings
 from collections import defaultdict
 from math import isfinite, sqrt
 from statistics import mean, median, pstdev, stdev
@@ -31,6 +32,22 @@ def _stats_for_runs(runs: list[MonteCarloRunResult]) -> dict[str, Any]:
     timeout = [r for r in runs if r.status == "timeout"]
     deadlock = [r for r in runs if r.status == "deadlock"]
 
+    terminated = [r for r in runs if r.status == "terminated"]
+
+    unknown = [
+        r
+        for r in runs
+        if r.status not in {"completed", "failed", "terminated", "timeout", "deadlock"}
+    ]
+
+    if unknown:
+        warnings.warn(
+            "Unrecognized Monte Carlo statuses are reported as unknown: "
+            + ", ".join(sorted({r.status for r in unknown})),
+            UserWarning,
+            stacklevel=2,
+        )
+
     final_times = [float(r.final_time) for r in runs]
     wall_times = [float(r.wall_time) for r in runs]
     steps = [float(r.executed_steps) for r in runs]
@@ -41,10 +58,14 @@ def _stats_for_runs(runs: list[MonteCarloRunResult]) -> dict[str, Any]:
         "failed_runs": len(failed),
         "timeout_runs": len(timeout),
         "deadlock_runs": len(deadlock),
+        "terminated_runs": len(terminated),
+        "unknown_runs": len(unknown),
         "success_rate": len(completed) / total if total else 0.0,
         "failure_rate": len(failed) / total if total else 0.0,
         "timeout_rate": len(timeout) / total if total else 0.0,
         "deadlock_rate": len(deadlock) / total if total else 0.0,
+        "terminated_rate": len(terminated) / total if total else 0.0,
+        "unknown_rate": len(unknown) / total if total else 0.0,
         "mean_final_time": _safe_mean(final_times),
         "median_final_time": median(final_times) if final_times else 0.0,
         "p05_final_time": _quantile(final_times, 0.05),
@@ -66,6 +87,7 @@ def _stats_for_runs(runs: list[MonteCarloRunResult]) -> dict[str, Any]:
         ("failure", failed),
         ("timeout", timeout),
         ("deadlock", deadlock),
+        ("terminated", terminated),
     ]:
         low, high = wilson_interval(len(subset), total) if eligible else (None, None)
         stats[f"{name}_ci95_low"] = low

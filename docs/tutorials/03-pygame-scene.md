@@ -441,3 +441,8 @@ experimentation, but it is intentionally not part of the primary tutorial path.
 [Next: Monte Carlo configuration](04-monte-carlo.md)
 
 </div>
+
+## Animate the network instead
+
+Pygame depicts the system/environment scene. [Manim trace replay](06-trace-animation.md)
+depicts the network and recorded state. It does not replay or synchronize Pygame.
