@@ -45,3 +45,12 @@ body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sa
 }
 
 .rapn-status { max-width: 46rem; margin-bottom: 1.8rem; color: var(--md-default-fg-color--light); font-size: .73rem; }
+
+/* Separate tutorial paths without changing navigation on small screens. */
+.md-nav--primary .md-nav__item--nested > .md-nav__link { font-weight: 700; }
+.md-nav--primary .md-nav__item--nested { margin-top: .5rem; }
+.md-nav--primary .md-nav--secondary { border-left: 2px solid var(--md-default-fg-color--lightest); }
+
+/* Visually separate the three tutorial levels in the nested sidebar. */
+.md-nav--primary .md-nav__item--nested:has(> nav > ul > li > a:is([href*="from-petri-nets-to-rapn/"], [href*="01-model-definition/"], [href*="07-battery-modules/"])) > .md-nav__link { border-top: 1px solid var(--md-default-fg-color--lightest); padding-top: .75rem; margin-top: .6rem; color: var(--rapn-accent); font-weight: 750; }
+.md-typeset hr { margin: 2rem 0; border-bottom-color: var(--md-default-fg-color--lightest); }

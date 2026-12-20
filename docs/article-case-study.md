@@ -1,6 +1,6 @@
 # Mars Sample Return-inspired case study
 
-The [RA-L article](https://doi.org/10.1109/LRA.2026.3754631), Sections IV–V,
+The [RA-L article](https://doi.org/10.1109/LRA.2026.3754631), Sections IV-V,
 uses a sample-return mission to study how architectural choices affect mission
 outcomes. The objective is to deliver ten samples before 10,000 simulated seconds
 in a 1000 m by 1000 m environment. Mission, environment and rover submodels share
@@ -11,19 +11,19 @@ to a flight system.
 
 | Experiment | Scenarios | Comparison |
 | --- | --- | --- |
-| E1 | S1–S3 | Battery-only, solar-assisted and RTG-assisted power in continuous daylight |
-| E2 | S4–S5, compared with S2–S3 | Effect of the day/night cycle |
-| E3 | S6–S7, compared with S4–S5 | Night-operation capability |
-| E4 | S8–S10 | Premium single rover and simpler two- or three-rover architectures |
-| E5 | S11–S15 | One to five identical rovers with fixed per-rover parameters |
+| E1 | S1-S3 | Battery-only, solar-assisted and RTG-assisted power in continuous daylight |
+| E2 | S4-S5, compared with S2-S3 | Effect of the day/night cycle |
+| E3 | S6-S7, compared with S4-S5 | Night-operation capability |
+| E4 | S8-S10 | Premium single rover and simpler two- or three-rover architectures |
+| E5 | S11-S15 | One to five identical rovers with fixed per-rover parameters |
 
-Collect-Single and Collect-All policies are compared within S1–S8. E4 compares
+Collect-Single and Collect-All policies are compared within S1-S8. E4 compares
 architecture bundles: power, capability, speed, capacity and reliability vary
 together. E5 isolates team size at fixed per-rover settings; total hardware and
 battery capacity increase with the team.
 
-Tables II–IV report **58,000 runs**: 8,000 for each of S1–S7, 600 for S8,
-200 for each of S9–S10, and 200 for each of S11–S15. Metrics include full-mission
+Tables II-IV report **58,000 runs**: 8,000 for each of S1-S7, 600 for S8,
+200 for each of S9-S10, and 200 for each of S11-S15. Metrics include full-mission
 success, termination time, samples delivered, distance and energy consumption.
 Partial-delivery distributions retain information that a binary success score omits.
 

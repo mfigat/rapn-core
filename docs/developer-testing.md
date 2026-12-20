@@ -5,8 +5,8 @@ when checking a new laptop. Run the commands in order, from the repository root,
 in the same terminal. Stop and investigate a nonzero exit status or failed
 assertion before continuing.
 
-**Daily check:** sections 1–4. **Before a handoff:** also run section 5.
-**Desktop/container support:** add sections 6–7 and record any skipped checks.
+**Daily check:** sections 1-4. **Before a handoff:** also run section 5.
+**Desktop/container support:** add sections 6-7 and record any skipped checks.
 No short check proves every possible model correct; the table below states what
 each check covers. The longer [laptop guide](local-testing.md) explains the
 individual learning tutorials.

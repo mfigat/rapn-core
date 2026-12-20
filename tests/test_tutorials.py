@@ -73,8 +73,8 @@ def test_headless_tutorial_complete_config(tmp_path):
         snippet("tutorials/02-headless-config.md", "headless-config")
     )
     command("rapn --config run.yaml", tmp_path)
-    assert (tmp_path / "generated/trace_net/step_log.csv").is_file()
-    assert not (tmp_path / "generated/trace_net/trace.json").exists()
+    assert (tmp_path / "generated/tutorial-t5/results/trace_net/step_log.csv").is_file()
+    assert not (tmp_path / "generated/tutorial-t5/results/trace_net/trace.json").exists()
     command("rapn-doc net.yaml --output MODEL.md", tmp_path)
     content = (tmp_path / "MODEL.md").read_text()
     assert "Execute" in content and "Ready" in content and "Done" in content
@@ -225,3 +225,25 @@ def test_battery_modular_walkthrough(tmp_path, monkeypatch):
     command(snippet(page, "battery-modular-reference"), tmp_path)
     result = command(snippet(page, "battery-modular-diff"), tmp_path)
     assert result.stdout == ""
+
+
+def test_tutorial_ids_and_navigation_match_destination_titles():
+    pages = {}
+    for path in (DOCS / "tutorials").glob("*.md"):
+        match = re.match(r"# T(\d+)\.", path.read_text())
+        if match:
+            number = int(match[1])
+            assert number not in pages, f"Duplicate tutorial ID T{number}"
+            pages[number] = path
+    assert set(pages) == set(range(1, 16))
+    for number, path in pages.items():
+        text = path.read_text()
+        assert not re.search(r"(?i)\btutorial [0-9]+", text), path.name
+        for label, target in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", text):
+            match = re.search(r"\bT(\d+)\b", label)
+            if match and not target.startswith(("https:", "http:", "#")):
+                destination = (path.parent / target.split("#")[0]).resolve()
+                assert destination == pages[int(match[1])].resolve(), (path.name, label, target)
+        for direction, adjacent in (("Previous", number - 1), ("Next", number + 1)):
+            links = re.findall(r"\[" + direction + r": T(\d+)\.", text)
+            assert links == ([str(adjacent)] if adjacent in pages else []), path.name

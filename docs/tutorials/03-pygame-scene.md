@@ -1,4 +1,42 @@
-# Tutorial 3 - connect a RAPN model to Pygame
+# T6. Connect a Pygame scene
+
+**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+
+## Before you start
+
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
+and a source checkout of RAPN Core; a wheel alone does not include these repository
+examples. Replace the first path if your checkout is elsewhere. Run this block
+at the start of each new terminal session:
+
+```bash
+cd "$HOME/git/rapn-core"
+export RAPN_ROOT="$PWD"
+source "$RAPN_ROOT/.venv-review/bin/activate"
+python -c "import rapn; print('RAPN environment: ready')"
+```
+
+??? info "First visit: create the environment before activating it"
+
+    If `.venv-review/bin/activate` does not exist, run the following from the
+    checkout, then repeat the activation block above. Installation needs internet
+    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
+
+    ```bash
+    python3 -m venv .venv-review
+    source .venv-review/bin/activate
+    python -m pip install -e '.[dev,viz,pygame]'
+    python -m pip check
+    ```
+
+    Expected final line: `No broken requirements found.` Installation progress
+    and versions vary. See [installation](../installation.md) for platform details.
+
+The activation check prints `RAPN environment: ready`. Unless a step explicitly
+changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
+YAML are file contents, not terminal commands. Run command blocks in order;
+reusing a result directory may replace its files. Choose a new output directory
+to preserve an earlier run.
 
 The Pygame client is a **graphical interpreter of RAPN state**: the RAPN model
 remains the source of execution semantics, while the scene file maps marking
@@ -6,14 +44,14 @@ values to visible objects, plots, labels, and interactive controls. This mirrors
 the interactive-simulation role described in the RAPN research manuscript.
 
 This tutorial first builds a simple moving-robot scene, then uses the
-mass–spring–damper model as the main example of coupling continuous RAPN state
+mass-spring-damper model as the main example of coupling continuous RAPN state
 to an interactive visualization. A single inverted-pendulum supervisor is shown
 as a more advanced follow-up.
 
 ## 1. Install the GUI extra
 
 ```bash
-pip install -e ".[pygame]"
+python -m pip install -e ".[pygame]"
 ```
 
 ## 2. Keep model and scene separate
@@ -49,6 +87,20 @@ Run it:
 ```bash
 rapn-pygame examples/pygame/01_robot_scene/scene.yaml
 ```
+
+??? example "See the window and try the controls"
+
+    A robot and target appear with marking, timeline and chart panels.
+    Press **Space** to start/pause, **S** for one simulation step and the arrow
+    keys to move the target. Observe `poseX` and `poseY` changing in the marking
+    and chart. Press **R** to reset and **Q** or **Esc** to close the window.
+    The terminal remains occupied until you close it; close one scene before
+    launching the next. A desktop display is required.
+
+![Actual Pygame robot scene after 20 simulation steps](../assets/tutorials/pygame-robot.png)
+
+*Rendered by the actual Pygame client after 20 steps with the supplied scene.
+The screenshot uses an offscreen display; normal window borders vary by OS.*
 
 ### RAPN state used by the scene
 
@@ -228,13 +280,24 @@ controls:
 Available control actions in the current adapter are `set`, `toggle`,
 `increment`, `decrement`, `step`, and `reset`.
 
-## 4. Main tutorial example - mass–spring–damper
+## 4. Main tutorial example - mass-spring-damper
 
 The recommended example for learning how RAPN and Pygame fit together is:
 
 ```bash
 rapn-pygame examples/pygame/02_mass_spring_damper/scene.yaml
 ```
+
+??? example "See the mass-spring-damper result"
+
+    Press Space. The mass oscillates and the `x`/`v` chart shows damped motion.
+    Select a parameter with 1-4 or the left/right arrows; use up/down to change
+    it. Reset before comparing another parameter choice. Close with Q/Esc.
+    This is a graphical result, so no numerical success message is expected.
+
+![Actual mass-spring-damper scene after 80 steps](../assets/tutorials/pygame-mass-spring.png)
+
+*Actual renderer output after 80 steps. The model updates velocity before position.*
 
 The corresponding files are:
 
@@ -344,18 +407,27 @@ state and let the user immediately inspect the resulting behavior.
 
 ![Mass-spring-damper RAPN drawing](../assets/msd_net_initial.svg)
 
-<figcaption>RAPN network used by the mass–spring–damper Pygame example.</figcaption>
+<figcaption>RAPN network used by the mass-spring-damper Pygame example.</figcaption>
 </figure>
 </div>
 
 ## 5. More advanced example - single inverted pendulum supervisor
 
-After the mass–spring–damper example, try:
+After the mass-spring-damper example, try:
 
 ```bash
 rapn-pygame \
   examples/pygame/03_inverted_single_pendulum_supervisor/scene.yaml
 ```
+
+??? example "See the supervisor scene"
+
+    The window shows a cart, pendulum and supervisory state. Press Space to
+    start, inspect `theta`, `energy` and the mode markings, then close with Q/Esc.
+    This more advanced example is an exploration, not a guarantee of balance
+    for arbitrary parameter changes.
+
+![Actual inverted-pendulum scene after 20 steps](../assets/tutorials/pygame-pendulum.png)
 
 This example combines continuous variables (`cart_x`, `cart_v`, `theta`,
 `omega`, `energy`) with supervisory RAPN state (`Idle`, `SwingUp`, `Balance`,
@@ -414,10 +486,10 @@ The automated suite executes every example scene, renders it with the SDL dummy
 display driver, exercises its controls and verifies reset:
 
 ```bash
-pytest tests/test_pygame_examples.py
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q tests/test_pygame_examples.py
 ```
 
-The full GUI can then be checked manually with:
+The test run should finish with a passed-test summary. It validates offscreen rendering and controls, not your OS window manager. The full GUI can then be checked manually with:
 
 ```bash
 ./scripts/demo/run_pygame_demo.sh
@@ -434,15 +506,11 @@ For teaching and documentation, use the examples in this order:
 The double-pendulum example remains available in the repository for further
 experimentation, but it is intentionally not part of the primary tutorial path.
 
-<div class="nav-buttons" markdown="1">
-
-[Previous: headless configuration](02-headless-config.md)
-
-[Next: Monte Carlo configuration](04-monte-carlo.md)
-
-</div>
-
 ## Animate the network instead
 
 Pygame depicts the system/environment scene. [Manim trace replay](06-trace-animation.md)
 depicts the network and recorded state. It does not replay or synchronize Pygame.
+
+---
+
+[All tutorials](00-roadmap.md) | [Previous: T5. Run a headless model](02-headless-config.md) | [Next: T7. Drive and recharge](07-battery-cycle.md)

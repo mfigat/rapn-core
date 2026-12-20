@@ -1,10 +1,48 @@
-# Replay a recorded execution with Manim
+# T15. Replay recorded executions
+
+**Build (Expert)** | [All 15 tutorials and learning paths](00-roadmap.md)
+
+## Before you start
+
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
+and a source checkout of RAPN Core; a wheel alone does not include these repository
+examples. Replace the first path if your checkout is elsewhere. Run this block
+at the start of each new terminal session:
+
+```bash
+cd "$HOME/git/rapn-core"
+export RAPN_ROOT="$PWD"
+source "$RAPN_ROOT/.venv-review/bin/activate"
+python -c "import rapn; print('RAPN environment: ready')"
+```
+
+??? info "First visit: create the environment before activating it"
+
+    If `.venv-review/bin/activate` does not exist, run the following from the
+    checkout, then repeat the activation block above. Installation needs internet
+    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
+
+    ```bash
+    python3 -m venv .venv-review
+    source .venv-review/bin/activate
+    python -m pip install -e '.[dev,viz,pygame]'
+    python -m pip check
+    ```
+
+    Expected final line: `No broken requirements found.` Installation progress
+    and versions vary. See [installation](../installation.md) for platform details.
+
+The activation check prints `RAPN environment: ready`. Unless a step explicitly
+changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
+YAML are file contents, not terminal commands. Run command blocks in order;
+reusing a result directory may replace its files. Choose a new output directory
+to preserve an earlier run.
 
 The optional `rapn-animate` command renders **an existing full JSON trace**. It does
 not run a simulation, execute actions, draw random values or evaluate guards.
 Start from a source checkout; no private media repository is needed.
 
-## Install
+## Install the optional renderer
 
 Follow the [Manim installation instructions](../installation.md#optional-manim-replay).
 The renderer uses Manim Community, Cairo/Pango, DejaVu Sans and Graphviz's `dot`
@@ -15,6 +53,13 @@ package and the full `viz` extra are unnecessary for replay.
 python -m pip install -e '.[manim]'
 rapn-animate --help
 ```
+
+??? example "See the installation check"
+
+    `rapn-animate --help` prints usage and the `--trace`, `--output`, `--speed`
+    and `--fps` options. Help alone does not verify Manim or system libraries;
+    the first render below does. If installation fails, follow the linked OS
+    prerequisites before continuing.
 
 ## Record the mission once
 
@@ -27,6 +72,13 @@ rapn "$model" --steps 16 --trace-detail full --step-log-interval 1 \
 rapn-animate "$model" --trace generated/mission/trace_mission/trace.json \
   --output generated/mission/mission.mp4
 ```
+
+??? example "See the recording and movie result"
+
+    The trace command saves `generated/mission/trace_mission/trace.json`.
+    The renderer writes `generated/mission/mission.mp4` after its progress log.
+    Open that MP4 in a video player: the final state shows `Delivered=1` and
+    `energy=4`. The screenshot below is a frame from this replay, not a Pygame scene.
 
 ![Mission replay: recorded marking, execution and declared energy range](../assets/replay/mission.png)
 
@@ -118,7 +170,24 @@ ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_fr
 ffmpeg -ss 4 -i generated/mission/mission.mp4 -frames:v 1 generated/mission/frame.png
 ```
 
+??? example "See the expected video metadata"
+
+    ```text
+    codec_name=h264
+    width=1920
+    height=1080
+    r_frame_rate=30/1
+    ```
+
+    These are the key fields from the default render; ffprobe also prints a
+    frame count. `frame.png` is the frame extracted at video second 4. Open it
+    to compare against the original trace.
+
 Expected defaults: H.264, 1920 × 1080, 30 fps. At speed 1 the mission is 10 seconds
 and the battery is about 17.2 seconds, including the two frozen holds. Inspect
 start, middle, end and action boundaries. Compare numbers against `trace.json`,
 not against a separately rerun simulation.
+
+---
+
+[All tutorials](00-roadmap.md) | [Previous: T14. Your own model and study](08-external-projects.md)

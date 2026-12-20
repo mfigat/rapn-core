@@ -49,6 +49,38 @@ def model(capacity, design="battery", stochastic=False):
     )
 
 
+MISSION_CAPACITIES = (30, 40, 50)
+MISSION_STEPS = (0.5, 0.1, 0.05)
+MISSION_VARIANTS = (("standard", 1.0), ("quadratic", 0.5), ("quadratic", 1.0), ("quadratic", 2.0))
+
+
+def mission_model(capacity, profile="standard", delta_t=0.5, speed=1.0):
+    if capacity <= 0 or speed <= 0 or delta_t <= 0:
+        raise ValueError("Capacity, speed and simulation step must be positive")
+    if profile not in {"standard", "quadratic"}:
+        raise ValueError("Unknown energy model")
+    result = model(capacity)
+    result["delta_t"] = delta_t
+    if profile == "quadratic":
+        result["marking"].update(v=speed, distance=10.0, idle_power=1.0, drag_factor=1.0)
+    travel_time = 10.0 / speed if profile == "quadratic" else 10.0
+    for transition in result["transitions"]:
+        if transition["name"] == "Collect":
+            transition["duration"] = 5.0
+        else:
+            # Core duration is a literal: derive it from the same speed as the rate.
+            transition["duration"] = travel_time
+            transition["resource_rates"]["energy"] = (
+                "-(idle_power + drag_factor * v**2)" if profile == "quadratic" else -2.0
+            )
+    return result
+
+
+def mission_key(capacity, profile, delta_t, speed=1.0):
+    suffix = f"-v{speed:g}" if profile == "quadratic" else ""
+    return f"mission-{capacity}-{profile}{suffix}-dt{delta_t:g}".replace(".", "p")
+
+
 def replay(path):
     sim = build_simulator_from_yaml(path, rng_seed=42)
     frames = []
@@ -63,15 +95,26 @@ def replay(path):
                     time=sim.time,
                     marking=dict(sim.marking),
                     active=[t.name for t in sim.active_transitions],
+                    executing=[
+                        {"name": t.name, "start": t.start_time, "duration": t.duration}
+                        for t in sim.active_transitions
+                    ],
                 )
             )
 
         def on_final(self, sim):
             pass
 
-    run_simulation(sim, 100, observers=[Recorder()])
+    run_simulation(sim, 2000, observers=[Recorder()])
     assert sim.marking["_resource_error"] == 0
-    return frames
+    return {
+        "frames": frames,
+        "events": [
+            {"name": e["name"], "start": e["start_time"], "end": e["end_time"]}
+            for e in sim._trace.transition_execution_log
+            if e["name"] in {"Drive", "Collect", "Return"} and e["end_time"] is not None
+        ],
+    }
 
 
 def generate(destination=DEST):
@@ -79,7 +122,8 @@ def generate(destination=DEST):
     models = destination / "models"
     models.mkdir(exist_ok=True)
     data = {
-        "schema": 1,
+        "schema": 3,
+        "mission_cases": {},
         "core_version": version("rapn-core"),
         "seed": 42,
         "runs_per_configuration": 50,
@@ -93,10 +137,27 @@ def generate(destination=DEST):
         digest.update(str(p.relative_to(source)).encode())
         digest.update(p.read_bytes())
     data["core_python_sha256"] = digest.hexdigest()
-    for capacity in (10, 18):
-        path = models / f"mission-{capacity}.yaml"
-        path.write_text(yaml.safe_dump(model(capacity), sort_keys=False))
-        data["replays"][str(capacity)] = replay(path)
+    for capacity in MISSION_CAPACITIES:
+        for profile, speed in MISSION_VARIANTS:
+            for delta_t in MISSION_STEPS:
+                key = mission_key(capacity, profile, delta_t, speed)
+                path = models / f"{key}.yaml"
+                path.write_text(
+                    yaml.safe_dump(
+                        mission_model(capacity, profile, delta_t, speed), sort_keys=False
+                    )
+                )
+                data["replays"][key] = replay(path)
+                data["mission_cases"][key] = {
+                    "capacity": capacity,
+                    "profile": profile,
+                    "delta_t": delta_t,
+                    "speed": speed,
+                    "drive_rate": 1 + speed**2 if profile == "quadratic" else 2.0,
+                    "collect_rate": 1.0,
+                    "durations": {"Drive": 10.0 / speed, "Collect": 5.0, "Return": 10.0 / speed},
+                    "model": f"models/{key}.yaml",
+                }
     with tempfile.TemporaryDirectory(prefix="rapn-tutorial-") as temporary:
         for capacity in (10, 18):
             for design in DESIGNS:
@@ -147,5 +208,25 @@ def generate(destination=DEST):
 
 
 if __name__ == "__main__":
-    generate()
-    print("Tutorial data: 2 deterministic replays and 300 seeded MC runs generated")
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--mission-output",
+        type=Path,
+        help="Write one quadratic-speed model instead of rebuilding the labs",
+    )
+    parser.add_argument("--capacity", type=float, default=50.0)
+    parser.add_argument("--speed", type=float, default=1.0)
+    parser.add_argument("--delta-t", type=float, default=0.5)
+    args = parser.parse_args()
+    if args.mission_output:
+        output = args.mission_output
+        result = mission_model(args.capacity, "quadratic", args.delta_t, args.speed)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with output.open("x") as stream:
+            stream.write(yaml.safe_dump(result, sort_keys=False))
+        print(f"Mission model written to: {output}")
+    else:
+        generate()
+        print("Tutorial data: 36 deterministic replays and 300 seeded MC runs generated")

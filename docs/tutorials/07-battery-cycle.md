@@ -1,10 +1,48 @@
-# Battery tutorial, part 1: driving and charging
+# T7. Drive and recharge
 
-| Part | What you will learn |
+**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+
+## Before you start
+
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
+and a source checkout of RAPN Core; a wheel alone does not include these repository
+examples. Replace the first path if your checkout is elsewhere. Run this block
+at the start of each new terminal session:
+
+```bash
+cd "$HOME/git/rapn-core"
+export RAPN_ROOT="$PWD"
+source "$RAPN_ROOT/.venv-review/bin/activate"
+python -c "import rapn; print('RAPN environment: ready')"
+```
+
+??? info "First visit: create the environment before activating it"
+
+    If `.venv-review/bin/activate` does not exist, run the following from the
+    checkout, then repeat the activation block above. Installation needs internet
+    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
+
+    ```bash
+    python3 -m venv .venv-review
+    source .venv-review/bin/activate
+    python -m pip install -e '.[dev,viz,pygame]'
+    python -m pip check
+    ```
+
+    Expected final line: `No broken requirements found.` Installation progress
+    and versions vary. See [installation](../installation.md) for platform details.
+
+The activation check prints `RAPN environment: ready`. Unless a step explicitly
+changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
+YAML are file contents, not terminal commands. Run command blocks in order;
+reusing a result directory may replace its files. Choose a new output directory
+to preserve an earlier run.
+
+| Tutorial | What you will learn |
 | --- | --- |
-| [1. Drive and recharge](07-battery-cycle.md) | Run a model and edit a copy |
-| [2. Variable rates](07-battery-variable-rates.md) | Link consumption to speed and charging to battery level |
-| [3. Modular system](07-battery-modules.md) | Compose Mobility, Charging and Control |
+| [T7. Drive and recharge](07-battery-cycle.md) | Run a model and edit a copy |
+| [T8. Variable energy rates](07-battery-variable-rates.md) | Link consumption to speed and charging to battery level |
+| [T12. Build a modular model](07-battery-modules.md) | Compose Mobility, Charging and Control |
 
 A robot consumes energy while driving and replenishes it while charging. In this
 tutorial, you will run its RAPN model, inspect the battery level over time and
@@ -25,7 +63,7 @@ up to 100. We stop recording when the first recharge is complete.
 Charger access is assumed at the end of driving. The model includes neither
 navigation nor time and energy for travel to a charger. It cannot establish
 whether a physical robot can safely reach a charger. The first model uses a constant
-charging rate. [Part 2](07-battery-variable-rates.md) introduces a taper; neither model includes battery
+charging rate. [T8. Variable energy rates](07-battery-variable-rates.md) introduces a taper; neither model includes battery
 chemistry or losses.
 
 This is a deterministic example. A fixed seed of 42 is supplied for explicit
@@ -73,30 +111,8 @@ Read the complete model in
 
 ## 3. Run the example
 
-If you have not created a virtual environment yet, follow the
-[virtual environment setup instructions](../installation.md#minimal-headless-environment)
-to create and activate one, then return here.
-
-All terminal commands in this tutorial run from the **top-level RAPN checkout**:
-the directory containing `pyproject.toml`, `src/` and `examples/`. Do not change
-into the example directory. The folder may be named `rapn-core` or
-something else if you extracted a source archive.
-
-Set the checkout path once in your terminal. For a checkout in
-`git/rapn-core` inside your home directory, use:
-
-```bash
-export RAPN_ROOT=$HOME/git/rapn-core
-cd "$RAPN_ROOT"
-```
-
-`$HOME` expands to your home directory. If you cloned or extracted RAPN into a
-different directory, adjust this path to that checkout.
-
-The following commands refer to this variable. It remains available in the
-current terminal session; repeat the `export` when opening a new terminal.
-
-Check the working directory and the files required by this tutorial:
+Use the terminal and `.venv-review` environment from **Before you start**.
+Check the working directory and required files:
 
 <!-- test: battery-working-directory -->
 ```bash
@@ -105,21 +121,8 @@ pwd
 ls pyproject.toml examples/monte_carlo/03_battery_charging/net.yaml examples/monte_carlo/03_battery_charging/illustrate.py
 ```
 
-`pwd` should print your checkout's path, and `ls` should list all three files
-without a "No such file or directory" error. If a file is missing, stop here
-and locate the checkout containing this example before continuing.
-
-Activate the virtual environment created in this checkout, then install the
-visualization dependencies (Bash commands):
-
-```bash
-source "$RAPN_ROOT/.venv/bin/activate"
-```
-
-```bash
-cd "$RAPN_ROOT"
-python -m pip install -e ".[viz]"
-```
+`pwd` should print your checkout path. `ls` should list all three files. If either
+check fails, correct `RAPN_ROOT` before continuing; stay in the checkout root.
 
 Generate both configurations and all figures:
 
@@ -133,12 +136,12 @@ No display, ROS installation or robot is required. The script runs fewer than
 1,000 steps per configuration. It writes CSV data and static figures to the
 chosen directory; rerunning it replaces files with the same names there.
 
-Expected console output:
+??? example "See expected terminal output"
 
-```text
-Charging rate 5: cycle complete at 22.2, minimum energy 30.0
-Charging rate 10: cycle complete at 15.2, minimum energy 30.0
-```
+    ```text
+    Charging rate 5: cycle complete at 22.2, minimum energy 30.0
+    Charging rate 10: cycle complete at 15.2, minimum energy 30.0
+    ```
 
 Open `generated/battery-tutorial/battery-cycle.png`. The upper panel shows the
 battery level and the lower panel shows the `charging` flag. The flag clears
@@ -229,12 +232,12 @@ python examples/monte_carlo/03_battery_charging/illustrate.py \
   --output generated/battery-custom
 ```
 
-Expected output:
+??? example "See expected terminal output"
 
-```text
-Charging rate 5: cycle complete at 30.2, minimum energy 30.0
-Charging rate 10: cycle complete at 23.2, minimum energy 30.0
-```
+    ```text
+    Charging rate 5: cycle complete at 30.2, minimum energy 30.0
+    Charging rate 10: cycle complete at 23.2, minimum energy 30.0
+    ```
 
 Open `generated/battery-custom/battery-comparison.png` and compare it with
 `generated/battery-tutorial/battery-comparison.png`. Driving now lasts 16 time
@@ -242,7 +245,7 @@ units instead of 8. Charging still starts at energy 30, so its duration is
 unchanged for each charging rate. This is time until recharge, not a comparison
 of distance travelled or completed tasks: neither is represented here.
 
-## Continue to part 2
+## Continue to T8
 
 You have run the original model and changed consumption in a separate copy.
 Next, [make consumption and charging rates depend on the current state](07-battery-variable-rates.md).
@@ -259,3 +262,7 @@ It shows all four transitions looping through `idle`. A phase diagram explains
 control stages; it is not the RAPN topology. A battery plot shows a marking
 variable updated by actions, not a declared resource limit. This optional
 workflow does not change the simulations or results above.
+
+---
+
+[All tutorials](00-roadmap.md) | [Previous: T6. Connect a Pygame scene](03-pygame-scene.md) | [Next: T8. Variable energy rates](07-battery-variable-rates.md)

@@ -43,22 +43,24 @@ nav:
       - Templates: templates.md
   - Tutorials:
       - Overview: tutorials/00-roadmap.md
-      - Interactive mission (5 min): tutorials/09-interactive-mission.md
-      - Interactive architecture lab: tutorials/10-interactive-architectures.md
-      - One graph, three workflows: tutorials/11-shared-model.md
-      - Trace animation: tutorials/06-trace-animation.md
-      - From Petri nets to RAPN: tutorials/from-petri-nets-to-rapn.md
-      - Battery example:
-          - 1. Drive and recharge: tutorials/07-battery-cycle.md
-          - 2. Variable rates: tutorials/07-battery-variable-rates.md
-          - 3. Modular system: tutorials/07-battery-modules.md
-          - 4. Resource limits: tutorials/07-battery-resource-limits.md
-      - 1. Define a model: tutorials/01-model-definition.md
-      - 2. Headless execution: tutorials/02-headless-config.md
-      - 3. Interactive scenes: tutorials/03-pygame-scene.md
-      - 4. Monte Carlo: tutorials/04-monte-carlo.md
-      - 5. Architecture campaigns: tutorials/05-campaigns.md
-      - External models and campaigns: tutorials/08-external-projects.md
+      - Introduction (Beginner):
+          - "T1. From Petri nets to RAPN": tutorials/from-petri-nets-to-rapn.md
+          - "T2. Rover mission and energy": tutorials/09-interactive-mission.md
+          - "T3. Compare architectures": tutorials/10-interactive-architectures.md
+      - Explore (Intermediate):
+          - "T4. Define a model": tutorials/01-model-definition.md
+          - "T5. Run a headless model": tutorials/02-headless-config.md
+          - "T6. Connect a Pygame scene": tutorials/03-pygame-scene.md
+          - "T7. Drive and recharge": tutorials/07-battery-cycle.md
+          - "T8. Variable energy rates": tutorials/07-battery-variable-rates.md
+          - "T9. Resource limits and admission": tutorials/07-battery-resource-limits.md
+          - "T10. Monte Carlo experiments": tutorials/04-monte-carlo.md
+          - "T11. Compare architecture campaigns": tutorials/05-campaigns.md
+      - Build (Expert):
+          - "T12. Build a modular model": tutorials/07-battery-modules.md
+          - "T13. One model, three workflows": tutorials/11-shared-model.md
+          - "T14. Your own model and study": tutorials/08-external-projects.md
+          - "T15. Replay recorded executions": tutorials/06-trace-animation.md
   - Integrations:
       - ROS 2 Integration: integrations/ros2.md
   - User guide:

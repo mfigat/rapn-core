@@ -1,4 +1,6 @@
-# External models and campaigns
+# T14. Your own model and study
+
+**Build (Expert)** | [All 15 tutorials and learning paths](00-roadmap.md)
 
 This walkthrough reuses `examples/campaign/01_architecture_comparison/`.
 It takes a few minutes on a typical laptop and needs only the base package;
@@ -7,12 +9,18 @@ of any paper companion repository.
 
 ## 1. Install RAPN Core
 
-Start in the core checkout or extracted source archive, with Python 3.10+:
+Open a Bash terminal (Linux/macOS or WSL) with Python 3.10+. Replace the checkout
+path below if yours differs. This tutorial deliberately uses a regular package
+installation to verify that the generated project works independently of the
+checkout. It uses a separate environment, `.venv-study`, so it does not change
+the editable environment used by the other tutorials.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install .
+cd "$HOME/git/rapn-core"
+export RAPN_ROOT="$PWD"
+python3 -m venv .venv-study
+source "$RAPN_ROOT/.venv-study/bin/activate"
+python -m pip install ".[viz]"
 python -c "import rapn; print(rapn.__file__)"
 ```
 
@@ -21,8 +29,11 @@ project can live outside the checkout; keep the environment active after changin
 directory. If another checkout is selected by `PYTHONPATH`, remove that setting.
 See [installation](../installation.md) for Windows activation and dependencies.
 
-For the optional visualization step, also install `python -m pip install '.[viz]'`
-from this checkout before changing directory.
+The command above includes the visualization dependencies for section 6.
+Expected: the import command prints a path inside `.venv-study/.../site-packages/rapn/`.
+In a new terminal, set `RAPN_ROOT` again and activate
+`source "$RAPN_ROOT/.venv-study/bin/activate"`, then enter your study directory.
+Do not reinstall or regenerate the project just to resume it.
 
 ## 2. Generate an independent project
 
@@ -86,6 +97,15 @@ assert marking["Done"] == 1 and marking["Failed"] == 0
 PY
 ```
 
+??? example "See the single-run result"
+
+    ```text
+    {'Ready': 0, 'Done': 1, 'Failed': 0}
+    ```
+
+    The assertion block exits successfully. Open `generated/single/trace_net/`
+    for the CSV records and `MODEL.md` for the generated model reference.
+
 The transition event log records completion time. Sampled trace timestamps
 include engine observation steps; see [simulation-step semantics](../time-step-sensitivity.md).
 A successful single run demonstrates execution, not a probability estimate.
@@ -112,6 +132,12 @@ assert len(runs) == 20
 assert set(runs["status"]) <= {"completed", "failed"}
 PY
 ```
+
+??? example "See the Monte Carlo result"
+
+    The printed status counts total 20. The configured seed fixes the trials;
+    inspect `generated/mc/summary.csv` to see each outcome and its seed.
+    The assertion block checks the run count and allowed outcome categories.
 
 The model's 0.95 completion probability is an input. An observed success fraction
 is an estimate from this small sample; it need not equal 0.95. Interpret it with
@@ -142,6 +168,13 @@ assert table["total_runs"].tolist() == [20, 20]
 assert (table["timeout_rate"] == 0).all()
 PY
 ```
+
+??? example "See the campaign result"
+
+    The printed table has two rows, `premium_architecture` and
+    `simple_architecture`, each with `total_runs=20`. Rates and final times are
+    measured outputs from those 40 runs. Open `generated/campaign/index.html`
+    for the graphical overview. All assertions should complete without errors.
 
 The premium alternative has shorter modeled durations and higher specified
 reliabilities. The summary combines all four configurations within each scenario.
@@ -185,3 +218,7 @@ For another working directory, pass absolute configuration and output paths.
 
 The same layout can host future research applications. Paper-specific models
 and protocols belong in their [separate companion](../research-applications.md).
+
+---
+
+[All tutorials](00-roadmap.md) | [Previous: T13. One model, three workflows](11-shared-model.md) | [Next: T15. Replay recorded executions](06-trace-animation.md)

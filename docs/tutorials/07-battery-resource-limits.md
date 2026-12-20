@@ -1,4 +1,42 @@
-# Charging: a control threshold is not a resource bound
+# T9. Resource limits and admission
+
+**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+
+## Before you start
+
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
+and a source checkout of RAPN Core; a wheel alone does not include these repository
+examples. Replace the first path if your checkout is elsewhere. Run this block
+at the start of each new terminal session:
+
+```bash
+cd "$HOME/git/rapn-core"
+export RAPN_ROOT="$PWD"
+source "$RAPN_ROOT/.venv-review/bin/activate"
+python -c "import rapn; print('RAPN environment: ready')"
+```
+
+??? info "First visit: create the environment before activating it"
+
+    If `.venv-review/bin/activate` does not exist, run the following from the
+    checkout, then repeat the activation block above. Installation needs internet
+    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
+
+    ```bash
+    python3 -m venv .venv-review
+    source .venv-review/bin/activate
+    python -m pip install -e '.[dev,viz,pygame]'
+    python -m pip check
+    ```
+
+    Expected final line: `No broken requirements found.` Installation progress
+    and versions vary. See [installation](../installation.md) for platform details.
+
+The activation check prints `RAPN environment: ready`. Unless a step explicitly
+changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
+YAML are file contents, not terminal commands. Run command blocks in order;
+reusing a result directory may replace its files. Choose a new output directory
+to preserve an earlier run.
 
 The [battery cycle](07-battery-cycle.md) updates energy through an action. Its low-energy guard selects charging and its `min()` expression caps the next value. It assumes immediate access to the charger. It does not demonstrate automatic resource admission or the cost of reaching a station.
 
@@ -25,13 +63,21 @@ The executable model is `examples/monte_carlo/03_battery_charging/resource_limit
 
 Refusal keeps the Ready token, produces no Done token, and does not set `_resource_error`. Actual energy changes during execution. Reservation does not instantly change 95 to 100.
 
-Run from the repository root with visualization dependencies installed:
+Run in the activated terminal from the checkout root. Choose a new output directory:
 
 ```bash
 python examples/monte_carlo/03_battery_charging/check_limits.py --output generated/charging-limits
 ```
 
 The command checks all three boundaries and their explicitly shortened counterparts, then saves CSV traces, `summary.json`, and `charging-limits.png`. It refuses an existing output directory.
+
+??? example "See the result"
+
+    Open `generated/charging-limits/charging-limits.png` and `summary.json`.
+    The full-duration cases end at 99, 100 and 96 for initial energies 94, 95
+    and 96. The last case is refused. The shortened cases end at 99, 100 and
+    100. All six checks should agree with the table and explicit durations.
+    A refusal is an expected admission outcome, not a failed installation.
 
 ![Engine traces for full and explicitly shortened charging](../assets/battery/charging-limits.png)
 
@@ -49,3 +95,7 @@ For consumption, use a negative rate. A duration-2 activity at −2 requires 4 e
 **Try it:** change the initial energy to 96. Predict Ready, Done, energy, and duration for full reservation, shortened charging, and a clipped action before running each model.
 
 Continue with [variable rates](07-battery-variable-rates.md), [modules](07-battery-modules.md), or [campaigns](05-campaigns.md).
+
+---
+
+[All tutorials](00-roadmap.md) | [Previous: T8. Variable energy rates](07-battery-variable-rates.md) | [Next: T10. Monte Carlo experiments](04-monte-carlo.md)

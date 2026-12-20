@@ -1,0 +1,61 @@
+delta_t: 0.5
+selection_policy: priority
+resource_places:
+- energy
+marking:
+  Ready: 1
+  AtSample: 0
+  Collected: 0
+  Delivered: 0
+  Failed: 0
+  energy: 30
+  v: 1.0
+  distance: 10.0
+  idle_power: 1.0
+  drag_factor: 1.0
+transitions:
+- name: Drive
+  input_arcs:
+    Ready: 1
+  output_arcs:
+    AtSample: 1
+  duration: 10.0
+  resource_rates:
+    energy: -(idle_power + drag_factor * v**2)
+  resource_limits:
+    energy:
+    - 0
+    - 30
+  completion_probability: 1.0
+  completion_failure_output_arcs:
+    Failed: 1
+- name: Collect
+  input_arcs:
+    AtSample: 1
+  output_arcs:
+    Collected: 1
+  duration: 5.0
+  resource_rates:
+    energy: -1.0
+  resource_limits:
+    energy:
+    - 0
+    - 30
+  completion_probability: 1.0
+  completion_failure_output_arcs:
+    Failed: 1
+- name: Return
+  input_arcs:
+    Collected: 1
+  output_arcs:
+    Delivered: 1
+  duration: 10.0
+  resource_rates:
+    energy: -(idle_power + drag_factor * v**2)
+  resource_limits:
+    energy:
+    - 0
+    - 30
+  completion_probability: 1.0
+  completion_failure_output_arcs:
+    Failed: 1

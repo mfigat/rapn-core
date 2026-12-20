@@ -1,4 +1,42 @@
-# Tutorial 5 - define a multi-scenario experiment campaign
+# T11. Compare architecture campaigns
+
+**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+
+## Before you start
+
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
+and a source checkout of RAPN Core; a wheel alone does not include these repository
+examples. Replace the first path if your checkout is elsewhere. Run this block
+at the start of each new terminal session:
+
+```bash
+cd "$HOME/git/rapn-core"
+export RAPN_ROOT="$PWD"
+source "$RAPN_ROOT/.venv-review/bin/activate"
+python -c "import rapn; print('RAPN environment: ready')"
+```
+
+??? info "First visit: create the environment before activating it"
+
+    If `.venv-review/bin/activate` does not exist, run the following from the
+    checkout, then repeat the activation block above. Installation needs internet
+    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
+
+    ```bash
+    python3 -m venv .venv-review
+    source .venv-review/bin/activate
+    python -m pip install -e '.[dev,viz,pygame]'
+    python -m pip check
+    ```
+
+    Expected final line: `No broken requirements found.` Installation progress
+    and versions vary. See [installation](../installation.md) for platform details.
+
+The activation check prints `RAPN environment: ready`. Unless a step explicitly
+changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
+YAML are file contents, not terminal commands. Run command blocks in order;
+reusing a result directory may replace its files. Choose a new output directory
+to preserve an earlier run.
 
 A **campaign** is the layer above a single Monte Carlo configuration. It runs
 multiple RAPN scenarios/architectures under a common evaluation protocol and
@@ -33,7 +71,7 @@ Validate it without executing simulations:
 ```bash
 rapn-campaign \
   --config examples/campaign/01_architecture_comparison/campaign.yaml \
-  --dry-run
+  --output-dir generated/tutorial-t11 --dry-run
 ```
 
 Then run a tiny test:
@@ -44,10 +82,25 @@ rapn-campaign \
   --config examples/campaign/01_architecture_comparison/campaign.yaml \
   --runs 2 \
   --steps 50 \
-  --workers 1
+  --workers 1 --output-dir generated/tutorial-t11
 ```
 
+??? example "See the dry-run and small campaign results"
+
+    The dry-run lists `premium_architecture` and `simple_architecture` with
+    resolved model paths. The actual run evaluates four parameter combinations
+    per scenario with two repetitions each: **16 runs total**.
+    Open `generated/tutorial-t11/index.html` for the campaign overview, or
+    `campaign_summary.csv` for two scenario rows with `total_runs=8` each.
+    Success/failure are modeled outcomes; timeout would indicate an insufficient
+    step budget. Scenario HTML reports are disabled in this small configuration.
+
 ## 2. Campaign YAML structure
+
+The YAML below illustrates the schema for your own study. Its `scenarios/`
+paths are placeholders and are not files shipped with RAPN. The supplied
+runnable file is `examples/campaign/01_architecture_comparison/campaign.yaml`.
+
 
 ```yaml
 name: architecture_trade_study
@@ -206,20 +259,138 @@ run count, success/failure/timeout rates, final-time metrics, and output paths.
 Always validate paths and expansion first:
 
 ```bash
-rapn-campaign --config experiments/group_1/experiment.yaml --dry-run
+rapn-campaign --config examples/campaign/01_architecture_comparison/campaign.yaml \
+  --output-dir generated/tutorial-t11-check --dry-run
 ```
 
 For a large campaign, then run a cheap smoke version:
 
 ```bash
 rapn-campaign \
-  --config experiments/group_1/experiment.yaml \
+  --config examples/campaign/01_architecture_comparison/campaign.yaml \
   --runs 1 \
   --steps 100 \
-  --workers 1
+  --workers 1 --output-dir generated/tutorial-t11-smoke
 ```
 
-Only then start the full experiment.
+The smoke run has eight trials in total. Only then substitute the path to your own validated campaign and start its full experiment.
+
+## Generate a campaign dashboard with scenario reports
+
+The quick campaign above disables individual scenario HTML. To explore the
+complete reporting module, prepare a copy with **HTML, analysis and plots enabled**.
+Run from the checkout root in the active `.venv-review` terminal:
+
+<!-- test: campaign-report-config -->
+```bash
+cd "$RAPN_ROOT"
+python - <<'CONFIG'
+from pathlib import Path
+import yaml
+source = Path("examples/campaign/01_architecture_comparison/campaign.yaml").resolve()
+config = yaml.safe_load(source.read_text())
+for scenario in config["scenarios"]:
+    scenario["model"] = str((source.parent / scenario["model"]).resolve())
+config["report"] = {"html": True, "analysis": True, "plots": True}
+output = Path("generated/tutorial-campaign-report.yaml")
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_text(yaml.safe_dump(config, sort_keys=False))
+print(f"Report configuration: {output}")
+CONFIG
+```
+
+The command prints `Report configuration: generated/tutorial-campaign-report.yaml`.
+It leaves the supplied example unchanged. Model paths are made absolute because
+the copied configuration lives in another directory. To move it to another
+computer, regenerate it there or update those paths.
+
+The corresponding report settings are:
+
+```yaml
+report:
+  html: true
+  analysis: true
+  plots: true
+```
+
+Unlike `rapn-mc`, `rapn-campaign` has no `--html` or `--plots` switches: set these
+fields in the campaign YAML. A scenario's own report configuration can override
+campaign defaults. Now validate and execute the reporting example:
+
+<!-- test: campaign-graphical-report -->
+```bash
+rapn-campaign --config generated/tutorial-campaign-report.yaml \
+  --output-dir generated/tutorial-campaign-report --dry-run
+rapn-campaign --config generated/tutorial-campaign-report.yaml \
+  --runs 20 --workers 1 --output-dir generated/tutorial-campaign-report
+```
+
+??? example "See actual campaign output (paths shortened)"
+
+    ```text
+    [Campaign] Summary
+    - premium_architecture: runs=80, success=0.988, output=.../premium_architecture
+    - simple_architecture: runs=80, success=0.912, output=.../simple_architecture
+    Campaign summary: .../campaign_summary.csv
+    ```
+
+    The campaign has **160 runs**: two scenarios, four parameter combinations
+    per scenario and 20 repetitions per combination. With seed 42, premium has
+    79 completed / 1 failed, and simple has 73 completed / 7 failed. Other outcome
+    counts are zero. The terminal rounds rates to three decimal places.
+
+### Open the overview and drill down
+
+```bash
+python -m http.server 8017 --bind 127.0.0.1 --directory generated/tutorial-campaign-report
+```
+
+Expected: `Serving HTTP on 127.0.0.1 port 8017 ...`. Leave the terminal running
+and open [the campaign dashboard](http://127.0.0.1:8017/index.html).
+Stop this server with **Ctrl+C** after exploring; use another port if needed.
+
+![Actual campaign dashboard with two architecture scenarios](../assets/tutorials/campaign-report.png)
+
+*Actual output from the 160-run example above. This screenshot is a preview of the
+HTML dashboard, not a separately drawn chart.*
+
+1. Compare the five outcome categories and termination-time summaries.
+2. Search the scenario table for `premium` or `simple`.
+3. Follow a scenario's report link. Each opens its own Monte Carlo panel with
+   plots, parameter effects, grouped results and individual-run filters.
+4. In that panel, load the complete `summary.json` to inspect all 80 runs.
+5. Download the campaign CSV/JSON or open `campaign_summary.csv` directly.
+
+![Detailed Monte Carlo panel reached from the premium scenario](../assets/tutorials/campaign-scenario-report.png)
+
+*The premium scenario panel contains 80 runs, including one failed run; use its
+full-run loader and filters as described in T10.*
+
+The output structure is:
+
+```text
+generated/tutorial-campaign-report/
+├── index.html
+├── campaign_summary.csv
+├── campaign_summary.json
+├── premium_architecture/
+│   ├── report.html
+│   ├── summary.csv
+│   ├── summary.json
+│   ├── stats.json
+│   └── plots/
+└── simple_architecture/
+    ├── report.html
+    ├── summary.csv
+    ├── summary.json
+    ├── stats.json
+    └── plots/
+```
+
+Share the entire directory, not only `index.html`. If a scenario report link is
+unavailable, check its effective `report.html` setting and rerun into a new output
+directory. The two architecture grids differ in both duration and reliability;
+the aggregate comparison does not isolate a causal effect or rank real robots.
 
 ## 8. Paper experiments
 
@@ -229,15 +400,7 @@ analysis scripts and archived results. Each experiment release should pin a
 RAPN version so its results can be reproduced after the engine evolves.
 
 The archive is not included in this release. See [release scope](../reproducibility.md)
-and the [article case study](../article-case-study.md) for the S1–S15 / E1–E5 overview.
-
-<div class="nav-buttons" markdown="1">
-
-[Previous: Monte Carlo configuration](04-monte-carlo.md)
-
-[Then read: generated reports and outputs](../reports.md)
-
-</div>
+and the [article case study](../article-case-study.md) for the S1-S15 / E1-E5 overview.
 
 ## Compare outcomes in the campaign overview
 
@@ -252,3 +415,7 @@ and `deadlock`. The overview includes `terminated` explicitly. Normal terminatio
 without success is not automatically a resource blockage: inspect the run's
 reason and final state. JSON and CSV also contain the count for each category.
 See [complete outcome accounting](../reports.md#complete-outcome-accounting).
+
+---
+
+[All tutorials](00-roadmap.md) | [Previous: T10. Monte Carlo experiments](04-monte-carlo.md) | [Next: T12. Build a modular model](07-battery-modules.md)

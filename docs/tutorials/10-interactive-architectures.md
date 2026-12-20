@@ -1,4 +1,6 @@
-# Which architecture should you choose?
+# T3. Compare architectures
+
+**Introduction (Beginner)** | [All 15 tutorials and learning paths](00-roadmap.md)
 
 A seven-step guide to architecture comparisons and uncertainty.
 No installation is needed for the interactive guide. JavaScript replays results
@@ -10,22 +12,72 @@ computed by RAPN Core; it does not simulate a second implementation of RAPN.
 
 ## Run the same inputs locally
 
-[Download the complete bundle](../assets/interactive/tutorial-inputs.zip) and extract
-it into a new directory. Activate the environment where RAPN Core is installed,
-then run from that extracted directory:
+Open a **Bash terminal**. If RAPN is not installed yet, complete the
+[first-time environment setup in T2](09-interactive-mission.md#1-activate-rapn-from-its-repository).
+Then activate it and unpack a fresh bundle (adjust only the checkout path):
 
 ```bash
-rapn-mc --config mc-battery-10.yaml
-rapn-mc --config mc-solar-10.yaml
-rapn-mc --config mc-rtg-10.yaml
-# Repeat with the corresponding -18.yaml configurations.
+cd "$HOME/git/rapn-core"
+export RAPN_ROOT="$PWD"
+source "$RAPN_ROOT/.venv-review/bin/activate"
+export RAPN_RUN_DIR="$(mktemp -d "${TMPDIR:-/tmp}/rapn-architectures.XXXXXX")"
+unzip -q "$RAPN_ROOT/docs/assets/interactive/tutorial-inputs.zip" -d "$RAPN_RUN_DIR/tutorial-inputs"
+cd "$RAPN_RUN_DIR/tutorial-inputs"
+python -c "from pathlib import Path; assert Path('mc-battery-10.yaml').is_file(); print('Architecture inputs: ready')"
 ```
 
-Each configuration runs 50 trials. Choose new output directories when repeating
-experiments to preserve previous results. The download contains the per-run
-scientific data used by the page, seeds and input hashes.
+Expected: `Architecture inputs: ready`. Stay in this extracted directory for
+all execution and inspection commands below. The six MC files refer to the models
+next to them. No ROS environment is required.
 
-These small models are educational examples, **not the RA-L S1–S3 models**.
+These architecture models deliberately keep their original 3/2/3 s (Battery/RTG)
+and 4/2/4 s (Solar) durations and 10/18-unit batteries. They are a separate lesson
+from the first mission's new 10/5/10 s energy-budget exercise.
+
+<!-- test: architecture-run -->
+```bash
+for energy in 10 18; do
+  for design in battery solar rtg; do
+    rapn-mc --config "mc-${design}-${energy}.yaml"
+  done
+done
+```
+
+??? example "See expected terminal output (summary)"
+
+    Six configurations each complete 50 trials: 300 trials in total. Progress
+    bars and sampled `COMPLETION FAILED` messages are expected. Results are saved
+    under `results/battery-10`, `results/solar-10`, `results/rtg-10` and their
+    `-18` counterparts. These configurations disable HTML and plots.
+
+Read the results from the same directory:
+
+<!-- test: architecture-results -->
+```bash
+python - <<'PY'
+import csv
+from pathlib import Path
+for energy in (10, 18):
+    for design in ("battery", "solar", "rtg"):
+        with (Path("results") / f"{design}-{energy}" / "summary.csv").open() as stream:
+            rows = list(csv.DictReader(stream))
+        successes = sum(row["status"] == "completed" for row in rows)
+        print(f"{design}-{energy}: {successes}/{len(rows)} successful missions")
+PY
+```
+
+??? example "See expected output"
+
+    ```text
+    battery-10: 0/50 successful missions
+    solar-10: 39/50 successful missions
+    rtg-10: 39/50 successful missions
+    battery-18: 39/50 successful missions
+    solar-18: 39/50 successful missions
+    rtg-18: 39/50 successful missions
+    ```
+
+These small models are educational examples, **not the RA-L S1-S3 models**.
 The solar/RTG designs use prescribed net battery drain; they do not model
 weather, charging dynamics, source mass or cost. Duration also varies between
 designs. See the in-page assumptions before interpreting a comparison.
@@ -34,20 +86,17 @@ The mission contains one sample, so mean delivery and success fraction coincide.
 A multi-sample mission is needed to demonstrate partial-delivery utility.
 Pointwise Wilson intervals are not tests of differences between architectures.
 
-## Provenance and maintenance
+## Maintenance
 
-The checked-in recordings are generated from the Python engine by:
+Follow the [maintenance commands in the first mission](09-interactive-mission.md#maintenance-regenerate-the-recordings).
+They explicitly return to `RAPN_ROOT`, install development dependencies and disable
+unrelated pytest plugins. The one generator refreshes both labs. Expected final
+message: `Tutorial data: 36 deterministic replays and 300 seeded MC runs generated`.
+The following test run should pass without skips.
 
-```bash
-python scripts/validation/build_interactive_tutorials.py
-python -m pytest tests/test_interactive_tutorials.py
-```
+Use the **Back to the tutorial and local commands** link at the top of the full-page
+lab to return here. For local preview follow [the website guide](../pages.md).
 
-Run those commands from the Core repository with development dependencies installed.
-Generation refreshes the tutorial assets, not paper experiments or reference reports.
-The JSON records the Core version, Python source hash, input hashes and seeds.
-After engine changes, regenerate and review the data before publishing the site.
+---
 
-The embedded guide uses only relative URLs and local HTML/CSS/JavaScript/data.
-It works under the GitHub Pages repository prefix and needs no external API.
-For local preview follow [the website guide](../pages.md).
+[All tutorials](00-roadmap.md) | [Previous: T2. Rover mission and energy](09-interactive-mission.md) | [Next: T4. Define a model](01-model-definition.md)

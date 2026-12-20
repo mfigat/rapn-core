@@ -1,19 +1,57 @@
-# Battery tutorial, part 3: a modular system
+# T12. Build a modular model
 
-| Part | What you will learn |
+**Build (Expert)** | [All 15 tutorials and learning paths](00-roadmap.md)
+
+## Before you start
+
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
+and a source checkout of RAPN Core; a wheel alone does not include these repository
+examples. Replace the first path if your checkout is elsewhere. Run this block
+at the start of each new terminal session:
+
+```bash
+cd "$HOME/git/rapn-core"
+export RAPN_ROOT="$PWD"
+source "$RAPN_ROOT/.venv-review/bin/activate"
+python -c "import rapn; print('RAPN environment: ready')"
+```
+
+??? info "First visit: create the environment before activating it"
+
+    If `.venv-review/bin/activate` does not exist, run the following from the
+    checkout, then repeat the activation block above. Installation needs internet
+    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
+
+    ```bash
+    python3 -m venv .venv-review
+    source .venv-review/bin/activate
+    python -m pip install -e '.[dev,viz,pygame]'
+    python -m pip check
+    ```
+
+    Expected final line: `No broken requirements found.` Installation progress
+    and versions vary. See [installation](../installation.md) for platform details.
+
+The activation check prints `RAPN environment: ready`. Unless a step explicitly
+changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
+YAML are file contents, not terminal commands. Run command blocks in order;
+reusing a result directory may replace its files. Choose a new output directory
+to preserve an earlier run.
+
+| Tutorial | What you will learn |
 | --- | --- |
-| [1. Drive and recharge](07-battery-cycle.md) | Run a model and edit a copy |
-| [2. Variable rates](07-battery-variable-rates.md) | Link consumption to speed and charging to battery level |
-| [3. Modular system](07-battery-modules.md) | Compose Mobility, Charging and Control |
+| [T7. Drive and recharge](07-battery-cycle.md) | Run a model and edit a copy |
+| [T8. Variable energy rates](07-battery-variable-rates.md) | Link consumption to speed and charging to battery level |
+| [T12. Build a modular model](07-battery-modules.md) | Compose Mobility, Charging and Control |
 
 The robot system is described by **one RAPN net**. In this part you will
 decompose that net into three smaller RAPN subnets, called modules: Mobility,
 Charging and Control. Each module groups a specific responsibility and has its
-own file; together, the modules define the same system-wide net as in part 2.
+own file; together, the modules define the same system-wide net as in T8.
 
 Keep the
-[part 1 environment](07-battery-cycle.md#3-run-the-example) active and the
-[single-file model from part 2](07-battery-variable-rates.md) open for reference.
+[T7. Drive and recharge](07-battery-cycle.md#3-run-the-example) active and the
+[T8. Variable energy rates](07-battery-variable-rates.md) open for reference.
 We will reorganize its four transitions without changing their equations.
 
 ## 1. Decide what each module owns
@@ -49,7 +87,7 @@ concurrent action that would need synchronization.
 
 ## 2. Create the directory and four empty files
 
-Use the terminal and `RAPN_ROOT` from part 1. If this is a new terminal, repeat
+Use the terminal and `RAPN_ROOT` from T7. If this is a new terminal, repeat
 its path setup and environment activation first.
 
 <!-- test: battery-modular-directory -->
@@ -78,7 +116,7 @@ modular/
     control.yaml
 ```
 
-Use the supplied values from part 2 for this exercise. If you tried speed 1.5,
+Use the supplied values from T8 for this exercise. If you tried speed 1.5,
 keep that variant separately; the reference comparison uses speed 1 followed by 2.
 
 ## 3. Assemble the system: `net.yaml`
@@ -291,7 +329,7 @@ can load the assembled model. The module fragments are not standalone models.
 
 ## 8. Run the system
 
-Pass the main file to the same comparison script used in part 2:
+Pass the main file to the same comparison script used in T8:
 
 <!-- test: battery-modular-run -->
 ```bash
@@ -305,6 +343,18 @@ The four completion times should remain 37.2, 32.2, 29.2 and 32.2. Open
 `generated/battery-modular/battery-extended.png` to compare the four configurations.
 A reference copy of these modules is included at
 `examples/monte_carlo/03_battery_charging/modular/`.
+
+??? example "See expected terminal output"
+
+    ```text
+    constant-speed: charging at 14.1, cycle complete at 37.2, minimum energy 28.0
+    constant-speed-1.5: charging at 8.1, cycle complete at 32.2, minimum energy 26.0
+    constant-speed-2: charging at 5.1, cycle complete at 29.2, minimum energy 25.0
+    changing-speed: charging at 8.1, cycle complete at 32.2, minimum energy 22.0
+    ```
+
+    Open `generated/battery-modular/battery-extended.png`. The next comparison
+    checks all recorded values, not just these rounded console summaries.
 
 ## 9. Verify that decomposition preserved the results
 
@@ -343,7 +393,7 @@ validation. Continue with [Monte Carlo](04-monte-carlo.md) for larger experiment
 ## Regenerate the explanatory diagrams
 
 The system diagram describes the module structure; it is not a Petri-net graph.
-Regenerate it and the part 2 rate-function plot with:
+Regenerate it and the T8 rate-function plot with:
 
 ```bash
 cd "$RAPN_ROOT"
@@ -355,3 +405,7 @@ The diagram labels describe the supplied modules, and the function plot reads
 parameters from `net_extended.yaml`. To update the website figures after checking
 them, copy `battery-system.svg` and `battery-rate-functions.png` to
 `docs/assets/battery/`.
+
+---
+
+[All tutorials](00-roadmap.md) | [Previous: T11. Compare architecture campaigns](05-campaigns.md) | [Next: T13. One model, three workflows](11-shared-model.md)

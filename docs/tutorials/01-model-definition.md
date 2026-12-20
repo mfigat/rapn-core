@@ -1,4 +1,42 @@
-# Tutorial 1 - define a RAPN model
+# T4. Define a model
+
+**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+
+## Before you start
+
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
+and a source checkout of RAPN Core; a wheel alone does not include these repository
+examples. Replace the first path if your checkout is elsewhere. Run this block
+at the start of each new terminal session:
+
+```bash
+cd "$HOME/git/rapn-core"
+export RAPN_ROOT="$PWD"
+source "$RAPN_ROOT/.venv-review/bin/activate"
+python -c "import rapn; print('RAPN environment: ready')"
+```
+
+??? info "First visit: create the environment before activating it"
+
+    If `.venv-review/bin/activate` does not exist, run the following from the
+    checkout, then repeat the activation block above. Installation needs internet
+    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
+
+    ```bash
+    python3 -m venv .venv-review
+    source .venv-review/bin/activate
+    python -m pip install -e '.[dev,viz,pygame]'
+    python -m pip check
+    ```
+
+    Expected final line: `No broken requirements found.` Installation progress
+    and versions vary. See [installation](../installation.md) for platform details.
+
+The activation check prints `RAPN environment: ready`. Unless a step explicitly
+changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
+YAML are file contents, not terminal commands. Run command blocks in order;
+reusing a result directory may replace its files. Choose a new output directory
+to preserve an earlier run.
 
 This tutorial builds a RAPN model directly in YAML. It starts from the smallest
 useful net and then adds timing, resources, guards, uncertainty, executable
@@ -11,7 +49,15 @@ start/completion outcomes, and executable marking updates.
 
 ## 1. Minimal model
 
-Create `net.yaml`:
+Create a folder for this exercise (the command is silent on success):
+
+```bash
+mkdir -p generated/tutorial-t4
+```
+
+Open your text editor, create `generated/tutorial-t4/net.yaml`, paste the complete
+model below and save it. Sections 2-12 illustrate individual fields and fragments;
+do not paste them all into the minimal file.
 
 <!-- test: minimal-model -->
 ```yaml
@@ -35,11 +81,19 @@ transitions:
 Run it:
 
 ```bash
-rapn net.yaml --steps 30 --trace-detail full
+rapn generated/tutorial-t4/net.yaml --steps 30 --trace-detail full \
+  --save-trace --no-save-html-analysis --output-dir generated/tutorial-t4/results
 ```
 
 The initial marking has one token in `Ready`. `Execute` consumes it when the
 transition starts and produces one token in `Done` after its duration elapses.
+
+??? example "See the result of the minimal run"
+
+    `Execute` consumes `Ready` and completes once. The final marking is
+    `Ready=0, Done=1`. The terminal reports the trace directory
+    `generated/tutorial-t4/results/trace_net/`. Open `step_log.csv` there to
+    inspect the marking; intermediate log lines depend on the trace settings.
 
 ## 2. Top-level model fields
 
@@ -347,10 +401,18 @@ rapn src/rapn/templates/05_advanced/03_multi_robot_charging_two_A_one_B/main.yam
   --trace-detail compact
 ```
 
+The multi-file run prints state updates and writes its trace using the default
+output settings. Its three-robot behavior differs from the minimal example;
+inspect each robot's marking instead of expecting a single `Done` value.
+
 ## 13. A compact rover example
+
+Save this **complete alternative model** as `generated/tutorial-t4/rover.yaml`.
+It is independent of `net.yaml`; do not append it to the minimal example.
 
 <!-- test: rover-model -->
 ```yaml
+rng_seed: 42
 delta_t: 0.1
 selection_policy: priority
 
@@ -388,21 +450,42 @@ execution time, a guard, reliability, failure propagation, and an executable
 state update - the combination that makes RAPN useful for architecture-level
 simulation.
 
-## 14. Where to go next
-
-- [Tutorial 2 - headless run configuration](02-headless-config.md)
-- [Tutorial 3 - Pygame scene configuration](03-pygame-scene.md)
-- [Tutorial 4 - Monte Carlo configuration](04-monte-carlo.md)
-- [Tutorial 5 - experiment campaigns](05-campaigns.md)
-- [Built-in templates](../templates.md) for the five progressive example families
-
-## Model drawing example
-
-After defining the model, draw it with:
+Run the rover with a fixed seed so that the example outcome is reproducible:
 
 ```bash
-rapn-draw net.yaml --detail-level full
+rapn generated/tutorial-t4/rover.yaml --steps 100 \
+  --save-trace --no-save-html-analysis --output-dir generated/tutorial-t4/rover-results
 ```
+
+??? example "See the rover result"
+
+    With seed 42, `Done=1`, `Failed=0`, `energy=45` and `distance=10`.
+    The trace is in `generated/tutorial-t4/rover-results/trace_rover/`.
+    The completion probability is an input of 0.99; one successful run does not
+    estimate that probability. T10 repeats this model with different parameters.
+
+## 14. Where to go next
+
+- [T5. Run a headless model](02-headless-config.md)
+- [T6. Connect a Pygame scene](03-pygame-scene.md)
+- [T10. Monte Carlo experiments](04-monte-carlo.md)
+- [T11. Compare architecture campaigns](05-campaigns.md)
+- [Built-in templates](../templates.md) for the five progressive example families
+
+## Optional: draw the model (requires system Graphviz)
+
+Install the Graphviz system program (`dot`) as described in [installation](../installation.md), then draw your saved minimal model:
+
+```bash
+rapn-draw generated/tutorial-t4/net.yaml --detail-level full
+```
+
+??? example "See the drawing result"
+
+    The command writes `generated/tutorial-t4/generated/net_initial.svg` and
+    `net_final.svg`. Open either in a browser. This minimal net has one
+    transition between Ready and Done. The directory is relative to the model
+    file, unlike the explicit trace output directory used above.
 
 <div class="image-grid" markdown="1">
 <figure markdown="1">
@@ -419,10 +502,6 @@ rapn-draw net.yaml --detail-level full
 </figure>
 </div>
 
-<div class="nav-buttons" markdown="1">
+---
 
-[Tutorial roadmap](00-roadmap.md)
-
-[Next: headless configuration](02-headless-config.md)
-
-</div>
+[All tutorials](00-roadmap.md) | [Previous: T3. Compare architectures](10-interactive-architectures.md) | [Next: T5. Run a headless model](02-headless-config.md)

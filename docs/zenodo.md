@@ -38,7 +38,7 @@ the [Zenodo metadata API](https://developers.zenodo.org/#representation).
    the core version DOI, version 0.2.0 and validated archive hashes in that
    companion's metadata and reproduction instructions. Its root `.zenodo.json`
    must use `requires` with the core **version** DOI. Enable the companion's
-   GitHub–Zenodo integration separately, then publish its reviewed release.
+   GitHub-Zenodo integration separately, then publish its reviewed release.
 6. Record **COMPANION_VERSION_DOI** and **COMPANION_CONCEPT_DOI**. Add the public
    companion link to the Research Applications page and update project badges
    and citations on the development branches. Optionally edit Zenodo metadata

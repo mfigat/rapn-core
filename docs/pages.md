@@ -122,8 +122,14 @@ local JSON recordings, which browsers may block under `file:` URLs.
 Manual checks before publication:
 
 1. Mission: Play, Pause, Next time step, Reset and the frame slider work. The
-   18-unit battery delivers at 8 s with 4 units left. The 10-unit battery blocks
-   Return at 5 s with 2 units left. Switching battery resets playback.
+   50-unit standard battery delivers at 25 s with 5 units left. The 30-unit
+   standard battery blocks Return at 15 s with 5 units left. With 50 units and the quadratic energy model, speed 1 m/s delivers;
+   speeds 0.5 and 2 m/s cannot reserve the return. Check the three explanation
+   cards before entering the compact execution workspace. Changing
+   battery, energy model, speed or Δt resets playback. Check all three step sizes (0.5/0.1/0.05 s),
+   the rover battery, action countdown, Energy links and the action timeline.
+   Navigate the nearby hint bubbles, hide/show them, and return from the
+   full-page lab using its documentation link.
 2. Architecture lab: reveal 1, 11, then 50 recorded trials. At 10 units Battery
    has 0/50 successes; Solar and RTG each have 39/50. At 18 units all have 39/50.
    Successful times are 8 s for Battery/RTG and 10 s for Solar. A configuration
@@ -137,7 +143,7 @@ Maintainers can regenerate all 300 small trials and check their provenance:
 
 ```bash
 python scripts/validation/build_interactive_tutorials.py
-python -m pytest tests/test_interactive_tutorials.py
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest tests/test_interactive_tutorials.py
 node tests/js/test_interactive_tutorials.cjs
 python -m mkdocs build --strict
 python scripts/validation/check_site.py

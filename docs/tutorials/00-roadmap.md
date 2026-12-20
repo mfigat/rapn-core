@@ -1,38 +1,80 @@
-# Guided tutorials
+# Tutorials: three levels, three learning paths
 
-Start without installation: [Interactive mission](09-interactive-mission.md) or
-[Architecture lab](10-interactive-architectures.md). Both replay real Core results
-and include downloadable models.
+**15 tutorials** take you from the RAPN idea to your own executable study.
+Each has a unique ID, **T1-T15**, used in the navigation and the paths below.
+You can choose a path rather than completing every tutorial in numerical order.
 
-Start with [installation](../installation.md) and [your first execution](../getting-started.md).
-Then work through the topics relevant to your model. Commands assume the repository
-root and an active environment unless a step explicitly changes directory.
+## Choose your path
 
-For a visual introduction, follow the [battery tutorial](07-battery-cycle.md).
-It includes a phase diagram, two simulation configurations and reproducible plots.
-
-| Tutorial | What you will build or inspect | Prerequisites |
+| You want to... | Suggested sequence | What you will leave with |
 | --- | --- | --- |
-| [1. Define a model](01-model-definition.md) | Tokens, timed transitions, resources and failure paths | Core installation |
-| [2. Configure a headless run](02-headless-config.md) | Execution traces and optional HTML reports | Tutorial 1; `viz` for HTML reports |
-| [3. Connect an interactive scene](03-pygame-scene.md) | A robot scene and mass–spring–damper model | `pygame` extra and graphical display |
-| [4. Run Monte Carlo](04-monte-carlo.md) | Parameter sampling, outcomes and statistics | Core installation; `viz` for plots |
-| [5. Compare architectures](05-campaigns.md) | A multi-scenario campaign | Tutorial 4 |
-| [6. Replay a recorded execution](06-trace-animation.md) | Mission and battery MP4 from saved JSON | Optional `manim` extra and system Graphviz |
-| [External models and campaigns](08-external-projects.md) | Create an independent project, execute a single run, Monte Carlo and a campaign, inspect results | Core installation; optional `viz` |
+| **Understand PN and RAPN** as an interested newcomer | [T1](from-petri-nets-to-rapn.md) → [T2](09-interactive-mission.md) → [T3](10-interactive-architectures.md) | An intuition for tokens, timed actions, energy and uncertainty. The browser labs need no installation. |
+| **Study RAPN in depth** as a student or researcher | [T1](from-petri-nets-to-rapn.md) → [T2](09-interactive-mission.md) → [T4](01-model-definition.md) → [T5](02-headless-config.md) → [T7](07-battery-cycle.md) → [T8](07-battery-variable-rates.md) → [T9](07-battery-resource-limits.md) → [T10](04-monte-carlo.md) → [T11](05-campaigns.md) | Executable models, resource semantics and an understanding of stochastic evaluation. Add T6 for scenes or T12 for modularity. |
+| **Build and evaluate your own model** in research or industry | [T4](01-model-definition.md) → [T5](02-headless-config.md) → [T6](03-pygame-scene.md) → [T7](07-battery-cycle.md) → [T8](07-battery-variable-rates.md) → [T10](04-monte-carlo.md) → [T11](05-campaigns.md) → [T12](07-battery-modules.md) → [T13](11-shared-model.md) → [T14](08-external-projects.md) | A project exercised headlessly, in Pygame and through Monte Carlo; campaigns organize comparisons. Add T15 for trace movies. |
 
-For middleware-independent execution callbacks, see [External actions](../external-actions.md).
-The separate [ROS 2 Integration](../integrations/ros2.md) page explains the research
-demonstration and planned `rapn-ros2` package.
+## How to use a tutorial
 
-Each reference-style tutorial explains the configuration fields as well as a
-runnable example. Use the small examples before scaling to the
-[paper reproducibility requirements](../reproducibility.md). Changing a model's resolution,
-stopping rule or seed changes the experimental protocol and must be recorded.
+Each tutorial starts with its **T-number**, level and a link back here. The single
+Previous/Next row at the bottom follows T1-T15; the paths above are intentional
+shortcuts. File names retain older numbers for stable URLs: **the page title is
+the tutorial ID**, not the filename.
 
-## Watch → run → change → compare
+For terminal work, read **Before you start**, open a terminal and activate the
+specified virtual environment. Commands use Bash; YAML blocks are files to save.
+Expandable **See the result** sections show outputs or describe the window/files
+you should obtain. Captured Pygame images show actual renderer output. Browser
+labs T2-T3 need no installation unless you choose their local-execution sections.
+T14 intentionally uses a separate regular installation; T15 adds optional Manim.
 
-Start with [From Petri nets to RAPN](from-petri-nets-to-rapn.md), run the associated YAML,
-change one parameter, and compare the recorded states. Continue with
-[one graph across three workflows](11-shared-model.md),
-[charging limits](07-battery-resource-limits.md), and [campaign reports](05-campaigns.md).
+Before running local commands, follow [installation](../installation.md) and
+[first execution](../getting-started.md). Experienced readers can skim T4-T5;
+new readers should start with T1-T2. The research paper is optional background,
+not a prerequisite for learning the software.
+
+---
+
+## Introduction (Beginner): see the idea
+
+Short conceptual explanations and browser experiments. No prior RAPN knowledge required.
+
+| ID | Tutorial | What to look for |
+| --- | --- | --- |
+| T1 | [From Petri nets to RAPN](from-petri-nets-to-rapn.md) | Places, transitions, time and resources |
+| T2 | [Rover mission and energy](09-interactive-mission.md) | Explain the mission, then execute it with synchronized views |
+| T3 | [Compare architectures](10-interactive-architectures.md) | Why one successful run is not a reliability estimate |
+
+---
+
+## Explore (Intermediate): understand and use the mechanisms
+
+Run small examples and change one assumption at a time.
+
+| ID | Tutorial | Prerequisite / focus |
+| --- | --- | --- |
+| T4 | [Define a model](01-model-definition.md) | Installed Core; YAML structure and task states |
+| T5 | [Run a headless model](02-headless-config.md) | T4; traces and reports |
+| T6 | [Connect a Pygame scene](03-pygame-scene.md) | T4-T5, Pygame and a display; bind model state to a scene |
+| T7 | [Drive and recharge](07-battery-cycle.md) | T4-T5; the basic battery cycle |
+| T8 | [Variable energy rates](07-battery-variable-rates.md) | T7; consumption and charging laws |
+| T9 | [Resource limits and admission](07-battery-resource-limits.md) | T7-T8; thresholds, bounds and reservations |
+| T10 | [Monte Carlo experiments](04-monte-carlo.md) | T4-T5; repetitions, parameters and outcomes |
+| T11 | [Compare architecture campaigns](05-campaigns.md) | T10; consistent multi-scenario comparisons |
+
+---
+
+## Build (Expert): assemble your own study
+
+Combine the mechanisms in a larger, reusable project. Expert describes the integration
+scope; it does not mean you need to know RAPN internals.
+
+| ID | Tutorial | Prerequisite / deliverable |
+| --- | --- | --- |
+| T12 | [Build a modular model](07-battery-modules.md) | T8; split the battery example into reusable files |
+| T13 | [One model, three workflows](11-shared-model.md) | T5, T6, T10-T11; share one task graph across clients |
+| T14 | [Your own model and study](08-external-projects.md) | T4-T5, T10-T11; an independent model, MC and campaign project |
+| T15 | [Replay recorded executions](06-trace-animation.md) | T5 and optional Manim; a movie of an exact recorded run |
+
+The three execution workflows are **headless**, **interactive Pygame** and
+**Monte Carlo**. Campaigns coordinate Monte Carlo experiments; trace replay
+visualizes an existing result. Use [external actions](../external-actions.md)
+for callbacks and [reproducibility](../reproducibility.md) for the scope of paper experiments.

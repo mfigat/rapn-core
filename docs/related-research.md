@@ -1,7 +1,8 @@
 # Related research
 
 RAPN is part of a broader research effort on robotic specification synthesis,
-executable modeling and architecture evaluation. RSTM2 addresses knowledge-driven
+executable modeling and architecture evaluation.
+[RSTM2](https://doi.org/10.1109/LRA.2026.3754636) addresses knowledge-driven
 specification synthesis; RAPN focuses on resource-aware executable models and
 quantitative evaluation of robotic architectures.
 

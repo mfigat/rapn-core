@@ -97,7 +97,7 @@ comparisons. See [research applications](docs/research-applications.md) for the 
 
 ## Related research
 
-The related RSTM2 methodology addresses knowledge-driven robotic specification
+The related [RSTM2 methodology](https://doi.org/10.1109/LRA.2026.3754636) addresses knowledge-driven robotic specification
 synthesis, while RAPN focuses on resource-aware executable models and quantitative
 architecture evaluation. The methods are complementary; RAPN Core does not require
 RSTM2 or provide an integrated RSTM2-to-RAPN workflow.
@@ -105,6 +105,7 @@ RSTM2 or provide an integrated RSTM2-to-RAPN workflow.
 M. Figat, R. M. Mackey, and M. D. Ingham,
 *[A Methodology for Robotic Specification Synthesis](https://doi.org/10.1109/LRA.2026.3754636)*,
 IEEE Robotics and Automation Letters, 12(1), 646-653, January 2027.
+[DOI: 10.1109/LRA.2026.3754636](https://doi.org/10.1109/LRA.2026.3754636). [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11802925).
 An [earlier preprint](https://arxiv.org/abs/2602.05456) uses a different title.
 See [related research](docs/related-research.md) for publication details.
 

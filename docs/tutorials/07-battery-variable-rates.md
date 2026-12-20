@@ -1,15 +1,53 @@
-# Battery tutorial, part 2: variable rates
+# T8. Variable energy rates
 
-| Part | What you will learn |
+**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+
+## Before you start
+
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
+and a source checkout of RAPN Core; a wheel alone does not include these repository
+examples. Replace the first path if your checkout is elsewhere. Run this block
+at the start of each new terminal session:
+
+```bash
+cd "$HOME/git/rapn-core"
+export RAPN_ROOT="$PWD"
+source "$RAPN_ROOT/.venv-review/bin/activate"
+python -c "import rapn; print('RAPN environment: ready')"
+```
+
+??? info "First visit: create the environment before activating it"
+
+    If `.venv-review/bin/activate` does not exist, run the following from the
+    checkout, then repeat the activation block above. Installation needs internet
+    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
+
+    ```bash
+    python3 -m venv .venv-review
+    source .venv-review/bin/activate
+    python -m pip install -e '.[dev,viz,pygame]'
+    python -m pip check
+    ```
+
+    Expected final line: `No broken requirements found.` Installation progress
+    and versions vary. See [installation](../installation.md) for platform details.
+
+The activation check prints `RAPN environment: ready`. Unless a step explicitly
+changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
+YAML are file contents, not terminal commands. Run command blocks in order;
+reusing a result directory may replace its files. Choose a new output directory
+to preserve an earlier run.
+
+| Tutorial | What you will learn |
 | --- | --- |
-| [1. Drive and recharge](07-battery-cycle.md) | Run a model and edit a copy |
-| [2. Variable rates](07-battery-variable-rates.md) | Link consumption to speed and charging to battery level |
-| [3. Modular system](07-battery-modules.md) | Compose Mobility, Charging and Control |
+| [T7. Drive and recharge](07-battery-cycle.md) | Run a model and edit a copy |
+| [T8. Variable energy rates](07-battery-variable-rates.md) | Link consumption to speed and charging to battery level |
+| [T12. Build a modular model](07-battery-modules.md) | Compose Mobility, Charging and Control |
 
-Complete [part 1](07-battery-cycle.md#3-run-the-example) first: keep the same
+Complete [T7. Drive and recharge](07-battery-cycle.md#3-run-the-example) first: keep the same
 checkout, `RAPN_ROOT` and active environment with the `viz` dependencies.
 
-In [part 1](07-battery-cycle.md#6-make-your-own-copy-and-change-consumption), you changed one constant: the robot consumed 2.5 energy units
+In [T7. Drive and recharge](07-battery-cycle.md#6-make-your-own-copy-and-change-consumption), you changed one constant: the robot consumed 2.5 energy units
 per unit of driving time instead of 5. Within each phase, the rate remained
 constant, so the battery plot consisted of straight segments.
 
@@ -104,7 +142,7 @@ changes the slope of recharge.
 
 ## Create `net_extended.yaml`
 
-From the same top-level checkout as in [part 1 setup](07-battery-cycle.md#3-run-the-example),
+From the same top-level checkout as in [T7. Drive and recharge](07-battery-cycle.md#3-run-the-example),
 create another copy of the original model:
 
 <!-- test: battery-extended-copy -->
@@ -269,14 +307,14 @@ The script writes one CSV trace per configuration, named as in the table,
 plus `summary.csv` and `battery-extended.png`. Existing files with these names
 in the output folder are replaced on rerun.
 
-Expected output for the model above:
+??? example "See expected terminal output"
 
-```text
-constant-speed: charging at 14.1, cycle complete at 37.2, minimum energy 28.0
-constant-speed-1.5: charging at 8.1, cycle complete at 32.2, minimum energy 26.0
-constant-speed-2: charging at 5.1, cycle complete at 29.2, minimum energy 25.0
-changing-speed: charging at 8.1, cycle complete at 32.2, minimum energy 22.0
-```
+    ```text
+    constant-speed: charging at 14.1, cycle complete at 37.2, minimum energy 28.0
+    constant-speed-1.5: charging at 8.1, cycle complete at 32.2, minimum energy 26.0
+    constant-speed-2: charging at 5.1, cycle complete at 29.2, minimum energy 25.0
+    changing-speed: charging at 8.1, cycle complete at 32.2, minimum energy 22.0
+    ```
 
 ![Battery energy, driving speed and signed energy rate for four speed profiles](../assets/battery/battery-extended.png)
 
@@ -315,7 +353,7 @@ even though their energy traces differ. Recharging uses one-unit actions and
 completion is observed on the simulation grid, so equal reported completion
 times do not imply identical charging trajectories.
 
-## Continue to part 3
+## Continue to T12
 
 You now have a single-file model with variable rates. Next,
 [organize the same behaviour into Mobility, Charging and Control](07-battery-modules.md).
@@ -324,3 +362,7 @@ The four-configuration simulation figure is generated by `extended.py` from
 `net_extended.yaml`, with step 0.1, seed 42 and a first-recharge stopping rule.
 The rate-function figure is generated by `draw_structure.py` using the same
 YAML parameters.
+
+---
+
+[All tutorials](00-roadmap.md) | [Previous: T7. Drive and recharge](07-battery-cycle.md) | [Next: T9. Resource limits and admission](07-battery-resource-limits.md)

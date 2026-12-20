@@ -30,3 +30,7 @@ release/validation-environment.txt
 release/PRZED_PUBLIKACJA.md
 release/PUBLIKACJA_TERAZ.md
 .venv-animation/
+
+.venv-review/
+
+.venv-study/

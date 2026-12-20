@@ -1,4 +1,42 @@
-# Tutorial 2 - configure a headless RAPN run
+# T5. Run a headless model
+
+**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+
+## Before you start
+
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
+and a source checkout of RAPN Core; a wheel alone does not include these repository
+examples. Replace the first path if your checkout is elsewhere. Run this block
+at the start of each new terminal session:
+
+```bash
+cd "$HOME/git/rapn-core"
+export RAPN_ROOT="$PWD"
+source "$RAPN_ROOT/.venv-review/bin/activate"
+python -c "import rapn; print('RAPN environment: ready')"
+```
+
+??? info "First visit: create the environment before activating it"
+
+    If `.venv-review/bin/activate` does not exist, run the following from the
+    checkout, then repeat the activation block above. Installation needs internet
+    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
+
+    ```bash
+    python3 -m venv .venv-review
+    source .venv-review/bin/activate
+    python -m pip install -e '.[dev,viz,pygame]'
+    python -m pip check
+    ```
+
+    Expected final line: `No broken requirements found.` Installation progress
+    and versions vary. See [installation](../installation.md) for platform details.
+
+The activation check prints `RAPN environment: ready`. Unless a step explicitly
+changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
+YAML are file contents, not terminal commands. Run command blocks in order;
+reusing a result directory may replace its files. Choose a new output directory
+to preserve an earlier run.
 
 Headless execution is the simplest way to validate a RAPN model, inspect one
 execution, generate traces, and automate model checks. In the research workflow
@@ -7,38 +45,60 @@ large-scale Monte Carlo evaluation.
 
 ## 1. Directory layout
 
-Start with:
+Create an independent exercise directory and copy the distributed minimal model.
+You do not need files from a previous terminal session:
 
-```text
-my_run/
-├── net.yaml
-└── run.yaml
+```bash
+mkdir -p generated/tutorial-t5
+cp examples/headless/01_minimal/net.yaml generated/tutorial-t5/net.yaml
 ```
 
-`run.yaml` references the network model using a path relative to the run config.
+These commands are silent on success. Your folder now contains `net.yaml`.
+Create `generated/tutorial-t5/run.yaml` in your text editor in the next step.
+Model paths inside a run configuration are relative to that configuration file.
 
 ## 2. Minimal configuration
 
+Paste this complete configuration into `generated/tutorial-t5/run.yaml` and save:
+
 ```yaml
 model: net.yaml
-
 simulation:
   steps: 100
+output:
+  save_trace: true
+  output_dir: generated/tutorial-t5/results
+analysis:
+  save_html_analysis: false
 ```
 
-Run:
+Run from the checkout root:
 
 ```bash
-rapn --config run.yaml
+rapn --config generated/tutorial-t5/run.yaml
 ```
 
-The equivalent direct CLI command is:
+??? example "See the result"
+
+    The `Work` transition completes once. The final marking is `Ready=0, Done=1`.
+    The trace is saved in `generated/tutorial-t5/results/trace_net/`.
+    Open `step_log.csv` for marking samples and `transition_execution_log.csv`
+    for the transition's execution. This configuration deliberately creates no HTML.
+
+The direct command for the same model, step limit and output options is:
 
 ```bash
-rapn net.yaml --steps 100
+rapn generated/tutorial-t5/net.yaml --steps 100 --save-trace \
+  --no-save-html-analysis --output-dir generated/tutorial-t5/results
 ```
+
+This reruns the model and replaces the same result files. Use `results-direct`
+as the output directory if you want to keep both runs.
 
 ## 3. Recommended complete configuration
+
+Replace the contents of `generated/tutorial-t5/run.yaml` with this complete variant.
+The later YAML blocks explain individual sections, not separate files.
 
 <!-- test: headless-config -->
 ```yaml
@@ -58,7 +118,7 @@ trace:
 output:
   trace_mode: latest
   save_trace: true
-  output_dir: generated
+  output_dir: generated/tutorial-t5/results
 
 analysis:
   save_html_analysis: false
@@ -138,7 +198,7 @@ trace:
 output:
   trace_mode: latest
   save_trace: true
-  output_dir: generated
+  output_dir: generated/tutorial-t5/results
 ```
 
 `trace_mode` may be:
@@ -146,10 +206,10 @@ output:
 - `latest` - stable directory name, convenient during development;
 - `timestamped` - preserve outputs from multiple runs.
 
-For `net.yaml`, `latest` typically creates:
+With the output directory above, `latest` creates:
 
 ```text
-generated/trace_net/
+generated/tutorial-t5/results/trace_net/
 ```
 
 with:
@@ -166,7 +226,7 @@ failed_transitions_log.csv
 Install visualization dependencies:
 
 ```bash
-pip install -e ".[viz]"
+python -m pip install -e ".[viz]"
 ```
 
 Then enable:
@@ -180,7 +240,20 @@ html:
   auto_open: false
 ```
 
-Generated analysis may contain timeline, marking, and combined HTML views.
+Save those section changes in `generated/tutorial-t5/run.yaml`, then run:
+
+```bash
+rapn --config generated/tutorial-t5/run.yaml
+```
+
+??? example "See the HTML result"
+
+    Open `generated/tutorial-t5/results/trace_net/combined.html` in your browser.
+    It contains the marking plot and execution timeline. `timeline.html` and
+    `marking.html` show the individual views. If HTML files are missing, check
+    that both `save_trace` and `save_html_analysis` are enabled.
+
+Generated analysis contains timeline, marking, and combined HTML views.
 `cdn` keeps HTML substantially smaller; use `embed` when you need a
 self-contained offline file.
 
@@ -189,13 +262,13 @@ self-contained offline file.
 You can keep a reusable `run.yaml` and override selected values:
 
 ```bash
-rapn --config run.yaml --steps 500 --step-log-interval 5
+rapn --config generated/tutorial-t5/run.yaml --steps 500 --step-log-interval 5
 ```
 
 or temporarily request a full trace:
 
 ```bash
-rapn --config run.yaml --trace-detail full
+rapn --config generated/tutorial-t5/run.yaml --trace-detail full
 ```
 
 ## 9. Recommended debugging workflow
@@ -204,10 +277,10 @@ For a newly written model:
 
 ```bash
 # Short and detailed
-rapn --config run.yaml --steps 50 --trace-detail full
+rapn --config generated/tutorial-t5/run.yaml --steps 50 --trace-detail full
 
 # Longer and compact
-rapn --config run.yaml --steps 5000 --trace-detail compact
+rapn --config generated/tutorial-t5/run.yaml --steps 5000 --trace-detail compact
 ```
 
 Then inspect the generated CSV files and, if useful, enable HTML analysis.
@@ -234,7 +307,9 @@ Convenience script:
 
 ## 11. Validate long-run trace behavior
 
-The repository contains a regression test using the advanced three-robot model:
+Optional maintainer check: the repository contains a regression test using the
+advanced three-robot model. It prints a pass/fail result and trace-size measurements:
+
 
 ```bash
 ./scripts/validation/check_trace_size.sh
@@ -254,17 +329,13 @@ enabled, open the generated HTML outputs (the minimal configuration only saves C
 
 See [Generated reports and outputs](../reports.md) for a guided explanation.
 
-<div class="nav-buttons" markdown="1">
-
-[Previous: define a RAPN model](01-model-definition.md)
-
-[Next: connect RAPN to Pygame](03-pygame-scene.md)
-
-</div>
-
 ## Optional full JSON for animation
 
 For a short run, add `--trace-detail full --step-log-interval 1 --save-trace-json --save-trace`.
 With `--output-dir generated/mission` and `mission.yaml`, the combined file is
 `generated/mission/trace_mission/trace.json`. Follow [trace replay](06-trace-animation.md).
 This is optional; keep compact logging for large Monte Carlo campaigns.
+
+---
+
+[All tutorials](00-roadmap.md) | [Previous: T4. Define a model](01-model-definition.md) | [Next: T6. Connect a Pygame scene](03-pygame-scene.md)

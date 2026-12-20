@@ -55,7 +55,7 @@ It is a related approach to executable modeling of robotic systems.
 
 M. Figat, R. M. Mackey, and M. D. Ingham,
 “[A Methodology for Robotic Specification Synthesis](https://ieeexplore.ieee.org/abstract/document/11802925),”
-*IEEE Robotics and Automation Letters*, vol. 12, no. 1, pp. 646–653,
+*IEEE Robotics and Automation Letters*, vol. 12, no. 1, pp. 646-653,
 January 2027, doi: [10.1109/LRA.2026.3754636](https://doi.org/10.1109/LRA.2026.3754636).
 
 The article does not identify its Petri-net formalism as RAPN. This reference

@@ -18,3 +18,6 @@
 /dist export-ignore
 /dist/** export-ignore
 *.zip export-ignore
+
+# The interactive tutorial download is a required documentation asset.
+/docs/assets/interactive/tutorial-inputs.zip -export-ignore

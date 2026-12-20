@@ -97,7 +97,7 @@ continuous physical robot or the original full RAPN scenario.
 
 UPPAAL SMC represents continuous action times and differential energy rates
 without imposing RAPN's activation grid. It still has sampling uncertainty and
-numerical solver settings. UPPAAL 5 uses an adaptive Runge–Kutta integrator;
+numerical solver settings. UPPAAL 5 uses an adaptive Runge-Kutta integrator;
 see [the official options documentation](https://docs.uppaal.org/gui-reference/menu-bar/options/).
 Report integration settings and measured error against a reference. A statistical
 confidence interval concerns sampling uncertainty and does not bound numerical

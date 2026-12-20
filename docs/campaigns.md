@@ -21,7 +21,7 @@ A campaign writes normal Monte Carlo outputs for every scenario and adds
 
 For the complete file format, inheritance/override rules, parameter grids, and
 the recommended relation to the paper-specific locally prepared `rapn-ral-2026` companion repository,
-see [Tutorial 5 - define a multi-scenario campaign](tutorials/05-campaigns.md).
+see [T11. Compare architecture campaigns](tutorials/05-campaigns.md).
 
 For installation, project generation and result interpretation outside the core
 checkout, follow [External models and campaigns](tutorials/08-external-projects.md).

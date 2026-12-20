@@ -102,7 +102,7 @@ rapn-animate --help
 
 Manim is deliberately excluded from `all`, `viz`, `pygame` and the base install:
 it has additional native dependencies. The optional range is Manim Community
-0.19–0.21; package resolution must respect each release's Python requirement.
+0.19-0.21; package resolution must respect each release's Python requirement.
 The tested renderer environment is Linux, Python 3.12.3, Manim 0.21.0 (requires
 Python >=3.11), Cairo 1.18.0, Pango 1.52.1, Graphviz 2.43.0, FFmpeg 6.1.1 and
 DejaVu Sans. Older compatible Manim on Python 3.10 has not been render-tested;

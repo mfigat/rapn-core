@@ -34,7 +34,7 @@ The demonstrated ROS 2/Nav2/Gazebo integration is intended for a separate
 [ROS 2 Integration](integrations/ros2.md). Core does not require those components.
 
 The [case study](article-case-study.md) describes the reported experiments,
-including E1–E5 and the complementary ROS 2/Gazebo checks. Availability of the
+including E1-E5 and the complementary ROS 2/Gazebo checks. Availability of the
 engine alone should not be interpreted as availability of every research artifact.
 
 ## Requirements for a future reproduction archive

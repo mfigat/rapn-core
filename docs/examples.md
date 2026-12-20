@@ -118,7 +118,7 @@ Campaigns are the generic software mechanism for comparing multiple scenarios.
 This existing example now includes `run.yaml` and `mc.yaml` for the preceding
 single-run and Monte Carlo stages. Follow the [complete external-project walkthrough](tutorials/08-external-projects.md)
 to generate a working copy and interpret its results.
-The larger S1–S15 study is outside this release; see [availability of paper materials](reproducibility.md).
+The larger S1-S15 study is outside this release; see [availability of paper materials](reproducibility.md).
 
 ## Executor step and numerical sensitivity
 

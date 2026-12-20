@@ -176,3 +176,13 @@ five categories. `unknown_runs` and `unknown_rate` account for them separately;
 their original status remains in the raw records. The HTML report warns when
 such records occur and allows filtering by their original names. Do not treat
 this accounting bucket as an additional outcome produced by the engine.
+
+## Run the complete graphical reporting walkthroughs
+
+[T10. Generate a Monte Carlo report](tutorials/04-monte-carlo.md#generate-and-explore-the-graphical-monte-carlo-report)
+runs 60 trials, generates HTML and PNG plots, and explains full-table loading and
+filtering through a local HTTP server.
+[T11. Generate a campaign dashboard](tutorials/05-campaigns.md#generate-a-campaign-dashboard-with-scenario-reports)
+runs 160 trials across two architecture grids, enables individual scenario
+reports, and explains navigation from the overview to each detailed panel.
+Both tutorials include screenshots of the actual generated output.

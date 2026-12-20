@@ -49,7 +49,8 @@ alongside the article and the exact RAPN version used. See
 ## Related publication
 
 [RSTM2](related-research.md#rstm2) is a related methodology for robotic
-specification synthesis. Cite it when discussing or using that methodology;
+specification synthesis
+([DOI: 10.1109/LRA.2026.3754636](https://doi.org/10.1109/LRA.2026.3754636)). Cite it when discussing or using that methodology;
 the RAPN article above remains the primary scientific citation for this library.
 
 ## Software license

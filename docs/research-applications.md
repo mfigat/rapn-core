@@ -23,8 +23,8 @@ See the [case-study overview](article-case-study.md) and [citation guide](citati
 
 ### Companion source and archival status
 
-The separate **[rapn-ral-2026](https://github.com/mfigat/rapn-ral-2026) v1.0.0 candidate** contains S1–S15 mission models,
-E1–E4 full-grid configurations, an explicitly adapted E5 campaign, a complete
+The separate **[rapn-ral-2026](https://github.com/mfigat/rapn-ral-2026) v1.0.0 candidate** contains S1-S15 mission models,
+E1-E4 full-grid configurations, an explicitly adapted E5 campaign, a complete
 three-stage Mars mission tutorial, and real Quick Start reports. It requires
 **RAPN Core 0.2.0** as an external package. The detailed tutorial remains in
 that companion's `docs/tutorial.md`; it is not duplicated here.
@@ -41,7 +41,8 @@ See [Zenodo preparation](zenodo.md) for archival coordination.
 
 ## Related research: RSTM2
 
-RSTM2 addresses knowledge-driven robotic specification synthesis. Its
+RSTM2 addresses knowledge-driven robotic specification synthesis
+([DOI: 10.1109/LRA.2026.3754636](https://doi.org/10.1109/LRA.2026.3754636)). Its
 structured conceptual model and executable specifications provide related
 research context for RAPN's architecture evaluation workflow. The methods are
 technically independent in the software provided here.
