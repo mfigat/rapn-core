@@ -30,14 +30,17 @@ Common fields:
 | Field | Purpose |
 |---|---|
 | `metadata` | Optional descriptive metadata |
-| `delta_t` | Simulation time step |
+| `delta_t` | Finite simulation time step, strictly greater than zero |
 | `selection_policy` | `priority`, `random`, or `priority_prob` |
-| `rng_seed` | Reproducible stochastic execution seed |
+| `rng_seed` | Engine selection/outcome seed; see [Python randomness](api.md#randomness-and-reproducibility) for durations and actions |
 | `allow_multiple_instances_of_same_transition` | Global concurrent-instance switch |
 | `resource_places` | Places treated as resources for summaries |
 | `marking` | Initial real-valued marking/state |
 | `transitions` | Transition definitions |
 | `includes` | Relative paths to included subnet YAML files |
+
+Duration and `sigma` must be finite, nonnegative numbers. Zero duration is valid;
+zero `delta_t` is not. Invalid timing values raise `ValueError`.
 
 ## Transition fields
 

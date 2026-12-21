@@ -38,7 +38,9 @@ rapn examples/headless/01_minimal/net.yaml --steps 5 \
 
 The `Work` transition moves the token from `Ready` to `Done`. CSV traces are
 written below `generated/first-run/`. The [first-run tutorial](docs/getting-started.md)
-shows how to inspect the result and generate your own project.
+shows how to inspect the result and generate your own project. Then follow
+the short [model → execution → Monte Carlo path](docs/tutorials/00-roadmap.md);
+the remaining tutorials are optional.
 
 For a resource-budget check, run:
 
@@ -51,21 +53,6 @@ for each run. Then try [one task graph across three workflows](examples/sample_r
 If you installed a wheel outside this checkout, generate a project with
 `rapn-init --template 01_basics/01_minimal my-project`; packaged templates do not
 require a neighboring source checkout.
-
-## Replay an exact recorded run
-
-![Mission trace replay with energy and execution state](docs/assets/replay/mission.png)
-
-Follow the [self-contained mission tutorial](docs/tutorials/06-trace-animation.md)
-to generate full JSON and an MP4 with `rapn-animate`. Replay never simulates again.
-Manim is optional and separate from `all`; normal Core use does not require it.
-
-| Choose | When you need |
-| --- | --- |
-| `rapn-draw` | Annotated static network snapshots |
-| `rapn-draw --video` | Diagnostic frames from a new simulation |
-| `rapn-animate` | Replay of one selected JSON trace |
-| `rapn-pygame` | Interactive environment/system scenes |
 
 ## What you can do
 
@@ -82,6 +69,21 @@ Manim is optional and separate from `all`; normal Core use does not require it.
 Optional dependencies are separate: `.[viz]` for plots, `.[pygame]` for interactive
 scenes, `.[docs]` for the website, and `.[dev]` for development. Graphviz rendering
 also needs the system `dot` executable. See [installation](docs/installation.md).
+
+## Replay an exact recorded run
+
+![Mission trace replay with energy and execution state](docs/assets/replay/mission.png)
+
+Follow the [self-contained mission tutorial](docs/tutorials/06-trace-animation.md)
+to generate full JSON and an MP4 with `rapn-animate`. Replay never simulates again.
+Manim is optional and separate from `all`; normal Core use does not require it.
+
+| Choose | When you need |
+| --- | --- |
+| `rapn-draw` | Annotated static network snapshots |
+| `rapn-draw --video` | Diagnostic frames from a new simulation |
+| `rapn-animate` | Replay of one selected JSON trace |
+| `rapn-pygame` | Interactive environment/system scenes |
 
 ## Research Applications and Case Studies
 
@@ -132,6 +134,8 @@ in the RA-L research and is intended for a separate **`rapn-ros2`** package,
 which is not yet publicly available. See [ROS 2 Integration](docs/integrations/ros2.md).
 Pygame is the optional interactive frontend; MuJoCo is outside this release.
 See [paper reproducibility and availability](docs/reproducibility.md).
+Core has documented [resource-admission differences from the article](docs/concepts.md#resource-admission-in-this-implementation);
+the tests do not establish general equivalence with the formalism.
 
 ## Community and Research Collaboration
 

@@ -69,3 +69,22 @@ signed reservation formalism remains an author decision; local regression tests
 explicitly record the discrepancy. A resource-prefilter refusal may not appear in
 the blocked-transition log. Diagnose it from the marking and model rather than
 claiming the log supplies an explanation.
+
+## Final candidate validation fixes
+
+The compatibility Python runner now keeps the final trace sample at a step
+limit. Invalid time steps, duration parameters and malformed Monte Carlo target
+paths fail early. Tutorials reuse the documented environment from any checkout
+path; the existing interactive controller test runs in documentation CI. Public
+Python entry points and lifecycle are documented in `docs/api.md`.
+
+Timed resource admission still checks the bound in the direction of the rate,
+and reservations sum magnitudes. Three strict expected-failure tests preserve
+the unresolved differences from signed reservations and two-sided admission.
+This candidate does not claim formal equivalence to the paper. The final
+historical replay reproduced one archived execution each for S2, S3, S4, S8
+and S15 exactly on the historical engine and this candidate, excluding wall
+clock time. The absolute-value mechanism is retained for historical
+compatibility; the documented formal differences remain unresolved. These
+five cases do not establish full-campaign equivalence. Publication still
+requires the owner's explicit approval and final artifact identification.

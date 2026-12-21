@@ -158,9 +158,9 @@ bash scripts/validation/check_release.sh 2>&1 | tee "$RAPN_CHECK_DIR/release.log
 Expected final line: `Release checks: PASS`. This runs Ruff, the full pytest
 suite with coverage, all 26 template entry points, documentation checks, a wheel
 build/content check, the 10,000-step trace-size regression and a strict MkDocs
-build with rendered-link validation. The validation baseline is **263 tests**;
-the count may increase as the project develops. Review unexpected skips as well
-as failures. There is no need to run the full pytest suite again afterward.
+build with rendered-link validation. Use the current pytest summary as the test inventory. Review skips and strict
+expected failures as well as ordinary failures; see the
+[resource-semantics limitations](concepts.md#resource-admission-in-this-implementation). There is no need to run the full pytest suite again afterward.
 
 - Coverage: `generated/coverage/html/index.html`.
 - Documentation: `site/index.html`.
@@ -245,3 +245,11 @@ Common fixes: activate the intended `.venv` for a missing CLI; install Graphviz
 for a missing `dot`; use a new evidence directory after an interrupted run;
 reinstall the intended Core checkout if `--workers` is unrecognized. A successful
 command reporting a failed/timed-out mission can be a valid scientific outcome.
+
+The CI test matrix covers Python 3.10, 3.12 and 3.13; Python 3.11 is within
+the supported package range but is not a separate CI job. The documentation
+workflow also runs `node tests/js/test_interactive_tutorials.cjs` with Node 24.
+Python 3.12 may warn when the process pool forks after plotting libraries start
+threads. Worker reproducibility is tested across one and two processes; these
+warnings do not establish safety for embedding a pool in an arbitrary threaded
+host. Run studies from the standalone CLI.

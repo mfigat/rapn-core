@@ -24,6 +24,27 @@ checks separately.
 - [ ] On a machine with Docker access, complete the [container examples](containers.md)
       and `bash scripts/validation/check_container.sh`.
 
+## Owner acceptance record
+
+Use the linked tutorials for file contents and prerequisites. Run commands from
+an activated checkout unless the tutorial says otherwise. Record PASS/FAIL and
+any observed problem; these boxes are not filled by automated tests.
+
+| Check | Command or interaction | Expected result |
+| --- | --- | --- |
+| Installation | `python -m pip check`; `python -c "import rapn; print(rapn.__file__)"` | No broken requirements; selected environment/checkout |
+| First execution | Follow the four command blocks in [first execution](getting-started.md) | `Ready=0`, `Done=1`; six MC runs, four completed and two timeouts |
+| T4 | Create both [models](tutorials/01-model-definition.md), then run the documented `rapn` commands | Minimal token reaches Done; rover resource values match the page |
+| T5 | `rapn --config generated/tutorial-t5/run.yaml` | Files in `generated/tutorial-t5/results/trace_net/`; open HTML after enabling analysis |
+| T10 | `rapn-mc --config generated/tutorial-t10/mc.yaml` | 120 rows for the complete grid; inspect summary and graphical-report variant |
+| T11 | Follow [campaign commands](tutorials/05-campaigns.md) | Two architectures; graphical variant has 80 runs each and a comparison report |
+| T2/T3 | Open both [browser labs](tutorials/09-interactive-mission.md); step/play/reset, change scenarios, download inputs | Recorded values change; controls, plots and downloads work on desktop and a narrow screen |
+| T6 | Run the [Pygame scene](tutorials/03-pygame-scene.md) on a real display | Pause, step, reset, panels, controls and exit work |
+| T13 | `python examples/sample_return/validate_example.py --output generated/sample-return` | Nominal: Delivered=1, energy=4; limited: Delivered=0, energy=2; inspect both scenes using [T13](tutorials/11-shared-model.md) |
+
+For feedback, record the tutorial, command/action, expected and actual output,
+source revision and relevant log. Recheck the affected path after a correction.
+
 ## Website and presentation
 
 - [ ] Build and serve the site; visit every top-level section and all tutorials listed in the roadmap.
@@ -38,6 +59,10 @@ checks separately.
 - [ ] Confirm the public repository and Pages URLs are correct, and unavailable companions are identified.
 
 ## Scope of this release
+
+- [ ] Review the [resource-admission differences](concepts.md#resource-admission-in-this-implementation)
+      and three strict expected failures. Describe this release by its tested
+      Core contract; do not claim general equivalence with the article.
 
 - [ ] Verify that all core tutorial commands work without private repositories.
 - [ ] Confirm that the experiment archive and live ROS 2/Gazebo bridge are marked

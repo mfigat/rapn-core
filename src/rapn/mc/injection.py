@@ -56,10 +56,13 @@ def set_path(root: Any, path: str, value: Any) -> None:
     """Set a value using a dotted path, e.g. transitions.Detect.duration.
 
     Works with nested objects, dictionaries, lists, and name-indexed collections.
+    The final dictionary key may be new; intermediate keys and object attributes
+    must exist. Empty path components raise ValueError; missing targets raise
+    KeyError and out-of-range list indices raise IndexError.
     """
     tokens = path.split(".")
-    if not tokens:
-        raise ValueError("Empty injection path.")
+    if any(not token.strip() for token in tokens):
+        raise ValueError("Injection path must contain nonempty dotted components.")
 
     obj = root
     for token in tokens[:-1]:
@@ -80,7 +83,6 @@ def inject_parameters(
         return
 
     for name, value in parameters.items():
-        target = targets.get(name)
-        if not target:
+        if name not in targets:
             continue
-        set_path(simulator, target, value)
+        set_path(simulator, targets[name], value)

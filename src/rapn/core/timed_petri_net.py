@@ -55,6 +55,14 @@ _TRANSITION_ID_GEN = count(1)  # Global counter for generating unique transition
 # Transition class represents a transition (as a structural element of a Timed Petri net)
 @dataclass
 class Transition:
+    """Model definition with named input/output arcs and optional resource rates.
+
+    ``duration`` and ``sigma`` are finite, nonnegative seconds; rates use model
+    resource units per second. Invalid timing or distribution raises ValueError.
+    Duration sampling uses Python's module-level random generator. See the model
+    format for guards, actions and the implementation's admission contract.
+    """
+
     name: str  # Name of the transition
 
     input_arcs: dict[
@@ -128,6 +136,7 @@ class Transition:
     # The __post_init__ method is called after the dataclass is initialized. It ensures that the guard is compiled and validated.
     def __post_init__(self):
         """Validate/‘precompile’ the guard once (syntax check + cache warm-up)."""
+        self._validate_timing()
         # if self.guard:
         # compile_guard(self.guard)  # raises GuardError on bad syntax
 
@@ -175,8 +184,18 @@ class Transition:
         if not (0.0 <= self.completion_probability <= 1.0):
             raise ValueError("completion_probability must be in [0.0, 1.0]")
 
+    def _validate_timing(self) -> None:
+        for name in ("duration", "sigma"):
+            value = getattr(self, name)
+            if not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+                raise ValueError(f"Transition '{self.name}': {name} must be finite and >= 0")
+        if self.distribution not in {UNIFORM, NORMAL}:
+            raise ValueError(f"Unsupported distribution: {self.distribution}")
+
     # Generates a duration of the transition based on the basic duration and the sigma value. It takes into account the selected distribution (uniform or normal).
     def sample_duration(self) -> float:
+        # Monte Carlo can replace timing parameters after construction.
+        self._validate_timing()
         if self.sigma == 0.0:
             return self.duration
         if self.distribution == UNIFORM:
@@ -193,6 +212,12 @@ class Transition:
 # ActiveTransition class represents an active transition in the Petri net. It contains information about the transition's state, including its name, start time, duration, remaining time, resource rates, and output arcs. It is an instance of a transition that is currently being executed in the Petri net simulator.
 @dataclass
 class ActiveTransition:
+    """Engine-owned execution record; times and remaining duration are seconds.
+
+    Inspect instances in ``sim.active_transitions``; do not construct or mutate
+    them to dispatch work. External completions use the simulator methods.
+    """
+
     id: int  # Unique identifier for the active transition (optional, can be used for tracking purposes)
     name: str  # Name of the active transition
     start_time: float  # Time when the transition started
@@ -250,6 +275,14 @@ class ActiveTransition:
 # while allowing for the simulation of time and resource consumption.
 @dataclass
 class RAPNSimulator(ExternalExecutionMixin):
+    """Mutable model execution with a finite positive ``delta_t`` in seconds.
+
+    ``marking`` maps places to numeric values; ``transitions`` maps names to
+    Transition definitions. Construct a new instance to reset execution. The
+    engine RNG seed controls selection/outcomes, not duration/action randomness.
+    Termination describes execution state, not scientific mission success.
+    """
+
     marking: dict[
         str, int
     ]  # Current marking of the Petri net (place -> number of tokens); This dictionary holds normal places and also resource places -- indicating the available resources in the modeled system (represented using Petri net).
@@ -325,7 +358,7 @@ class RAPNSimulator(ExternalExecutionMixin):
 
     # The __post_init__ method is called after the dataclass is initialized. It ensures that the marking is complete by calling ensure_complete_marking.
     def __post_init__(self):
-
+        self._validate_time_step()
         self.ensure_complete_marking()  # It extends PN with additional places and markings
         self.initial_marking = (
             self.marking.copy()
@@ -369,7 +402,23 @@ class RAPNSimulator(ExternalExecutionMixin):
         return self.allow_multiple_instances_of_same_transition
 
     # STEP METHOD:
+    def _validate_time_step(self) -> None:
+        if (
+            not isinstance(self.delta_t, (int, float))
+            or not math.isfinite(self.delta_t)
+            or self.delta_t <= 0
+        ):
+            raise ValueError("delta_t must be finite and > 0")
+
     def step(self):
+        """Mutate the simulator by one tick; return None.
+
+        Callers driving the loop must stop when ``terminated`` is true. Invalid
+        ``delta_t`` raises ValueError before this tick changes state. Prefer the
+        shared runner when a final trace sample and observer hooks are needed.
+        """
+        # Validate before changing state, including values injected by a study.
+        self._validate_time_step()
         self._step_fast()
         # if self.profiling_enabled:
         #     self._step_profiled()
@@ -1505,7 +1554,11 @@ class RAPNSimulator(ExternalExecutionMixin):
         record_blocked_transitions: bool | None = None,
         record_failed_transitions: bool | None = None,
     ) -> None:
-        """Configure trace detail without exposing the internal trace object."""
+        """Change recording options in place; None preserves an existing option.
+
+        ``step_log_interval`` counts iterations, not seconds, and must be >= 1.
+        Full replay needs interval 1 and execution markings. Returns None.
+        """
         if step_log_interval is not None:
             if step_log_interval < 1:
                 raise ValueError("step_log_interval must be >= 1")
@@ -1518,6 +1571,7 @@ class RAPNSimulator(ExternalExecutionMixin):
             self.record_failed_transitions = record_failed_transitions
 
     def save_trace_data(self, output_dir: str | Path, *, save_json: bool = False) -> None:
+        """Write trace CSVs and optional trace.json; existing files may be replaced."""
         self._trace.save_all(output_dir, save_json=save_json)
 
     # Save the simulation trace to a JSON file.
@@ -1530,6 +1584,7 @@ class RAPNSimulator(ExternalExecutionMixin):
 
     # Get the simulation trace as a dictionary.
     def get_trace_dict(self) -> dict[str, Any]:
+        """Return trace data for inspection; treat nested records as read-only."""
         return self._trace.to_dict()
 
 
@@ -1538,9 +1593,12 @@ PetriNetSimulator = RAPNSimulator
 
 
 def run_simulation(simulator: RAPNSimulator, max_steps: int = 1000):
-    """Run the simulator until termination or the step limit and return it."""
-    for _ in range(max_steps):
-        if simulator.terminated:
-            break
-        simulator.step()
+    """Run and return the simulator, preserving the legacy ``max_steps`` API.
+
+    Use the shared runner so sampled traces include the final state even when
+    execution stops at the step limit rather than model termination.
+    """
+    from rapn.simulation.runner import run_simulation as run
+
+    run(simulator, steps=max_steps)
     return simulator

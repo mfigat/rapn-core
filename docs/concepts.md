@@ -64,9 +64,43 @@ See [Transition outcomes](transition-outcomes.md) for the differences between
 unsuccessful activation, unsuccessful completion, and inhibition of an active
 transition, including a deterministic executable example and observed outputs.
 
+## Resource Reservation Semantics
+
+RAPN Core v0.2.0 retains the resource reservation mechanism used in the original
+experimental implementation associated with the
+[IEEE RA-L article, *Resource-Aware Petri Nets for Robotic Architecture Evaluation*](https://doi.org/10.1109/LRA.2026.3754631)
+(historical engine revision `cb72be01df1d3ed1be0496185b4e8b28f7207e77`).
+While the article defines reservations using signed resource-change rates and
+two-sided resource validity checks, the current implementation accumulates their absolute magnitudes and applies
+direction-dependent resource admission checks.
+
+This implementation provides a more conservative admission mechanism in certain
+cases, potentially restricting otherwise feasible concurrent executions involving
+resource production and consumption.
+
+The existing mechanism is retained to preserve compatibility with the historical
+experimental implementation. A
+[reproducibility check covering five representative historical executions](reproducibility.md#representative-historical-replay)
+confirmed exact agreement between the original engine and RAPN Core, with no
+resource integration errors observed in these cases. Wall-clock time was excluded
+from the comparison.
+
+Alternative reservation strategies and their implications for resource safety,
+execution feasibility, concurrency, and robustness under uncertainty remain
+subjects of future investigation.
+
+These checks do not establish complete semantic equivalence, universal
+resource-safety guarantees, or full reproduction of all 58,000 experiments.
+
 ## Resource admission in this implementation
 
 Core stores outstanding reservation **magnitudes**: `abs(rate) × remaining_time`.
+For resource `r`, the outstanding budget is
+`B[r] = sum(abs(rate[i,r]) * remaining_time[i])` over active executions. A candidate
+with duration `d` adds `abs(rate[r]) * d`. Consumption checks
+`marking[r] - B[r] - abs(rate[r]) * d` against the effective lower bound;
+production checks `marking[r] + B[r] + abs(rate[r]) * d` against the effective
+upper bound, with the implementation's floating-point tolerance.
 For a new constant-rate activity, consumption checks available energy above the
 effective lower bound; production checks headroom below the effective upper bound.
 Previously granted reservations in the same selection step also count. Reservation
@@ -86,3 +120,10 @@ Variable rates and action updates require separate analysis; an initial admissio
 check is not a proof of arbitrary future state safety. Regression tests in
 `tests/test_resource_semantics_review.py` record these implementation/formalism
 differences as strict expected failures. General equivalence is not established.
+
+Conservative reservation bookkeeping does not establish a general safety theorem.
+Timed checks are directional, limits can differ between transitions, and direct
+action updates or output arcs are not covered by a blanket resource invariant.
+Runtime resource checks can interrupt an execution and record `_resource_error`;
+a zero error count in selected runs is not proof of safety for arbitrary models.
+See [the reproduction scope](reproducibility.md#representative-historical-replay).

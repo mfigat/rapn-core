@@ -38,7 +38,9 @@ cp examples/headless/01_minimal/net.yaml generated/tutorial-t5/net.yaml
 
 These commands are silent on success. Your folder now contains `net.yaml`.
 Create `generated/tutorial-t5/run.yaml` in your text editor in the next step.
-Model paths inside a run configuration are relative to that configuration file.
+Model and output paths inside a run configuration are relative to that configuration
+file. Here, `output_dir: results` resolves to `generated/tutorial-t5/results`.
+A relative CLI `--output-dir` is instead resolved from the terminal directory.
 
 ## 2. Minimal configuration
 
@@ -50,7 +52,7 @@ simulation:
   steps: 100
 output:
   save_trace: true
-  output_dir: generated/tutorial-t5/results
+  output_dir: results
 analysis:
   save_html_analysis: false
 ```
@@ -101,7 +103,7 @@ trace:
 output:
   trace_mode: latest
   save_trace: true
-  output_dir: generated/tutorial-t5/results
+  output_dir: results
 
 analysis:
   save_html_analysis: false
@@ -181,7 +183,7 @@ trace:
 output:
   trace_mode: latest
   save_trace: true
-  output_dir: generated/tutorial-t5/results
+  output_dir: results
 ```
 
 `trace_mode` may be:

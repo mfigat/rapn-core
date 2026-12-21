@@ -90,6 +90,11 @@ transitions.<transition_name>.fire_probability
 transitions.<transition_name>.completion_probability
 ```
 
+Paths must contain nonempty dotted components. Missing intermediate keys or
+object attributes fail instead of being created. A final dictionary key may be
+new (for example a marking override); check spelling to avoid adding an unused
+variable. A parameter without a target remains result metadata only.
+
 ## Termination classification
 
 Success and failure conditions use comparisons over final marking values. For

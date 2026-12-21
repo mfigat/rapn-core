@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Reject empty Monte Carlo target components; document the public Python API and portable tutorial setup.
+- Run existing interactive-controller tests in documentation CI and verify the optional timed tutorial command.
+
+- Preserve the final sampled trace state through the public `run_simulation(..., max_steps=...)` API while keeping its return value and signature.
+- Reject nonfinite or invalid simulation steps, durations and timing variation before execution; valid model dynamics and resource-admission rules are unchanged.
+- Reuse the installation environment in tutorials, identify a short starting path and document the public Python API and random-seed boundaries.
+
 - Report terminated outcomes explicitly in Monte Carlo and campaign statistics, exports, and HTML; retain existing outcome classification. Regenerate reports to obtain the new fields.
 - Add a campaign HTML index linking scenario-level aggregates and detailed reports.
 - Add a shared sample-return model, deterministic adapter comparison, fixed-distance speed exercise, and charging admission tutorial.

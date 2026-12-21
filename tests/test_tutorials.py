@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import os
 import re
 import shutil
@@ -54,6 +55,21 @@ def test_first_execution_tutorial_verbatim(tmp_path):
     assert (tmp_path / "generated/my-first-model/MODEL.md").is_file()
 
 
+def test_teaching_timed_tutorial_verbatim(tmp_path):
+    shutil.copytree(ROOT / "examples", tmp_path / "examples")
+    command(snippet("tutorials/from-petri-nets-to-rapn.md", "teaching-timed"), tmp_path)
+    trace = json.loads((tmp_path / "generated/tutorial-t1/trace_04_timed/trace.json").read_text())
+    assert trace["step_log"][-1]["marking"]["x"] == 3
+    assert trace["step_log"][-1]["marking"]["idle"] == 1
+
+
+def test_python_api_tutorial_verbatim(tmp_path):
+    shutil.copytree(ROOT / "examples", tmp_path / "examples")
+    result = command("python - <<'PY'\n" + snippet("api.md", "api-run") + "\nPY", tmp_path)
+    assert "Ready=0, Done=1" in result.stdout
+    assert (tmp_path / "generated/api-run/step_log.csv").is_file()
+
+
 @pytest.mark.parametrize("name", ["minimal-model", "rover-model"])
 def test_model_tutorial_complete_yaml(name, tmp_path):
     model = tmp_path / "net.yaml"
@@ -68,16 +84,18 @@ def test_model_tutorial_complete_yaml(name, tmp_path):
 
 
 def test_headless_tutorial_complete_config(tmp_path):
-    (tmp_path / "net.yaml").write_text(snippet("tutorials/01-model-definition.md", "minimal-model"))
-    (tmp_path / "run.yaml").write_text(
+    exercise = tmp_path / "generated/tutorial-t5"
+    exercise.mkdir(parents=True)
+    shutil.copyfile(ROOT / "examples/headless/01_minimal/net.yaml", exercise / "net.yaml")
+    (exercise / "run.yaml").write_text(
         snippet("tutorials/02-headless-config.md", "headless-config")
     )
-    command("rapn --config run.yaml", tmp_path)
+    command("rapn --config generated/tutorial-t5/run.yaml", tmp_path)
     assert (tmp_path / "generated/tutorial-t5/results/trace_net/step_log.csv").is_file()
     assert not (tmp_path / "generated/tutorial-t5/results/trace_net/trace.json").exists()
-    command("rapn-doc net.yaml --output MODEL.md", tmp_path)
+    command("rapn-doc generated/tutorial-t5/net.yaml --output MODEL.md", tmp_path)
     content = (tmp_path / "MODEL.md").read_text()
-    assert "Execute" in content and "Ready" in content and "Done" in content
+    assert "Work" in content and "Ready" in content and "Done" in content
 
 
 def test_mc_tutorial_complete_config_and_model(tmp_path):
