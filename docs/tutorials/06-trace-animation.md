@@ -2,6 +2,8 @@
 
 **Build (Expert)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Record a rover execution once and render its task/resource history as a movie. Distinguish replay from a new simulation.
+
 ## Before you start
 
 Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core
@@ -39,9 +41,19 @@ rapn-animate --help
 
 ??? example "See the installation check"
 
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    usage: rapn-animate [-h] --trace TRACE --output OUTPUT [--watch WATCH]
+                        [--speed SPEED] [--fps FPS]
+                        model
+
+    Animate an existing full RAPN JSON trace without simulation.
+    ```
+
     `rapn-animate --help` prints usage and the `--trace`, `--output`, `--speed`
     and `--fps` options. Help alone does not verify Manim or system libraries.
-    the first render below does. If installation fails, follow the linked OS
+    The first render below does. If installation fails, follow the linked OS
     prerequisites before continuing.
 
 ## Record the mission once
@@ -57,6 +69,13 @@ rapn-animate "$model" --trace generated/mission/trace_mission/trace.json \
 ```
 
 ??? example "See the recording and movie result"
+
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    Trace data saved to: <checkout>/generated/mission/trace_mission
+    Created generated/mission/mission.mp4
+    ```
 
     The trace command saves `generated/mission/trace_mission/trace.json`.
     The renderer writes `generated/mission/mission.mp4` after its progress log.

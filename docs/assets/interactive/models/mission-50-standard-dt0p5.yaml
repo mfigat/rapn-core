@@ -9,6 +9,8 @@ marking:
   Delivered: 0
   Failed: 0
   energy: 50
+  target_samples: 1
+  energy_max: 50
 transitions:
 - name: Drive
   input_arcs:
@@ -25,6 +27,7 @@ transitions:
   completion_probability: 1.0
   completion_failure_output_arcs:
     Failed: 1
+  guard: Delivered < target_samples
 - name: Collect
   input_arcs:
     AtSample: 1

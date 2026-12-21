@@ -1,0 +1,6 @@
+delta_t: 0.02
+selection_policy: priority
+includes: [torque-pendulum.yaml]
+marking:
+  swing_gain: 0.5
+  balance_gain: 25.0

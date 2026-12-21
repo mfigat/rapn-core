@@ -2,6 +2,8 @@
 
 **Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Compare the sample-return rover’s speed, charger size and charging threshold under one trial protocol. Interpret scenario reports without confusing fast failure with fast delivery.
+
 ## Before you start
 
 Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core
@@ -77,6 +79,15 @@ rapn-campaign \
 
 ??? example "See the dry-run and small campaign results"
 
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    [Campaign] Summary
+    - premium_architecture: runs=8, success=1.000, output=<checkout>/generated/tutorial-t11/premium_architecture
+    - simple_architecture: runs=8, success=0.875, output=<checkout>/generated/tutorial-t11/simple_architecture
+    Campaign summary: <checkout>/generated/tutorial-t11/campaign_summary.csv
+    ```
+
     The dry-run lists `premium_architecture` and `simple_architecture` with
     resolved model paths. The actual run evaluates four parameter combinations
     per scenario with two repetitions each: **16 runs total**.
@@ -84,6 +95,51 @@ rapn-campaign \
     `campaign_summary.csv` for two scenario rows with `total_runs=8` each.
     Success/failure are modeled outcomes. Timeout would indicate an insufficient
     step budget. Scenario HTML reports are disabled in this small configuration.
+
+## Sample return with charger policies
+
+Now apply the same campaign mechanism to the rover from T2. Return puts the
+rover back at Ready and increments Delivered. The goal is five samples.
+Charging is available at base between trips. Generate a fresh project:
+
+```bash
+python examples/mission_lab/prepare.py --output generated/mission-lab-t11
+rapn-campaign --config generated/mission-lab-t11/campaign.yaml
+xdg-open generated/mission-lab-t11/campaign-results/index.html
+```
+
+Read `campaign.yaml`: four scenarios combine speeds 1/2 with charging rates 2/8.
+Each scenario tests charging thresholds 30/70, with 20 trials per threshold.
+That is **160 trials**, not a full research campaign. Travel time is 10/v with
+uniform half-width 2/v, travel power is 1+v² and collection takes 5 s at 1 unit/s.
+Action completion probability is 0.995. All units and coefficients are illustrative.
+
+??? example "See the charger campaign result"
+
+    Captured summary, with long checkout paths shortened:
+
+    ```text
+    [Campaign] Summary
+    - speed-1-charger-2: runs=40, success=0.450
+    - speed-1-charger-8: runs=40, success=0.450
+    - speed-2-charger-2: runs=40, success=0.500
+    - speed-2-charger-8: runs=40, success=0.500
+    Campaign summary: <checkout>/generated/mission-lab-t11/campaign-results/campaign_summary.csv
+    ```
+
+![Actual charger-campaign dashboard](../assets/tutorials/mission-chargers-report.png)
+
+Open a scenario's `report.html` from the dashboard. Group by `charge_threshold`
+and compare delivered samples, remaining energy and successful completion time.
+A low threshold can send the rover out without enough energy for the round trip.
+A stronger charger can reduce waiting time without changing mission success.
+Aggregate time includes failed/stalled trials, so filter for successful missions
+before interpreting it as delivery speed.
+
+Recharge repeats a one-second positive resource rate while energy is at/below
+the threshold. Its guard requires space for the full increment. This is a
+simple policy to compare, not an optimal or universally safe controller.
+See [T9](07-battery-resource-limits.md) for admission limitations.
 
 ## 2. Campaign YAML structure
 

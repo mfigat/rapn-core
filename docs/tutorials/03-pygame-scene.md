@@ -2,6 +2,8 @@
 
 **Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Connect RAPN markings to a scene and inspect the sample-return rover interactively. Optional physics and multi-robot exercises show the same state-to-rendering mechanism.
+
 ## Before you start
 
 Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core
@@ -263,6 +265,24 @@ controls:
 Available control actions in the current adapter are `set`, `toggle`,
 `increment`, `decrement`, `step`, and `reset`.
 
+## Follow the sample-return rover
+
+Before exploring the physics examples, open the rover from T2. It shares the
+mission sequence used throughout the tutorials and illustrates the task/resource
+modeling approach of the RA-L article. It is an educational example, not one of
+the published experimental scenarios.
+
+```bash
+python examples/mission_lab/prepare.py --output generated/mission-lab-t6
+rapn-pygame generated/mission-lab-t6/scene.yaml
+```
+
+Space starts/pauses, S steps, R resets, +/− changes playback speed and Q/Esc closes.
+At the deliberately slow default speed, inspect the current task, Delivered
+counter and energy between trips. The position is symbolic, not a physical map.
+
+![Actual repeated-mission Pygame recording](../assets/tutorials/sample-mission.gif)
+
 ## 4. Main tutorial example - mass-spring-damper
 
 The recommended example for learning how RAPN and Pygame fit together is:
@@ -278,9 +298,9 @@ rapn-pygame examples/pygame/02_mass_spring_damper/scene.yaml
     it. Reset before comparing another parameter choice. Close with Q/Esc.
     This is a graphical result, so no numerical success message is expected.
 
-![Actual mass-spring-damper scene after 80 steps](../assets/tutorials/pygame-mass-spring.png)
+![Actual animated mass-spring-damper renderer output](../assets/tutorials/mass-spring.gif)
 
-*Actual renderer output after 80 steps. The model updates velocity before position.*
+*Actual offscreen renderer frames over 16 simulated seconds, played at an illustrative speed. The model updates velocity before position.*
 
 The corresponding files are:
 
@@ -407,8 +427,10 @@ rapn-pygame \
 
     The window shows a cart, pendulum and supervisory state. Press Space to
     start, inspect `theta`, `energy` and the mode markings, then close with Q/Esc.
-    This more advanced example is an exploration, not a guarantee of balance
-    for arbitrary parameter changes.
+    The default run does **not** balance: it reaches `Failed=1` after
+    `time_used=35`. This is a retained negative example, not a successful controller.
+    Keys 1–5 select angle, angular velocity, cart position, cart velocity or energy.
+    Left/right selects a parameter, up/down changes it. S steps and R resets.
 
 ![Actual inverted-pendulum scene after 20 steps](../assets/tutorials/pygame-pendulum.png)
 
@@ -420,6 +442,91 @@ and state labels.
 
 It is a useful next step because it demonstrates a hybrid supervisory model
 without making the first Pygame tutorial unnecessarily complicated.
+
+## Find a working pendulum parameter pair
+
+The old cart supervisor above is preserved. The following **separate fixed-pivot,
+torque-controlled pendulum** provides a clear failed/successful comparison.
+It is not a parameter-only repair or physical validation of the cart model.
+Its equation is `omega' = g*sin(theta) - damping*omega + torque`, with semi-implicit
+Euler updates at 0.02 s and torque limited to ±25. An energy-based swing-up rule
+switches to PD balance near upright. All constants are illustrative.
+
+```bash
+rapn-pygame examples/pygame/03_inverted_single_pendulum_supervisor/scene-study.yaml
+```
+
+Default `swing_gain=0` fails to raise the pendulum. Space starts, S steps, R resets.
+Keys 1/2 select swing/balance gain, arrows select/change parameters, Q/Esc closes.
+For a reproducible comparison, close the GUI and execute the supplied grid:
+
+```bash
+rapn-mc --config examples/pygame/03_inverted_single_pendulum_supervisor/mc.yaml \
+  --output-dir generated/pendulum-study
+xdg-open generated/pendulum-study/report.html
+```
+
+??? example "See the pendulum parameter-study result"
+
+    Captured summary (wall time and checkout paths omitted):
+
+    ```text
+    [MC] Summary
+    Runs:             6
+    Success rate:     0.667
+    Failure rate:     0.333
+    Timeout rate:     0.000
+    Deadlock rate:    0.000
+    Mean final time:  19.290000
+    P95 final time:   40.020000
+    ```
+
+This is a deterministic six-point grid, one run per setting. Its 4/6 success
+fraction describes tested settings, not a reliability estimate. Zero swing gain
+fails at both balance gains. Gains 0.5/1.5 succeed at balance gains 12/25 for the
+specified initial state. Success requires `abs(theta)<=0.05` and `abs(omega)<=0.1`
+continuously for two model seconds before Finish can produce Done.
+
+The selected pair (0.5, 25) is saved in `tuned.yaml`, which includes the same
+model and overrides only two gains. Open it:
+
+```bash
+rapn-pygame examples/pygame/03_inverted_single_pendulum_supervisor/scene-tuned.yaml
+```
+
+![Actual tuned pendulum recording](../assets/tutorials/pendulum-tuned.gif)
+
+*Actual offscreen renderer frames, accelerated playback. This validates the
+specified numerical example, not arbitrary starting states or physical hardware.*
+
+## Multiple robots from one subnet definition
+
+The generator below instantiates the same robot motion rule five times inside
+**one RAPN model**, with distinct names, positions, speeds and headings:
+
+```bash
+python examples/pygame/05_bouncing_robots/prepare.py \
+  --count 5 --seed 42 --output generated/bouncing-robots
+rapn-pygame generated/bouncing-robots/scene.yaml
+```
+
+??? example "See the generated robot model"
+
+    ```text
+    Created 5 robot subnets in generated/bouncing-robots/net.yaml and scene.yaml (seed 42)
+    ```
+
+Space plays/pauses all robots, S advances the whole net one step, R resets,
++/− changes playback speed, and Q/Esc closes. Change `--count` (1–20) and generate
+into another directory to compare populations. Edit the initial `rN_x`, `rN_y`,
+`rN_vx` and `rN_vy` markings to choose individual positions and velocities.
+
+![Actual five-robot renderer recording](../assets/tutorials/robots.gif)
+
+The robots reflect at rectangular boundaries. They do not collide with each
+other. This is concurrent deterministic motion, not a demonstrated chaotic system
+or a reproduction of the paper's cooperating-rover experiments. All position
+updates happen in RAPN. Pygame only reads the markings.
 
 ## 6. Built-in keyboard controls
 

@@ -2,6 +2,8 @@
 
 **Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Write the rover’s building blocks in YAML: task flow, timing, guards, resources and failure handling. The small nets isolate mechanisms later combined in the sample-return mission.
+
 ## Before you start
 
 Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core
@@ -73,6 +75,14 @@ The initial marking has one token in `Ready`. `Execute` consumes it when the
 transition starts and produces one token in `Done` after its duration elapses.
 
 ??? example "See the result of the minimal run"
+
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    Step 10: time=1.00, enabled=[], active={}, marking={'Ready': 0, 'Done': 1, '_resource_error': 0}
+    Final marking: {'Ready': 0, 'Done': 1, '_resource_error': 0}
+    Trace data saved to: <checkout>/generated/tutorial-t4/results/trace_net
+    ```
 
     `Execute` consumes `Ready` and completes once. The final marking is
     `Ready=0, Done=1`. The terminal reports the trace directory
@@ -553,6 +563,14 @@ rapn generated/tutorial-t4/rover.yaml --steps 100 \
 
 ??? example "See the rover result"
 
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    Step 50: time=5.00, enabled=[], active={}, marking={'Idle': 0, 'Done': 1, 'Failed': 0, 'energy': 44.99999999999993, 'energy_max': 50.0, 'distance': 9.999999999999996, 'max_speed': 2.0, '_resource_error': 0}
+    Final marking: {'Idle': 0, 'Done': 1, 'Failed': 0, 'energy': 44.99999999999993, 'energy_max': 50.0, 'distance': 9.999999999999996, 'max_speed': 2.0, '_resource_error': 0}
+    Trace data saved to: <checkout>/generated/tutorial-t4/rover-results/trace_rover
+    ```
+
     With seed 42, `Done=1`, `Failed=0`, `energy=45` and `distance=10`.
     The trace is in `generated/tutorial-t4/rover-results/trace_rover/`.
     The completion probability is an input of 0.99. One successful run does not
@@ -577,6 +595,14 @@ rapn-draw generated/tutorial-t4/net.yaml --detail-level full
 ```
 
 ??? example "See the drawing result"
+
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    Generated files:
+      - generated/tutorial-t4/generated/net_initial.svg
+      - generated/tutorial-t4/generated/net_final.svg
+    ```
 
     The command writes `generated/tutorial-t4/generated/net_initial.svg` and
     `net_final.svg`. Open either in a browser. This minimal net has one

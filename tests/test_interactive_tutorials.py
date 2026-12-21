@@ -27,12 +27,12 @@ def test_all_recordings_reproduce_and_inputs_match(tmp_path):
     for name, digest in saved["hashes"].items():
         assert hashlib.sha256((ASSETS / name).read_bytes()).hexdigest() == digest
     for rows in saved["experiments"].values():
-        assert len(rows) == 50
-        assert len({r["run_id"] for r in rows}) == 50
+        assert len(rows) == 100
+        assert len({r["run_id"] for r in rows}) == 100
         assert all(r["resource_error"] == 0 and r["energy"] >= -1e-9 for r in rows)
 
 
-@pytest.mark.parametrize("capacity", [30, 40, 50])
+@pytest.mark.parametrize("capacity", [30, 40, 50, 100])
 @pytest.mark.parametrize(
     "profile,speed,rate,travel",
     [
@@ -108,12 +108,12 @@ def test_downloaded_bundle_runs_documented_commands(tmp_path):
         "Tutorial inputs: ready",
         "sufficient: time=25.0 s, Delivered=1, energy=5.0",
         "limited: time=15.0 s, Delivered=0, energy=5.0",
-        "battery-10: 0/50 successful missions",
-        "solar-10: 39/50 successful missions",
-        "rtg-10: 39/50 successful missions",
-        "battery-18: 39/50 successful missions",
-        "solar-18: 39/50 successful missions",
-        "rtg-18: 39/50 successful missions",
+        "battery-100: 0/100 successful missions",
+        "solar-100: 0/100 successful missions",
+        "rtg-100: 85/100 successful missions",
+        "battery-200: 0/100 successful missions",
+        "solar-200: 40/100 successful missions",
+        "rtg-200: 85/100 successful missions",
     ]:
         assert expected in result.stdout
 

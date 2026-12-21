@@ -2,6 +2,8 @@
 
 **Build (Expert)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Split the rover battery subsystem into Mobility, Charging and Control files without changing its execution. This prepares a larger mission for reuse.
+
 ## Before you start
 
 Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core

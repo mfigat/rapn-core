@@ -2,6 +2,8 @@
 
 **Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Turn manual rover parameter choices into repeatable grids or random samples. Define outcomes, read actual summaries and inspect partial delivery in the T2 mission.
+
 ## Before you start
 
 Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core
@@ -104,6 +106,23 @@ rapn-mc --config generated/tutorial-t10/mc.yaml
 
 ??? example "See the result"
 
+    Actual captured summary (progress redraws and wall-clock measurements omitted).
+    Paths are shown relative to your checkout:
+
+    ```text
+    [MC] Summary
+    Runs:             10
+    Success rate:     1.000
+    Failure rate:     0.000
+    Timeout rate:     0.000
+    Deadlock rate:    0.000
+    Mean final time:  5.000000
+    P95 final time:   5.000000
+    Output dir:       <checkout>/generated/tutorial-t10/results-minimal
+    Analysis CSV:     <checkout>/generated/tutorial-t10/results-minimal/parameter_effects.csv
+    HTML report:      <checkout>/generated/tutorial-t10/results-minimal/report.html
+    ```
+
     The runner completes 10 trials and saves `summary.csv`, `summary.json` and
     `stats.json` under `generated/tutorial-t10/results-minimal/`.
     Read the `status` column: each trial is `completed` or `failed`, because the
@@ -129,6 +148,11 @@ For a grid with 3 speed values and 2 reliability values, `runs: 10` means:
 
 ## 4. Grid sampling
 
+Open `generated/tutorial-t10/mc.yaml` from section 2. Add the following two
+**top-level** sections after `failure`, at the same indentation as `model`.
+If `sampling` or `parameters` already exists, replace it rather than adding a
+second copy. Keep the model, seed, output and outcome fields.
+
 ```yaml
 sampling:
   mode: grid
@@ -143,12 +167,46 @@ parameters:
     values: [0.8, 0.95, 1.0]
 ```
 
-RAPN evaluates the Cartesian product of the `values` lists.
+RAPN evaluates every pair in the Cartesian product: 3 speeds × 3 reliabilities
+× 10 repetitions = 90 executions. Run the edited file again:
+
+```bash
+rapn-mc --config generated/tutorial-t10/mc.yaml
+```
+
+The summary now starts with `Runs: 90`. Its exact success rate depends on the
+sampled action outcomes. Reusing `results-minimal` replaces that earlier report.
+Choose another `output_dir` in the YAML to preserve it.
+
+??? example "See the 90-trial grid summary"
+
+    Captured output (wall time omitted, output directory normalized to the tutorial):
+
+    ```text
+    [MC] Summary
+    Runs:             90
+    Success rate:     0.911
+    Failure rate:     0.089
+    Timeout rate:     0.000
+    Deadlock rate:    0.000
+    Mean final time:  5.000000
+    P95 final time:   5.000000
+    Output dir:       <checkout>/generated/tutorial-t10/results-minimal
+    Analysis CSV:     <checkout>/generated/tutorial-t10/results-minimal/parameter_effects.csv
+    HTML report:      <checkout>/generated/tutorial-t10/results-minimal/report.html
+    ```
 
 ## 5. Parameter targets
 
 The target tells RAPN where to inject the sampled value into a freshly built
-simulator.
+simulator. `marking.energy_max` changes a numeric place, while
+`transitions.Drive.duration` changes an action parameter. Together these targets
+define the design space to explore, not additional places or transitions.
+
+Changing a capacity variable alone does not necessarily change a resource limit
+already resolved when the model was loaded. Check the model's parameter binding.
+In this rover, `max_speed` controls the position update, not Drive's fixed duration.
+For a fixed-distance experiment, derive duration and power together as in T2/T11.
 
 Common examples:
 
@@ -168,7 +226,10 @@ transition parameters.
 
 ## 6. Random sampling
 
-Instead of a Cartesian grid:
+To sample a larger space without enumerating every grid point, replace the
+`sampling` and `parameters` sections of the same `mc.yaml` with the following.
+Keep its remaining fields. This selects 100 parameter sets, each repeated `runs`
+times (1,000 trials with the section-2 setting).
 
 ```yaml
 sampling:
@@ -196,14 +257,58 @@ Supported random specifications currently include:
 - `choice` with `choices`.
 - a fixed `value`.
 
-Use `seed` when reproducibility matters.
+`uniform` draws a real value over the stated interval. `int_uniform` draws an
+integer with both endpoints included. `normal` draws around `mean` with standard
+deviation `sigma` and applies any configured clipping bounds. `choice` randomly
+selects a listed item, with replacement across parameter sets. A fixed `value`
+does not vary.
+
+In grid mode, `values: [0.9, 0.95, 0.99]` visits all three choices. In random mode,
+`distribution: choice` with `choices` draws one item per sampled set. It may
+repeat some values and omit others. These are different experimental designs.
+
+Use `seed` for repeatability, then execute the edited file:
+
+```bash
+rapn-mc --config generated/tutorial-t10/mc.yaml
+```
+
+Expect `Runs: 1000` with the settings above. Section 13 supplies a complete
+replacement configuration when you want to return to a small grid.
+
+??? example "See the 1,000-trial random study summary"
+
+    Captured output (wall time omitted, output directory normalized to the tutorial):
+
+    ```text
+    [MC] Summary
+    Runs:             1000
+    Success rate:     0.942
+    Failure rate:     0.058
+    Timeout rate:     0.000
+    Deadlock rate:    0.000
+    Mean final time:  5.000000
+    P95 final time:   5.000000
+    Output dir:       <checkout>/generated/tutorial-t10/results-minimal
+    Analysis CSV:     <checkout>/generated/tutorial-t10/results-minimal/parameter_effects.csv
+    HTML report:      <checkout>/generated/tutorial-t10/results-minimal/report.html
+    ```
 
 ## 7. Success and failure criteria
+
+The next fragment illustrates a larger sample-return mission. It is not a patch
+for the small rover, which uses `Done`/`Failed`. All conditions listed inside
+one `places` mapping must hold together (logical AND): ten delivered samples
+**and** an energy reserve of at least ten units. Multiple failure conditions
+also mean AND, not “any of these failures”. Define a model-level failure flag
+when you need several alternative causes to trigger one outcome.
 
 ```yaml
 success:
   places:
     delivered_samples:
+      ge: 10
+    energy:
       ge: 10
 
 failure:
@@ -398,7 +503,30 @@ RESULTS
 
 ??? example "See the grid result"
 
-    The first summary line is `Total runs: 120`: three speeds, two reliabilities
+    Actual captured summary (progress redraws and wall-clock measurements omitted).
+    Paths are shown relative to your checkout:
+
+    ```text
+    [MC] Summary
+    Runs:             120
+    Success rate:     0.958
+    Failure rate:     0.042
+    Timeout rate:     0.000
+    Deadlock rate:    0.000
+    Mean final time:  5.000000
+    P95 final time:   5.000000
+    Output dir:       <checkout>/generated/tutorial-t10/results
+    Analysis CSV:     <checkout>/generated/tutorial-t10/results/parameter_effects.csv
+    HTML report:      <checkout>/generated/tutorial-t10/results/report.html
+    ```
+
+    ```text
+    Total runs: 120
+    completed: 115
+    failed: 5
+    ```
+
+    The final inspection prints `Total runs: 120`: three speeds, two reliabilities
     and 20 repetitions per combination. The status counts must sum to 120.
     `results/report.html` opens the report. `results/stats.json` includes
     per-configuration estimates. These paths are inside `generated/tutorial-t10/`.
@@ -413,10 +541,61 @@ and plots two deterministic configurations before introducing repeated runs.
 
 
 ```bash
-rapn-mc --config examples/monte_carlo/01_transition_duration/mc.yaml
-rapn-mc --config examples/monte_carlo/02_navigation_uncertainty/mc.yaml
-rapn-mc --config examples/monte_carlo/03_battery_charging/mc.yaml
+rapn-mc --config examples/monte_carlo/01_transition_duration/mc.yaml \
+  --output-dir generated/tutorial-t10/01_transition_duration
+rapn-mc --config examples/monte_carlo/02_navigation_uncertainty/mc.yaml \
+  --output-dir generated/tutorial-t10/02_navigation_uncertainty
+rapn-mc --config examples/monte_carlo/03_battery_charging/mc.yaml \
+  --output-dir generated/tutorial-t10/03_battery_charging
 ```
+
+??? example "See 01_transition_duration results"
+
+    ```text
+    [MC] Summary
+    Runs:             30
+    Success rate:     0.667
+    Failure rate:     0.000
+    Timeout rate:     0.333
+    Deadlock rate:    0.000
+    Mean final time:  8.333333
+    P95 final time:   10.000000
+    Output dir:       <checkout>/generated/tutorial-t10/01_transition_duration
+    Analysis CSV:     <checkout>/generated/tutorial-t10/01_transition_duration/parameter_effects.csv
+    HTML report:      <checkout>/generated/tutorial-t10/01_transition_duration/report.html
+    ```
+
+??? example "See 02_navigation_uncertainty results"
+
+    ```text
+    [MC] Summary
+    Runs:             45
+    Success rate:     1.000
+    Failure rate:     0.000
+    Timeout rate:     0.000
+    Deadlock rate:    0.000
+    Mean final time:  6.635556
+    P95 final time:   11.540000
+    Output dir:       <checkout>/generated/tutorial-t10/02_navigation_uncertainty
+    Analysis CSV:     <checkout>/generated/tutorial-t10/02_navigation_uncertainty/parameter_effects.csv
+    HTML report:      <checkout>/generated/tutorial-t10/02_navigation_uncertainty/report.html
+    ```
+
+??? example "See 03_battery_charging results"
+
+    ```text
+    [MC] Summary
+    Runs:             45
+    Success rate:     1.000
+    Failure rate:     0.000
+    Timeout rate:     0.000
+    Deadlock rate:    0.000
+    Mean final time:  18.644444
+    P95 final time:   29.200000
+    Output dir:       <checkout>/generated/tutorial-t10/03_battery_charging
+    Analysis CSV:     <checkout>/generated/tutorial-t10/03_battery_charging/parameter_effects.csv
+    HTML report:      <checkout>/generated/tutorial-t10/03_battery_charging/report.html
+    ```
 
 One-command demo:
 
@@ -494,6 +673,27 @@ block loading `summary.json`. The localhost server above enables the full table.
 Keep `report.html`, CSV/JSON files and `plots/` together when sharing the results.
 See [T11](05-campaigns.md#generate-a-campaign-dashboard-with-scenario-reports)
 for the campaign overview and links to individual scenario panels.
+
+## From the mission lab to an automatic study
+
+T2 lets you choose battery and travel settings by hand. Here you can enumerate
+those choices and retain all trial outcomes. Generate the same repeated
+Drive–Collect–Return teaching model, then run its energy grid:
+
+```bash
+python examples/mission_lab/prepare.py --output generated/mission-lab-t10
+rapn-mc --config generated/mission-lab-t10/mc.yaml
+xdg-open generated/mission-lab-t10/mc-results/report.html
+```
+
+The YAML varies initial energy 50/100 for a five-sample goal, with 20 repetitions
+per setting and independently sampled travel durations. It produces 40 rows.
+Inspect delivered samples as well as success: a rover can bring back some
+samples without reaching all five. Capacity remains 100.
+
+The [T11 charger campaign](05-campaigns.md#sample-return-with-charger-policies)
+adds speed, charger rate and the charging threshold. The [T13 workflow](11-shared-model.md)
+opens this same model in Pygame before studying it in batches.
 
 ## Typical outputs
 

@@ -40,7 +40,7 @@ any observed problem; these boxes are not filled by automated tests.
 | T11 | Follow [campaign commands](tutorials/05-campaigns.md) | Two architectures; graphical variant has 80 runs each and a comparison report |
 | T2/T3 | Open both [browser labs](tutorials/09-interactive-mission.md); step/play/reset, change scenarios, download inputs | Recorded values change; controls, plots and downloads work on desktop and a narrow screen |
 | T6 | Run the [Pygame scene](tutorials/03-pygame-scene.md) on a real display | Pause, step, reset, panels, controls and exit work |
-| T13 | `python examples/sample_return/validate_example.py --output generated/sample-return` | Nominal: Delivered=1, energy=4; limited: Delivered=0, energy=2; inspect both scenes using [T13](tutorials/11-shared-model.md) |
+| T13 | `python examples/mission_lab/prepare.py --output generated/mission-lab-t13` | Follow [T13](tutorials/11-shared-model.md): repeat delivery, inspect the slow scene and run the 40-trial energy study |
 
 For feedback, record the tutorial, command/action, expected and actual output,
 source revision and relevant log. Recheck the affected path after a correction.

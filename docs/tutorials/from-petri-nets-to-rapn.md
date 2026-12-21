@@ -2,6 +2,8 @@
 
 **Introduction (Beginner)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Read places, tokens and timed actions, then execute a small motion fragment. This is the notation used for the sample-return rover in T2.
+
 **Start here without installing anything.** By the end, you should be able to
 explain a place, a transition, a token, a timed action and an energy resource.
 Continue to the browser labs T2 and T3 before attempting terminal exercises.
@@ -65,6 +67,14 @@ rapn examples/teaching/04_timed.yaml --steps 60 --trace-detail full \
 ```
 
 ??? example "See the result"
+
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    Step 60: time=6.00, enabled=['MoveLeft'], active={}, marking={'idle': 1, 'x': 3.0, 'y': 1.0, 'energy': 8.0, '_resource_error': 0}
+    Final marking: {'idle': 1, 'x': 3.0, 'y': 1.0, 'energy': 8.0, '_resource_error': 0}
+    Trace data saved to: <checkout>/generated/tutorial-t1/trace_04_timed
+    ```
 
     The terminal lists time, enabled/active transitions and the current marking,
     then reports a trace directory under `generated/tutorial-t1/trace_04_timed/`.

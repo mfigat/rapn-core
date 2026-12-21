@@ -2,6 +2,8 @@
 
 **Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Extend the rover battery subsystem with speed-dependent consumption and tapered charging, then compare complete cycle records.
+
 ## Before you start
 
 Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core

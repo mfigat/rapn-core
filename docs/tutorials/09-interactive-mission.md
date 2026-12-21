@@ -2,6 +2,8 @@
 
 **Introduction (Beginner)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Connect the rover scene to its task graph and energy budget. Compare one delivery with repeated sample collection and explain why a mission stops.
+
 A lander delivers a rover to Mars. One known rock sample lies away from the base.
 The rover must drive to it, collect it and return. **How much battery energy is enough?**
 Start with the scene, then connect the mission to the RAPN net and its Energy place.
@@ -17,6 +19,24 @@ explanation without losing your selected model. Start with **Play**, or use
 **Next time step** to inspect one recorded state.
 
 <iframe src="../../assets/interactive/index.html?lesson=mission" title="Will your robot finish the mission?" style="width:100%;height:1000px;border:1px solid #8a9c9c;border-radius:12px" loading="lazy"></iframe>
+
+## Extend the mission to more samples
+
+Select a **100-unit battery**, then a goal of **5 or 10 samples**. Return now
+increments Delivered and restores Ready for another trip. Each travel leg draws
+a new duration from the uniform interval around its nominal duration (±2/v s).
+The outbound and return draws are independent, so this is travel-time uncertainty,
+not a physical map with matched distances. The displayed replay always uses seed 42.
+
+Watch how many complete deliveries fit the battery. The mission stops when its
+goal is reached or no next action is feasible. A partly completed trip does not
+count as a delivered sample. The timeline shows repeated actions and the graph
+shows the accumulated Delivered count. Step-size agreement from the simple
+aligned case below does not extend automatically to these random-duration runs.
+
+Instead of selecting parameters manually, [T10](04-monte-carlo.md#from-the-mission-lab-to-an-automatic-study)
+runs a parameter study and [T11](05-campaigns.md#sample-return-with-charger-policies)
+compares charger policies. Both use this same task sequence.
 
 ## What the first model means
 
@@ -227,7 +247,7 @@ rapn "$RAPN_SPEED_DIR/mission.yaml" --steps 2000   --output-dir "$RAPN_SPEED_DIR
 
 This section is for maintainers. **Return to the RAPN Core repository**, not the
 extracted bundle. In a new terminal, set `RAPN_ROOT` again as in step 1.
-The generator refreshes the 36 mission recordings, 300 architecture trials and ZIP.
+The generator refreshes the 144 mission recordings, 600 architecture trials and ZIP.
 It does not reproduce the paper experiments.
 
 ```bash
@@ -241,7 +261,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q tests/test_interactive_tuto
 ??? example "See expected output (progress and sampled failure messages omitted)"
 
     ```text
-    Tutorial data: 36 deterministic replays and 300 seeded MC runs generated
+    Tutorial data: 144 seeded mission replays and 600 MC runs generated
     ... passed ...
     ```
 

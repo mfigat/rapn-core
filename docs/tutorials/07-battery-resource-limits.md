@@ -2,6 +2,8 @@
 
 **Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Explain why charging may be refused and distinguish a policy threshold from a resource bound. Apply this distinction when interpreting the sample-return charger campaign.
+
 ## Before you start
 
 Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core
@@ -62,6 +64,49 @@ python examples/monte_carlo/03_battery_charging/check_limits.py --output generat
 The command checks all three boundaries and their explicitly shortened counterparts, then saves CSV traces, `summary.json`, and `charging-limits.png`. It refuses an existing output directory.
 
 ??? example "See the result"
+
+    Captured result:
+
+    ```text
+    [
+      {
+        "initial": 94,
+        "partial": false,
+        "accepted": true,
+        "final": 99.0
+      },
+      {
+        "initial": 94,
+        "partial": true,
+        "accepted": true,
+        "final": 99.0
+      },
+      {
+        "initial": 95,
+        "partial": false,
+        "accepted": true,
+        "final": 100.0
+      },
+      {
+        "initial": 95,
+        "partial": true,
+        "accepted": true,
+        "final": 100.0
+      },
+      {
+        "initial": 96,
+        "partial": false,
+        "accepted": false,
+        "final": 96
+      },
+      {
+        "initial": 96,
+        "partial": true,
+        "accepted": true,
+        "final": 100.0
+      }
+    ]
+    ```
 
     Open `generated/charging-limits/charging-limits.png` and `summary.json`.
     The full-duration cases end at 99, 100 and 96 for initial energies 94, 95

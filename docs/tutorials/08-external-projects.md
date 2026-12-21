@@ -2,6 +2,8 @@
 
 **Build (Expert)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Move a small rover task model and study outside the source checkout. Keep model inputs, seeds and reports together so the same method scales to the sample-return mission.
+
 This walkthrough reuses `examples/campaign/01_architecture_comparison/`.
 It takes a few minutes on a typical laptop and needs only the base package.
 Plots are optional. The example is a small architecture comparison, independent
@@ -134,6 +136,22 @@ PY
 
 ??? example "See the Monte Carlo result"
 
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    [MC] Summary
+    Runs:             20
+    Success rate:     1.000
+    Failure rate:     0.000
+    Timeout rate:     0.000
+    Deadlock rate:    0.000
+    Mean final time:  2.000000
+    P95 final time:   2.000000
+    Output dir:       <project>/generated/mc
+    Analysis CSV:     <project>/generated/mc/parameter_effects.csv
+    HTML report:      <project>/generated/mc/report.html
+    ```
+
     The printed status counts total 20. The configured seed fixes the trials.
     inspect `generated/mc/summary.csv` to see each outcome and its seed.
     The assertion block checks the run count and allowed outcome categories.
@@ -169,6 +187,30 @@ PY
 ```
 
 ??? example "See the campaign result"
+
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    [Campaign] Summary
+    - premium_architecture: <project>/net.yaml -> <project>/generated/campaign/premium_architecture
+    - simple_architecture: <project>/net.yaml -> <project>/generated/campaign/simple_architecture
+    ========================================================================
+    Campaign scenario: premium_architecture
+    Model: <project>/net.yaml
+    Output: <project>/generated/campaign/premium_architecture
+    ========================================================================
+    ========================================================================
+    Campaign scenario: simple_architecture
+    Model: <project>/net.yaml
+    Output: <project>/generated/campaign/simple_architecture
+    ========================================================================
+    [COMPLETION FAILED] time=2.50, transition=ExecuteMission, r=0.926, completion_prob=0.850
+
+    [Campaign] Summary
+    - premium_architecture: runs=20, success=1.000, output=<project>/generated/campaign/premium_architecture
+    - simple_architecture: runs=20, success=0.950, output=<project>/generated/campaign/simple_architecture
+    Campaign summary: <project>/generated/campaign/campaign_summary.csv
+    ```
 
     The printed table has two rows, `premium_architecture` and
     `simple_architecture`, each with `total_runs=20`. Rates and final times are

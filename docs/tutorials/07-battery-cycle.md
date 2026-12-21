@@ -2,6 +2,8 @@
 
 **Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Isolate the rover’s drive/recharge subsystem, measure one cycle and change a consumption parameter. The values are illustrative rather than identical to the T2 mission budget.
+
 ## Before you start
 
 Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core

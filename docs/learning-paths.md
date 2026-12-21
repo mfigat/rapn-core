@@ -36,7 +36,7 @@ This path suits students and researchers learning the mechanisms and their limit
 **T4 → T5 → T6 → T7 → T8 → T10 → T11 → T12 → T13 → T14**
 
 Use [T13](tutorials/11-shared-model.md) to connect one graph to headless execution,
-Pygame and Monte Carlo campaigns. Then [T14](tutorials/08-external-projects.md)
+Pygame and Monte Carlo. Then [T14](tutorials/08-external-projects.md)
 creates an independent project with your own inputs. Add
 [T15](tutorials/06-trace-animation.md) to replay a saved execution as a movie.
 This path suits researchers and industry practitioners preparing a reusable study.

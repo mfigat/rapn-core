@@ -1,0 +1,106 @@
+model: tuned.yaml
+window:
+  width: 1280
+  height: 820
+  fps: 60
+  title: 'Torque pendulum: validated gain pair'
+simulation:
+  auto_start: false
+  steps_per_second: 50
+  max_steps: 2100
+  stop_when_terminated: true
+layout:
+  right_panel_width: 470
+world:
+  background:
+  - 25
+  - 26
+  - 30
+  grid:
+    enabled: true
+    step: 50
+    color:
+    - 38
+    - 40
+    - 46
+panels:
+  show_marking: true
+  show_enabled: true
+  show_active: true
+  show_controls: true
+  show_timeline: true
+  show_chart: true
+hud:
+  places:
+  - theta
+  - omega
+  - u
+  - stable_time
+  - time_used
+  - Done
+  - Failed
+chart:
+  series:
+  - theta
+  - omega
+  - stable_time
+  max_points: 300
+  height: 230
+timeline:
+  transitions:
+  - Control
+  - Finish
+  - Timeout
+  max_points: 300
+  height: 170
+controls: []
+parameter_controls:
+  selected_default: swing_gain
+  previous_key: left
+  next_key: right
+  increase_key: up
+  decrease_key: down
+  select:
+  - key: '1'
+    place: swing_gain
+    label: swing gain
+    step: 0.5
+    min: 0
+    max: 3
+  - key: '2'
+    place: balance_gain
+    label: balance gain
+    step: 1
+    min: 0
+    max: 40
+objects:
+- id: pivot
+  type: circle
+  x: pivot_x
+  y: pivot_y
+  radius: 10
+  color: white
+  label: pivot
+- id: upright_reference
+  type: line
+  x1: pivot_x
+  y1: pivot_y
+  x2: pivot_x
+  y2: 140
+  color: gray
+  width: 2
+- id: link
+  type: line
+  x1: pivot_x
+  y1: pivot_y
+  x2: mass_x
+  y2: mass_y
+  color: yellow
+  width: 5
+- id: pendulum_mass
+  type: circle
+  x: mass_x
+  y: mass_y
+  radius: 18
+  color: orange
+  label: m

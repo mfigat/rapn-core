@@ -2,6 +2,8 @@
 
 **Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
+**What you will learn:** Execute rover task fragments without a window, control trace size and inspect state/action reports. Then apply the same commands to the repeated mission from T2.
+
 ## Before you start
 
 Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core
@@ -73,6 +75,18 @@ rapn --config generated/tutorial-t5/run.yaml
 ```
 
 ??? example "See the result"
+
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    Initial: time=0.00, enabled=['Work'], active={}, marking={'Ready': 2, 'Done': 0, 'energy': 10.0, '_resource_error': 0}
+    Step 1: time=1.00, enabled=[], active={'Work': [1.0]}, marking={'Ready': 1, 'Done': 0, 'energy': 8.0, '_resource_error': 0}
+    Step 2: time=2.00, enabled=['Work'], active={}, marking={'Ready': 1, 'Done': 1, 'energy': 6.0, '_resource_error': 0}
+    Step 3: time=3.00, enabled=[], active={'Work': [1.0]}, marking={'Ready': 0, 'Done': 1, 'energy': 4.0, '_resource_error': 0}
+    Step 4: time=4.00, enabled=[], active={}, marking={'Ready': 0, 'Done': 2, 'energy': 2.0, '_resource_error': 0}
+    Final marking: {'Ready': 0, 'Done': 2, 'energy': 2.0, '_resource_error': 0}
+    Trace data saved to: <checkout>/generated/tutorial-t5/results/trace_net
+    ```
 
     Work completes twice. The final marking is `Ready=0, Done=2, energy=2`.
     Each completed execution consumes 4 energy units. The trace is saved in
@@ -369,6 +383,21 @@ rapn-pygame examples/pygame/01_robot_scene/scene.yaml
 This scene uses its own rover model and bindings. It is not a GUI automatically
 inferred from the Work YAML. The [shared-model tutorial T13](11-shared-model.md)
 shows how to use one model across headless, Pygame and campaign workflows.
+
+## Use the same tracing workflow for the sample-return mission
+
+The Work net isolates resource consumption. To inspect the rover from T2 with
+repeated Drive, Collect and Return actions, generate a fresh copy and run it:
+
+```bash
+python examples/mission_lab/prepare.py --output generated/mission-lab-t5
+rapn --config generated/mission-lab-t5/run.yaml
+xdg-open generated/mission-lab-t5/single-run/trace_mission/combined.html
+```
+
+This produces the same CSV/HTML report types as the Work exercise. Look for
+Delivered increasing at Return completions. A 100-unit battery cannot meet the
+five-sample target. [T13](11-shared-model.md) shows the same model in Pygame and MC.
 
 ## 11. Validate long-run trace behavior
 

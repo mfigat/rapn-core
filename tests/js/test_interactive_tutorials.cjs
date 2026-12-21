@@ -32,7 +32,7 @@ async function mount(search = '', failFetch = false) {
   for (const match of html.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)) {
     const e = ids[match[1]] = new Element(); e.hidden = /\bhidden\b/.test(match[0]);
   }
-  for (const [id,value] of Object.entries({battery:'50',drain:'standard',speed:'1',delta:'0.5',capacity:'10',metric:'success',prediction:'Battery','records-design':'battery'})) ids[id].value=value;
+  for (const [id,value] of Object.entries({battery:'50',drain:'standard',speed:'1',delta:'0.5',capacity:'100','sample-goal':'1',metric:'success',prediction:'Battery','records-design':'battery'})) ids[id].value=value;
   const intervals = new Map(); let timerId = 0;
   const context = {URLSearchParams, location:{search}, console, document:{
     getElementById:id=>ids[id], createElement:()=>new Element(),
@@ -101,11 +101,11 @@ async function mount(search = '', failFetch = false) {
   ids.frame.value='200';ids.frame.oninput();
   assert.equal(ids.time.textContent,'10.00 s');assert.equal(ids.energy.textContent,'20.0');
   assert.equal(ids.samples.textContent,'0 / 1');
-  assert.match(ids['action-chart'].innerHTML,/15 s/);
+  assert.match(ids['action-chart'].innerHTML,/15.0 s/);
   assert.equal(ids['model-link'].href,'models/mission-50-quadratic-v2-dt0p05.yaml');
   ids.speed.value='0.5';ids.speed.onchange();
   assert.equal(ids['model-link'].href,'models/mission-50-quadratic-v0p5-dt0p05.yaml');
-  assert.match(ids['action-chart'].innerHTML,/45 s/);
+  assert.match(ids['action-chart'].innerHTML,/45.0 s/);
   ids.play.onclick();assert.equal(intervals.size,1);
   ids['explain-tab'].onclick();assert.equal(intervals.size,0);
   assert.equal(ids.execution.hidden,true);assert.equal(ids.coach.hidden,true);
@@ -113,17 +113,31 @@ async function mount(search = '', failFetch = false) {
   for(const [name,x,y] of [['Drive',249,103.775],['Collect',450,118],['Return',651,103.775]]) {
     assert.ok(ids.network.innerHTML.includes(`data-resource-edge="${name}" d="M450 216L${x} ${y}"`));
   }
+  ids.battery.value='100';ids.battery.onchange();ids.drain.value='standard';ids.drain.onchange();
+  ids.delta.value='0.5';ids.delta.onchange();ids['sample-goal'].value='5';ids['sample-goal'].onchange();
+  const multi=data.replays['mission-100-standard-n5-dt0p5'];
+  ids.frame.value=String(multi.frames.length-1);ids.frame.oninput();
+  assert.equal(ids.samples.textContent,`${multi.frames.at(-1).marking.Delivered} / 5`);
+  assert.ok(multi.frames.at(-1).marking.Delivered>=2);
+  assert.match(ids['energy-chart'].innerHTML,/>100</);
   assert.equal(ids['return-link'].href,'../../tutorials/09-interactive-mission/');
   const c=(await mount('?lesson=architectures')).ids;
-  assert.equal(c.architectures.hidden,false);assert.equal(c.coach.hidden,true);
-  c.all.onclick();assert.equal(c.cards.children.length,3);assert.equal(c.records.children.length,50);
-  assert.equal(c.cards.children[0].children[1].textContent,'0%');
-  assert.equal(c.cards.children[1].children[1].textContent,'78%');
-  c.metric.value='time';c.metric.onchange();assert.equal(c.cards.children[0].children[1].textContent,'N/A');
-  c.capacity.value='18';c.capacity.onchange();assert.equal(c.cards.children[0].children[1].textContent,'8.0 s');
-  assert.equal(c.cards.children[1].children[1].textContent,'10.0 s');
-  c.restart.onclick();assert.equal(c.records.children.length,1);
-  c.reveal.onclick();assert.equal(c.records.children.length,11);
+  assert.equal(c.architectures.hidden,false);assert.equal(c.coach.hidden,false);
+  assert.equal(c.records.children.length,20);
+  c.all.onclick();assert.equal(c.cards.children.length,3);assert.equal(c.records.children.length,100);
+  for (const [i,name] of ['battery','solar','rtg'].entries()) {
+    const rows=data.experiments[`${name}-100`];
+    const success=rows.filter(r=>r.status==='completed').length;
+    assert.equal(c.cards.children[i].children[1].textContent,success+'%');
+  }
+  c.metric.value='delivered';c.metric.onchange();
+  const expected=data.experiments['battery-100'].reduce((sum,r)=>sum+r.delivered,0)/100;
+  assert.equal(c.cards.children[0].children[1].textContent,expected.toFixed(2)+' / 10');
+  c.capacity.value='200';c.capacity.onchange();
+  c.restart.onclick();assert.equal(c.records.children.length,20);
+  c.reveal.onclick();assert.equal(c.records.children.length,30);
+  c['coach-next'].onclick();assert.match(c['step-count'].textContent,/2 OF 7/);
+  c['coach-back'].onclick();
   for(let i=0;i<7;i++)c.next.onclick();assert.match(c['step-count'].textContent,/1 OF 7/);
   const failed=(await mount('',true)).ids;
   assert.equal(failed.error.hidden,false);assert.match(failed.error.textContent,/could not be loaded/);

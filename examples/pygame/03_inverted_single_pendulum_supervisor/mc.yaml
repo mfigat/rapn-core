@@ -1,0 +1,33 @@
+model: torque-pendulum.yaml
+runs: 1
+steps: 2100
+seed: 42
+workers: 1
+output_dir: generated/pendulum-study
+sampling:
+  mode: grid
+parameters:
+- name: swing_gain
+  target: marking.swing_gain
+  values:
+  - 0
+  - 0.5
+  - 1.5
+- name: balance_gain
+  target: marking.balance_gain
+  values:
+  - 12
+  - 25
+success:
+  places:
+    Done:
+      ge: 1
+failure:
+  places:
+    Failed:
+      ge: 1
+save_final_marking: true
+report:
+  html: true
+  analysis: true
+  plots: true
