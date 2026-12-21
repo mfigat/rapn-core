@@ -1,6 +1,6 @@
 # T6. Connect a Pygame scene
 
-**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
 ## Before you start
 
@@ -17,8 +17,8 @@ python -c "import rapn; print('RAPN environment: ready')"
 
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
-YAML are file contents, not terminal commands. Run command blocks in order;
-reusing a result directory may replace its files. Choose a new output directory
+YAML are file contents, not terminal commands. Run command blocks in order.
+Reusing a result directory may replace its files. Choose a new output directory
 to preserve an earlier run.
 
 The Pygame client is a **graphical interpreter of RAPN state**: the RAPN model
@@ -77,13 +77,13 @@ rapn-pygame examples/pygame/01_robot_scene/scene.yaml
     Press **Space** to start/pause, **S** for one simulation step and the arrow
     keys to move the target. Observe `poseX` and `poseY` changing in the marking
     and chart. Press **R** to reset and **Q** or **Esc** to close the window.
-    The terminal remains occupied until you close it; close one scene before
+    The terminal remains occupied until you close it. Close one scene before
     launching the next. A desktop display is required.
 
 ![Actual Pygame robot scene after 20 simulation steps](../assets/tutorials/pygame-robot.png)
 
 *Rendered by the actual Pygame client after 20 steps with the supplied scene.
-The screenshot uses an offscreen display; normal window borders vary by OS.*
+The screenshot uses an offscreen display. Normal window borders vary by OS.*
 
 ### RAPN state used by the scene
 
@@ -274,7 +274,7 @@ rapn-pygame examples/pygame/02_mass_spring_damper/scene.yaml
 ??? example "See the mass-spring-damper result"
 
     Press Space. The mass oscillates and the `x`/`v` chart shows damped motion.
-    Select a parameter with 1-4 or the left/right arrows; use up/down to change
+    Select a parameter with 1-4 or the left/right arrows. Use up/down to change
     it. Reset before comparing another parameter choice. Close with Q/Esc.
     This is a graphical result, so no numerical success message is expected.
 
@@ -322,7 +322,7 @@ A second transition detects when the motion has settled:
 ```
 
 The key point is the same as in the robot example: **Pygame visualizes the RAPN
-state; it does not implement the dynamics.**
+state. It does not implement the dynamics.**
 
 ### Map the RAPN state to the scene
 
@@ -483,8 +483,8 @@ The test run should finish with a passed-test summary. It validates offscreen re
 
 For teaching and documentation, use the examples in this order:
 
-1. `examples/pygame/01_robot_scene` - direct state-to-object mapping;
-2. `examples/pygame/02_mass_spring_damper` - main tutorial for continuous state and interactive parameters;
+1. `examples/pygame/01_robot_scene` - direct state-to-object mapping.
+2. `examples/pygame/02_mass_spring_damper` - main tutorial for continuous state and interactive parameters.
 3. `examples/pygame/03_inverted_single_pendulum_supervisor` - hybrid supervisory example.
 
 The double-pendulum example remains available in the repository for further
@@ -497,4 +497,4 @@ depicts the network and recorded state. It does not replay or synchronize Pygame
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T5. Run a headless model](02-headless-config.md) | [Next: T7. Drive and recharge](07-battery-cycle.md)
+[All tutorials](00-roadmap.md) - [Previous: T5. Run a headless model](02-headless-config.md) - [Next: T7. Drive and recharge](07-battery-cycle.md)

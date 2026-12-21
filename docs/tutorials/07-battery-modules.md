@@ -1,6 +1,6 @@
 # T12. Build a modular model
 
-**Build (Expert)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Build (Expert)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
 ## Before you start
 
@@ -24,8 +24,8 @@ python -m pip install -e '.[viz]'
 
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
-YAML are file contents, not terminal commands. Run command blocks in order;
-reusing a result directory may replace its files. Choose a new output directory
+YAML are file contents, not terminal commands. Run command blocks in order.
+Reusing a result directory may replace its files. Choose a new output directory
 to preserve an earlier run.
 
 | Tutorial | What you will learn |
@@ -37,7 +37,7 @@ to preserve an earlier run.
 The robot system is described by **one RAPN net**. In this part you will
 decompose that net into three smaller RAPN subnets, called modules: Mobility,
 Charging and Control. Each module groups a specific responsibility and has its
-own file; together, the modules define the same system-wide net as in T8.
+own file. Together, the modules define the same system-wide net as in T8.
 
 Keep the
 [T7. Drive and recharge](07-battery-cycle.md#3-run-the-example) active and the
@@ -50,7 +50,7 @@ We will reorganize its four transitions without changing their equations.
 
 The outer frame represents the single RAPN net describing the robot system.
 The three inner boxes represent its subnets. The two-way arrows indicate that
-these subnets read and update the shared marking; they are explanatory links,
+these subnets read and update the shared marking. They are explanatory links,
 rather than Petri-net arcs. The modules share the `idle` place and the resource
 variables declared in `net.yaml`. Loading that file combines their definitions
 into one net, executed by one simulator.
@@ -62,7 +62,7 @@ into one net, executed by one simulator.
 | `charging.yaml` | Replenish energy using the tapered rate | `recharge` |
 | `control.yaml` | Switch mode and report completion | `begin_charging`, `charge_complete` |
 
-Mobility reads `charging` and reduces `battery`; Charging reads `charging` and
+Mobility reads `charging` and reduces `battery`. Charging reads `charging` and
 increases `battery`. Control observes `battery`, changes `charging`, and sets
 `fully_recharged`. It also clears the reported speed and rates at mode changes.
 Every transition acquires and returns the shared `idle` token, so driving and
@@ -107,7 +107,7 @@ modular/
 ```
 
 Use the supplied values from T8 for this exercise. If you tried speed 1.5,
-keep that variant separately; the reference comparison uses speed 1 followed by 2.
+keep that variant separately. The reference comparison uses speed 1 followed by 2.
 
 ## 3. Assemble the system: `net.yaml`
 
@@ -219,7 +219,7 @@ nano "$RAPN_ROOT/generated/battery-models/modular/charging.yaml"
 
 Start with `transitions:`. Copy only the `recharge` entry. It computes the rate
 from the current battery level and then applies that rate during the update.
-Do not put the mode-switching transitions in this file; they belong to Control.
+Do not put the mode-switching transitions in this file. They belong to Control.
 
 Your file should match the complete block below. You may paste it directly.
 Use spaces rather than tabs. In Nano, save with **Ctrl+O**, **Enter**, then
@@ -256,7 +256,7 @@ nano "$RAPN_ROOT/generated/battery-models/modular/control.yaml"
 ```
 
 Start with `transitions:`. Copy `begin_charging` and `charge_complete`, in that
-order. The first enables charging and clears driving indicators; the second
+order. The first enables charging and clears driving indicators. The second
 ends charging and raises the completion flag. Control owns these mode changes,
 while Mobility and Charging implement the actions within each mode.
 
@@ -371,7 +371,7 @@ done
 
 No output means the CSV files match exactly. If differences are printed, check
 the copied parameters and equations. Grouping transitions by module changes their
-order in the assembled list; for this model the guards and shared token keep
+order in the assembled list. For this model the guards and shared token keep
 the recorded behaviour identical, as checked for all four configurations. Do not
 assume arbitrary regrouping preserves behaviour in models with competing enabled
 transitions: always rerun an equivalence check.
@@ -382,7 +382,7 @@ validation. Continue with [Monte Carlo](04-monte-carlo.md) for larger experiment
 
 ## Regenerate the explanatory diagrams
 
-The system diagram describes the module structure; it is not a Petri-net graph.
+The system diagram describes the module structure. It is not a Petri-net graph.
 Regenerate it and the T8 rate-function plot with:
 
 ```bash
@@ -398,4 +398,4 @@ them, copy `battery-system.svg` and `battery-rate-functions.png` to
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T11. Compare architecture campaigns](05-campaigns.md) | [Next: T13. One model, three workflows](11-shared-model.md)
+[All tutorials](00-roadmap.md) - [Previous: T11. Compare architecture campaigns](05-campaigns.md) - [Next: T13. One model, three workflows](11-shared-model.md)

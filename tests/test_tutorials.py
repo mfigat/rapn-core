@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import csv
 import json
 import os
@@ -85,13 +86,24 @@ def test_model_tutorial_complete_yaml(name, tmp_path):
 
 def test_headless_tutorial_complete_config(tmp_path):
     exercise = tmp_path / "generated/tutorial-t5"
-    exercise.mkdir(parents=True)
-    shutil.copyfile(ROOT / "examples/headless/01_minimal/net.yaml", exercise / "net.yaml")
+    shutil.copytree(ROOT / "examples/headless", tmp_path / "examples/headless")
+    command(snippet("tutorials/02-headless-config.md", "headless-setup"), tmp_path)
     (exercise / "run.yaml").write_text(
         snippet("tutorials/02-headless-config.md", "headless-config")
     )
     command("rapn --config generated/tutorial-t5/run.yaml", tmp_path)
-    assert (tmp_path / "generated/tutorial-t5/results/trace_net/step_log.csv").is_file()
+    output = exercise / "results/trace_net"
+    with (output / "step_log.csv").open() as stream:
+        steps = list(csv.DictReader(stream))
+    final = ast.literal_eval(steps[-1]["marking"])
+    assert final["Ready"] == 0 and final["Done"] == 2 and final["energy"] == 2
+    assert {ast.literal_eval(row["marking"])["energy"] for row in steps} >= {10, 8, 6, 4, 2}
+    with (output / "transition_execution_log.csv").open() as stream:
+        executions = [row for row in csv.DictReader(stream) if row["name"] == "Work"]
+    assert [(float(row["start_time"]), float(row["end_time"])) for row in executions] == [
+        (0, 2),
+        (2, 4),
+    ]
     assert not (tmp_path / "generated/tutorial-t5/results/trace_net/trace.json").exists()
     command("rapn-doc generated/tutorial-t5/net.yaml --output MODEL.md", tmp_path)
     content = (tmp_path / "MODEL.md").read_text()

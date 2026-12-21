@@ -1,6 +1,6 @@
 # T13. One model, three workflows
 
-**Build (Expert)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Build (Expert)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
 ## Before you start
 
@@ -17,8 +17,8 @@ python -c "import rapn; print('RAPN environment: ready')"
 
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
-YAML are file contents, not terminal commands. Run command blocks in order;
-reusing a result directory may replace its files. Choose a new output directory
+YAML are file contents, not terminal commands. Run command blocks in order.
+Reusing a result directory may replace its files. Choose a new output directory
 to preserve an earlier run.
 
 The sample-return project maintains its graph in `examples/sample_return/net.yaml`.
@@ -28,7 +28,7 @@ Headless execution, Pygame, and a campaign all use those generated inputs.
 ## 1. Generate and validate the shared inputs
 
 Run in the activated terminal from the checkout root. The output directory must
-not exist; choose a different name if you already ran this exercise.
+not exist. Choose a different name if you already ran this exercise.
 
 ```bash
 python examples/sample_return/validate_example.py --output generated/sample-return
@@ -51,7 +51,7 @@ rapn --config generated/sample-return/run-nominal.yaml
 ??? example "See the single execution"
 
     The final marking contains `Delivered=1` and `energy=4` at time 8.
-    The command reports its trace directory. Inspect the CSV files there; the
+    The command reports its trace directory. Inspect the CSV files there. The
     separately generated `trace-nominal.json` is the validation script's state list.
 
 ## 3. Inspect the limited model in Pygame
@@ -94,7 +94,7 @@ rapn-campaign --config generated/sample-return/campaign.yaml
 Validation compares 17 nominal and 11 limited states between the headless simulator
 and Pygame adapter, including time zero. With initial energy 18, delivery occurs at
 time 8 with 4 remaining. With initial energy 10, collection finishes at time 5 with
-2 remaining, insufficient for the return cost of 6. The scene is symbolic; its
+2 remaining, insufficient for the return cost of 6. The scene is symbolic. Its
 screen coordinates do not define additional physical dynamics.
 
 The default campaign performs 120 trials: three travel profiles, two initial
@@ -108,9 +108,9 @@ Use a new destination when generating inputs again.
 | Interactive architecture lab | Prerecorded teaching data for battery/solar/rtg | 300 |
 | Shared sample-return quick campaign | Runnable introduction with A/B/C profiles | 120 |
 | Full SoftwareX configuration | Separate reproducibility experiment | 6,000 |
-| RA-L companion S1-S15 | Research protocols; full execution requires separate verification | 58,000 planned |
+| RA-L companion S1-S15 | Research protocols. Full execution requires separate verification | 58,000 planned |
 
-Browser tutorials replay saved engine data; they do not execute the RAPN engine in
+Browser tutorials replay saved engine data. They do not execute the RAPN engine in
 JavaScript. A quick demonstration does not establish reproduction of the larger
 experiments.
 
@@ -124,4 +124,4 @@ Continue with [report inspection](05-campaigns.md) and
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T12. Build a modular model](07-battery-modules.md) | [Next: T14. Your own model and study](08-external-projects.md)
+[All tutorials](00-roadmap.md) - [Previous: T12. Build a modular model](07-battery-modules.md) - [Next: T14. Your own model and study](08-external-projects.md)

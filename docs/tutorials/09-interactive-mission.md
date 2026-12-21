@@ -1,6 +1,6 @@
 # T2. Rover mission and energy
 
-**Introduction (Beginner)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Introduction (Beginner)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
 A lander delivers a rover to Mars. One known rock sample lies away from the base.
 The rover must drive to it, collect it and return. **How much battery energy is enough?**
@@ -27,8 +27,8 @@ explanation without losing your selected model. Start with **Play**, or use
 | Return to the lander | T_return = 10 s | 2 units/s | 20 units |
 
 A full mission needs **45 energy units**. With 50 units, delivery finishes at 25 s
-with 5 units left. With 30 units, collection ends at 15 s with 5 units left;
-the 20-unit Return action cannot start. A blocked return is an expected model outcome.
+with 5 units left. With 30 units, collection ends at 15 s with 5 units left.
+The 20-unit Return action cannot start. A blocked return is an expected model outcome.
 
 `Ready`, `AtSample`, `Collected` and `Delivered` are mission states. The robot's
 activities are driving outward, collecting and driving back. During an activity,
@@ -53,15 +53,15 @@ expression `-(idle_power + drag_factor * v**2)` from the declared constants.
 | 2 m/s | 5 units/s | 5 s | 55 units |
 
 With 50 units, only the middle speed finishes in this illustrative model.
-At fixed speed the energy curve is still linear within each action; it is **power
+At fixed speed the energy curve is still linear within each action. It is **power
 versus speed**, not energy versus time, that is quadratic. The constant-drain
 baseline fixes both power (2 units/s) and driving time (10 s).
 
 The first tutorial uses fixed durations. With **stochastic durations**, each action's
 time is sampled from a distribution and can differ between executions, for example
 because terrain conditions vary. The [architecture lab](10-interactive-architectures.md)
-introduces stochastic success/failure, using separate shorter-duration models;
-it does not yet sample durations.
+introduces stochastic success/failure, using separate shorter-duration models.
+It does not yet sample durations.
 
 The browser replays RAPN recordings. The scene is a symbolic illustration of action
 progress, not a second simulator. Values use illustrative model units, not calibrated
@@ -77,7 +77,7 @@ folder, so repeating the walkthrough does not overwrite previous results.
 ### 1. Activate RAPN from its repository
 
 Open the terminal in your RAPN Core checkout, next to `pyproject.toml`.
-Reuse the `.venv` from [installation](../installation.md); `.venv-docs` alone
+Reuse the `.venv` from [installation](../installation.md). `.venv-docs` alone
 does not contain RAPN.
 `unset` clears inherited Python paths in this terminal, so a previously sourced
 ROS environment does not leak packages into the tutorial environment. It does not
@@ -156,7 +156,7 @@ rapn models/mission-30-standard-dt0p5.yaml --steps 2000 \
 
 ??? example "See expected terminal output (excerpt)"
 
-    Excerpt of the actual output (intermediate steps omitted; your temporary path differs):
+    Excerpt of the actual output (intermediate steps omitted. Your temporary path differs):
 
     ```text
     Step 50: time=25.00, enabled=[], active={}, marking={'Ready': 0, 'AtSample': 0, 'Collected': 0, 'Delivered': 1, 'Failed': 0, 'energy': 5.0, '_resource_error': 0}
@@ -205,7 +205,7 @@ exactly which YAML produced the selected recording.
 ## Generate a model with your own speed
 
 Return to the source repository with the environment from step 1 still active.
-This command keeps duration and consumption consistent; changing only `v` inside
+This command keeps duration and consumption consistent. Changing only `v` inside
 an existing YAML would leave its literal durations unchanged.
 
 <!-- test: mission-speed-model -->
@@ -256,4 +256,4 @@ The input hashes and seeds remain in the downloadable data for reproducibility.
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T1. From Petri nets to RAPN](from-petri-nets-to-rapn.md) | [Next: T3. Compare architectures](10-interactive-architectures.md)
+[All tutorials](00-roadmap.md) - [Previous: T1. From Petri nets to RAPN](from-petri-nets-to-rapn.md) - [Next: T3. Compare architectures](10-interactive-architectures.md)

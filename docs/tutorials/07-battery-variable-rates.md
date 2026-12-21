@@ -1,6 +1,6 @@
 # T8. Variable energy rates
 
-**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
 ## Before you start
 
@@ -24,8 +24,8 @@ python -m pip install -e '.[viz]'
 
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
-YAML are file contents, not terminal commands. Run command blocks in order;
-reusing a result directory may replace its files. Choose a new output directory
+YAML are file contents, not terminal commands. Run command blocks in order.
+Reusing a result directory may replace its files. Choose a new output directory
 to preserve an earlier run.
 
 | Tutorial | What you will learn |
@@ -43,7 +43,7 @@ constant, so the battery plot consisted of straight segments.
 
 We will now build a separate model in which **rates are calculated from the
 current state at every simulation step**. This extension starts from the original
-`net.yaml`; it does not carry over the consumption value 2.5 from `net_custom.yaml`.
+`net.yaml`. It does not carry over the consumption value 2.5 from `net_custom.yaml`.
 Your previous files and results remain available for comparison.
 
 ## What stays the same, and what changes?
@@ -81,7 +81,7 @@ consumption increase with the square of speed. With the supplied values:
 Three parameters define the speed profile: `speed_initial: 1.0`,
 `speed_after_switch: 2.0` and `speed_switch_time: 4.0`. A new variable,
 `drive_elapsed`, accumulates time spent driving. Before it reaches 4, the model
-selects the initial speed; afterwards it selects the later speed. Consequently,
+selects the initial speed. Afterwards it selects the later speed. Consequently,
 the energy curve becomes steeper during the same run. The speed change takes
 effect on a simulation update, rather than at an independently resolved event.
 
@@ -113,21 +113,21 @@ capacity 100 and `minimum_charge_fraction: 0.2`, we get:
 
 The charging curve should therefore flatten as the battery fills. Above energy
 80, the rate stays at 2. This positive minimum lets the model reach full charge
-in finite time; the final `min(...)` prevents an update from exceeding capacity.
+in finite time. The final `min(...)` prevents an update from exceeding capacity.
 `charge_rate` records the calculated rate and is cleared when charging completes.
 
 These functions illustrate how to express state-dependent behaviour in RAPN.
 They are not calibrated motor or electrochemical models. All quantities use
-abstract model units; acceleration, battery chemistry and charging losses are
+abstract model units. Acceleration, battery chemistry and charging losses are
 omitted. The extension changes the model equations, not the RAPN engine.
 
 ## See the two rate functions
 
-![Consumption increases with speed; charging decreases with stored energy](../assets/battery/battery-rate-functions.png)
+![Consumption increases with speed. Charging decreases with stored energy](../assets/battery/battery-rate-functions.png)
 
 These plots show the equations above evaluated using the supplied model
 parameters. They are function plots, not simulation traces or measured data.
-The speed dependence changes the slope of discharge; the energy dependence
+The speed dependence changes the slope of discharge. The energy dependence
 changes the slope of recharge.
 
 ## Create `net_extended.yaml`
@@ -250,7 +250,7 @@ transitions:
 
 `drive_elapsed` records time spent driving, not total simulation time. Initially
 `speed` is zero. During driving, `speed_initial` is selected until the driving
-clock reaches `speed_switch_time`; later updates select `speed_after_switch`.
+clock reaches `speed_switch_time`. Later updates select `speed_after_switch`.
 The supplied values describe speed 1 for the first four driving time units and
 speed 2 afterwards.
 
@@ -262,7 +262,7 @@ step's energy increment. Preserve this order when editing the model.
 
 `begin_charging` sets speed and consumption to zero. `charge_complete` clears the
 reported charging rate. The model still uses explicit marking updates, rather
-than automatic resource limits. The script stops after the first cycle; the
+than automatic resource limits. The script stops after the first cycle. The
 extended model does not reset `drive_elapsed` for a new mission.
 
 ## Run your extended model
@@ -320,7 +320,7 @@ Open `generated/battery-extended/battery-extended.png`:
    it can differ from a derivative estimated between adjacent observations.
 
 The minimum energy is below 30 in all four configurations. Guards are checked when
-an action starts; an already running one-unit driving action continues to its
+an action starts. An already running one-unit driving action continues to its
 end. The observation grid and floating-point comparisons also affect behaviour
 close to a threshold. Do not interpret 30 as a hard lower bound, or the listed
 times as exact continuous-time event times.
@@ -355,4 +355,4 @@ YAML parameters.
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T7. Drive and recharge](07-battery-cycle.md) | [Next: T9. Resource limits and admission](07-battery-resource-limits.md)
+[All tutorials](00-roadmap.md) - [Previous: T7. Drive and recharge](07-battery-cycle.md) - [Next: T9. Resource limits and admission](07-battery-resource-limits.md)

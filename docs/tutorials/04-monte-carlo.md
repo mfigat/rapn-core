@@ -1,6 +1,6 @@
 # T10. Monte Carlo experiments
 
-**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
 ## Before you start
 
@@ -24,8 +24,8 @@ python -m pip install -e '.[viz]'
 
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
-YAML are file contents, not terminal commands. Run command blocks in order;
-reusing a result directory may replace its files. Choose a new output directory
+YAML are file contents, not terminal commands. Run command blocks in order.
+Reusing a result directory may replace its files. Choose a new output directory
 to preserve an earlier run.
 
 Monte Carlo analysis repeatedly executes a RAPN model while varying design,
@@ -49,7 +49,14 @@ it has no `Drive`, `Failed`, `energy` or `max_speed` fields required below.
 
 ## 2. Minimal configuration
 
-Create `generated/tutorial-t10/mc.yaml` in your text editor and save this YAML:
+Create the configuration file, then open it in your text editor:
+
+```bash
+touch generated/tutorial-t10/mc.yaml
+```
+
+Save the following YAML in it. This file configures the experiment, while
+`net.yaml` contains the RAPN model being tested:
 
 ```yaml
 model: net.yaml
@@ -66,6 +73,29 @@ failure:
     Failed: {ge: 1}
 ```
 
+`success` and `failure` define how to interpret the marking of a trial.
+`Done: {ge: 1}` means success when Done contains at least one token.
+`Failed: {ge: 1}` means failure when Failed contains at least one token. `ge`
+stands for “greater than or equal to”. These are your mission criteria, not
+conditions for a transition to start. They do not create or modify places.
+If both are true, failure takes precedence. If neither is met, stopping the model
+is not automatically success. A run that exhausts its step budget is a timeout.
+See [outcome classification](../monte-carlo.md).
+
+| Field | Role in this experiment |
+| --- | --- |
+| `model` | Relative path to the model YAML, resolved from this configuration. |
+| `runs` | Number of fresh executions per parameter set. |
+| `steps` | Maximum simulation iterations per execution. |
+| `seed` | Reproducible job-seed generation for the study. |
+| `workers` | Number of worker processes. Start with one while inspecting results. |
+| `output_dir` | Destination for summaries, relative to this configuration. |
+| `success`, `failure` | Predicates that classify the mission outcome. |
+
+The [file reference](../reports.md#input-files-and-their-commands) distinguishes
+model, run, scene, Monte Carlo and campaign inputs. Manim replay consumes the
+model plus a trace, rather than a separate MC or scene configuration.
+
 Run from the repository root:
 
 ```bash
@@ -80,15 +110,15 @@ rapn-mc --config generated/tutorial-t10/mc.yaml
     rover's completion probability is 0.99. Failures are modeled outcomes.
     The ten trials are not ten different parameter combinations.
 
-Sections 3-12 explain configuration fragments. Apply only the fields you need;
-section 13 provides a separate complete configuration ready to run.
+Sections 3-12 explain configuration fragments. Apply only the fields you need.
+Section 13 provides a separate complete configuration ready to run.
 
 ## 3. The three levels of repetition
 
 It helps to distinguish:
 
-1. **one RAPN execution** - one simulator trajectory;
-2. **one parameter set** - one sampled/grid combination;
+1. **one RAPN execution** - one simulator trajectory.
+2. **one parameter set** - one sampled/grid combination.
 3. **`runs` repetitions** - repeated stochastic executions for that parameter set.
 
 For a grid with 3 speed values and 2 reliability values, `runs: 10` means:
@@ -160,10 +190,10 @@ parameters:
 
 Supported random specifications currently include:
 
-- `uniform` with `min`, `max`;
-- `int_uniform` with `min`, `max`;
-- `normal` with `mean`, `sigma` and optional clipping `min`/`max`;
-- `choice` with `choices`;
+- `uniform` with `min`, `max`.
+- `int_uniform` with `min`, `max`.
+- `normal` with `mean`, `sigma` and optional clipping `min`/`max`.
+- `choice` with `choices`.
 - a fixed `value`.
 
 Use `seed` when reproducibility matters.
@@ -240,18 +270,18 @@ rapn-mc --config generated/tutorial-t10/mc.yaml --workers auto-1
 ```
 
 Choose one command. A positive integer sets the process count. `auto` uses the
-logical CPU count reported by Python; `auto-N` subtracts N from that count,
-with a minimum of one worker. These options parallelize independent runs;
-they do not split a single trajectory across CPUs or use a GPU.
+logical CPU count reported by Python. `auto-N` subtracts N from that count,
+with a minimum of one worker. These options parallelize independent runs.
+They do not split a single trajectory across CPUs or use a GPU.
 
 The command-line flag takes precedence over YAML. If omitted, the YAML value
-is preserved; if neither specifies workers, the default is one. When running
+is preserved. If neither specifies workers, the default is one. When running
 several commands simultaneously, divide the worker counts between them to fit
 your CPU and memory resources. The resolved count is saved in
 `stats.json` under `runtime_metadata.workers`.
 
 For fixed seeds and inputs, changing the worker count preserves simulation
-results; elapsed wall times and progress-display order can differ.
+results. Elapsed wall times and progress-display order can differ.
 
 The equivalent persistent YAML settings are:
 
@@ -370,9 +400,9 @@ RESULTS
 
     The first summary line is `Total runs: 120`: three speeds, two reliabilities
     and 20 repetitions per combination. The status counts must sum to 120.
-    `results/report.html` opens the report; `results/stats.json` includes
+    `results/report.html` opens the report. `results/stats.json` includes
     per-configuration estimates. These paths are inside `generated/tutorial-t10/`.
-    For this model every trial ends with 45 energy units; only speed and
+    For this model every trial ends with 45 energy units. Only speed and
     completion reliability vary. Timing is fixed, so speed changes the distance
     update, not the action duration.
 
@@ -398,7 +428,7 @@ For multiple architectures/scenarios, continue to [T11. Compare architecture cam
 
 ## Generate and explore the graphical Monte Carlo report
 
-This standalone example uses a distributed configuration; it does not depend on
+This standalone example uses a distributed configuration. It does not depend on
 the hand-written rover above. In the activated terminal, return to the checkout
 root and run:
 
@@ -413,7 +443,7 @@ rapn-mc --config examples/monte_carlo/01_transition_duration/mc.yaml \
 `--html` builds the panel, `--plots` saves its PNG plots, and the configuration
 keeps analysis enabled. `--no-analysis` would disable both reports and plots.
 The three duration values each receive 20 runs: **60 runs total**. This model
-varies a fixed duration; repeated outcomes within one setting are deterministic.
+varies a fixed duration. Repeated outcomes within one setting are deterministic.
 
 ??? example "See actual console output (excerpt)"
 
@@ -448,13 +478,13 @@ port and change the browser URL to match.
 ![Actual Monte Carlo panel from the 60-run duration example](../assets/tutorials/mc-report.png)
 
 *Actual generated report: 40 completed runs and 20 timeouts. The image is a
-preview; the local HTML panel below your server URL is interactive.*
+preview. The local HTML panel below your server URL is interactive.*
 
 1. Read **Summary** and **Computational cost**. Distinguish model time from wall time.
 2. Inspect **Plots**, **Parameter effects** and **Grouped results**. Compare duration
-   2, 3 and 4; do not interpret the aggregate success rate as a single design's reliability.
+   2, 3 and 4. Do not interpret the aggregate success rate as a single design's reliability.
 3. Scroll to **Runs preview** and click **Load full runs from summary.json**.
-   The initial preview contains only 50 rows; the full dataset has 60.
+   The initial preview contains only 50 rows. The full dataset has 60.
 4. Select `timeout`, search for a parameter or seed, and sort the table headers.
    The timeout filter should return 20 runs.
 5. Open **Configuration** and **Model (RAPN YAML)** to check the inputs.
@@ -487,4 +517,4 @@ shown on [Generated reports and outputs](../reports.md).
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T9. Resource limits and admission](07-battery-resource-limits.md) | [Next: T11. Compare architecture campaigns](05-campaigns.md)
+[All tutorials](00-roadmap.md) - [Previous: T9. Resource limits and admission](07-battery-resource-limits.md) - [Next: T11. Compare architecture campaigns](05-campaigns.md)

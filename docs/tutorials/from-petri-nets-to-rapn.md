@@ -1,6 +1,6 @@
 # T1. From Petri nets to RAPN
 
-**Introduction (Beginner)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Introduction (Beginner)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
 **Start here without installing anything.** By the end, you should be able to
 explain a place, a transition, a token, a timed action and an energy resource.
@@ -13,7 +13,7 @@ Continue to the browser labs T2 and T3 before attempting terminal exercises.
 1. A **place** (circle) represents a condition such as `Ready` or `Done`.
 2. A **token** marks the current task state. Initially `Ready` has one token.
 3. A **transition** (bar) represents an action. `Work` can start when its input
-   requirement is met; it consumes the `Ready` token.
+   requirement is met. It consumes the `Ready` token.
 4. A **timed action** remains active for its declared duration. On completion,
    its output arc adds a token to `Done`.
 
@@ -51,8 +51,8 @@ python -c "import rapn; print('RAPN environment: ready')"
 
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
-YAML are file contents, not terminal commands. Run command blocks in order;
-reusing a result directory may replace its files. Choose a new output directory
+YAML are file contents, not terminal commands. Run command blocks in order.
+Reusing a result directory may replace its files. Choose a new output directory
 to preserve an earlier run.
 
 Run the following command in that activated terminal:
@@ -71,7 +71,7 @@ rapn examples/teaching/04_timed.yaml --steps 60 --trace-detail full \
     Open `step_log.csv` to inspect `x` and `idle`, or
     `transition_execution_log.csv` to inspect the two-unit MoveRight actions.
     `trace.json` preserves the detailed recording for optional replay.
-    This example moves a discrete position counter; it does not draw a rover window.
+    This example moves a discrete position counter. It does not draw a rover window.
 
 Change one duration in a **copy** of the YAML, choose a new output directory and
 compare its trace. For a movie of an exact recording, return later to
@@ -80,4 +80,4 @@ rendering software and is not a prerequisite for the beginner path.
 
 ---
 
-[All tutorials](00-roadmap.md) | [Next: T2. Rover mission and energy](09-interactive-mission.md)
+[All tutorials](00-roadmap.md) - [Next: T2. Rover mission and energy](09-interactive-mission.md)

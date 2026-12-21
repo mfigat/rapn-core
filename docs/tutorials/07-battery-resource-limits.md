@@ -1,6 +1,6 @@
 # T9. Resource limits and admission
 
-**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
 ## Before you start
 
@@ -24,8 +24,8 @@ python -m pip install -e '.[viz]'
 
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
-YAML are file contents, not terminal commands. Run command blocks in order;
-reusing a result directory may replace its files. Choose a new output directory
+YAML are file contents, not terminal commands. Run command blocks in order.
+Reusing a result directory may replace its files. Choose a new output directory
 to preserve an earlier run.
 
 The [battery cycle](07-battery-cycle.md) updates energy through an action. Its low-energy guard selects charging and its `min()` expression caps the next value. It assumes immediate access to the charger. It does not demonstrate automatic resource admission or the cost of reaching a station.
@@ -37,9 +37,9 @@ The [battery cycle](07-battery-cycle.md) updates energy through an action. Its l
 | `resource_limits` | Bounds used by resource admission and integration. |
 | `guard` | A Boolean prerequisite evaluated before starting. |
 | Reservation | Outstanding resource magnitude, not an immediate energy debit. |
-| `min()` / `max()` | Explicit clipping in an expression; it can discard a proposed increment. |
+| `min()` / `max()` | Explicit clipping in an expression. It can discard a proposed increment. |
 
-Do not update the same energy twice through an action and a resource rate unless that combined effect is intentional. A threshold such as `battery <= 30` changes the control mode; it is not a hard guarantee that energy never drops below 30.
+Do not update the same energy twice through an action and a resource rate unless that combined effect is intentional. A threshold such as `battery <= 30` changes the control mode. It is not a hard guarantee that energy never drops below 30.
 
 ## Full charging activity
 
@@ -71,16 +71,16 @@ The command checks all three boundaries and their explicitly shortened counterpa
 
 ![Engine traces for full and explicitly shortened charging](../assets/battery/charging-limits.png)
 
-The refused full-duration run stops after its first admission check; the green line
+The refused full-duration run stops after its first admission check. The green line
 is not extended as if charging continued.
 
 ## Partial charging is a modeling decision
 
-For one isolated charging activity with a constant positive rate, choose duration `min(1, (100 - energy) / 5)` before admission. At energy 96, duration 0.8 produces exactly 4. The example changes that candidate's duration explicitly. This calculation assumes no competing activity changes the resource while charging; it is not a general concurrent controller.
+For one isolated charging activity with a constant positive rate, choose duration `min(1, (100 - energy) / 5)` before admission. At energy 96, duration 0.8 produces exactly 4. The example changes that candidate's duration explicitly. This calculation assumes no competing activity changes the resource while charging. It is not a general concurrent controller.
 
 An action such as `min(100, energy + 5 * dt)` instead clips each increment. It permits a full nominal duration while discarding energy above capacity. These are different models and may have different timing and accounting consequences.
 
-For consumption, use a negative rate. A duration-2 activity at −2 requires 4 energy above its effective lower limit. Energy 4 reaches zero exactly; energy 3 refuses the full activity. With concurrent activities, Core uses outstanding reservation magnitudes and directional effective limits. Concurrent production does not offset a new consumption reservation. Do not infer safety from the final net balance alone: an intermediate bound can be crossed when activities finish at different times.
+For consumption, use a negative rate. A duration-2 activity at −2 requires 4 energy above its effective lower limit. Energy 4 reaches zero exactly. Energy 3 refuses the full activity. With concurrent activities, Core uses outstanding reservation magnitudes and directional effective limits. Concurrent production does not offset a new consumption reservation. Do not infer safety from the final net balance alone: an intermediate bound can be crossed when activities finish at different times.
 
 **Try it:** change the initial energy to 96. Predict Ready, Done, energy, and duration for full reservation, shortened charging, and a clipped action before running each model.
 
@@ -88,4 +88,4 @@ Continue with [variable rates](07-battery-variable-rates.md), [modules](07-batte
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T8. Variable energy rates](07-battery-variable-rates.md) | [Next: T10. Monte Carlo experiments](04-monte-carlo.md)
+[All tutorials](00-roadmap.md) - [Previous: T8. Variable energy rates](07-battery-variable-rates.md) - [Next: T10. Monte Carlo experiments](04-monte-carlo.md)

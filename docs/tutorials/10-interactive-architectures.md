@@ -1,10 +1,10 @@
 # T3. Compare architectures
 
-**Introduction (Beginner)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Introduction (Beginner)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
 A seven-step guide to architecture comparisons and uncertainty.
 No installation is needed for the interactive guide. JavaScript replays results
-computed by RAPN Core; it does not simulate a second implementation of RAPN.
+computed by RAPN Core. It does not simulate a second implementation of RAPN.
 
 [Open the lab in a full browser tab](../assets/interactive/index.html?lesson=architectures){ .md-button }
 
@@ -78,7 +78,7 @@ PY
     ```
 
 These small models are educational examples, **not the RA-L S1-S3 models**.
-The solar/RTG designs use prescribed net battery drain; they do not model
+The solar/RTG designs use prescribed net battery drain. They do not model
 weather, charging dynamics, source mass or cost. Duration also varies between
 designs. See the in-page assumptions before interpreting a comparison.
 
@@ -99,4 +99,4 @@ lab to return here. For local preview follow [the website guide](../pages.md).
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T2. Rover mission and energy](09-interactive-mission.md) | [Next: T4. Define a model](01-model-definition.md)
+[All tutorials](00-roadmap.md) - [Previous: T2. Rover mission and energy](09-interactive-mission.md) - [Next: T4. Define a model](01-model-definition.md)

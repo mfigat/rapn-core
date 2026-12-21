@@ -1,6 +1,6 @@
 # T11. Compare architecture campaigns
 
-**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
 ## Before you start
 
@@ -24,8 +24,8 @@ python -m pip install -e '.[viz]'
 
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
-YAML are file contents, not terminal commands. Run command blocks in order;
-reusing a result directory may replace its files. Choose a new output directory
+YAML are file contents, not terminal commands. Run command blocks in order.
+Reusing a result directory may replace its files. Choose a new output directory
 to preserve an earlier run.
 
 A **campaign** is the layer above a single Monte Carlo configuration. It runs
@@ -82,7 +82,7 @@ rapn-campaign \
     per scenario with two repetitions each: **16 runs total**.
     Open `generated/tutorial-t11/index.html` for the campaign overview, or
     `campaign_summary.csv` for two scenario rows with `total_runs=8` each.
-    Success/failure are modeled outcomes; timeout would indicate an insufficient
+    Success/failure are modeled outcomes. Timeout would indicate an insufficient
     step budget. Scenario HTML reports are disabled in this small configuration.
 
 ## 2. Campaign YAML structure
@@ -337,7 +337,7 @@ python -m http.server 8017 --bind 127.0.0.1 --directory generated/tutorial-campa
 
 Expected: `Serving HTTP on 127.0.0.1 port 8017 ...`. Leave the terminal running
 and open [the campaign dashboard](http://127.0.0.1:8017/index.html).
-Stop this server with **Ctrl+C** after exploring; use another port if needed.
+Stop this server with **Ctrl+C** after exploring. Use another port if needed.
 
 ![Actual campaign dashboard with two architecture scenarios](../assets/tutorials/campaign-report.png)
 
@@ -353,7 +353,7 @@ HTML dashboard, not a separately drawn chart.*
 
 ![Detailed Monte Carlo panel reached from the premium scenario](../assets/tutorials/campaign-scenario-report.png)
 
-*The premium scenario panel contains 80 runs, including one failed run; use its
+*The premium scenario panel contains 80 runs, including one failed run. Use its
 full-run loader and filters as described in T10.*
 
 The output structure is:
@@ -379,8 +379,8 @@ generated/tutorial-campaign-report/
 
 Share the entire directory, not only `index.html`. If a scenario report link is
 unavailable, check its effective `report.html` setting and rerun into a new output
-directory. The two architecture grids differ in both duration and reliability;
-the aggregate comparison does not isolate a causal effect or rank real robots.
+directory. The two architecture grids differ in both duration and reliability.
+The aggregate comparison does not isolate a causal effect or rank real robots.
 
 ## 8. Paper experiments
 
@@ -408,4 +408,4 @@ See [complete outcome accounting](../reports.md#complete-outcome-accounting).
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T10. Monte Carlo experiments](04-monte-carlo.md) | [Next: T12. Build a modular model](07-battery-modules.md)
+[All tutorials](00-roadmap.md) - [Previous: T10. Monte Carlo experiments](04-monte-carlo.md) - [Next: T12. Build a modular model](07-battery-modules.md)

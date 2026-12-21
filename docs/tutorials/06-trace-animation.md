@@ -1,6 +1,6 @@
 # T15. Replay recorded executions
 
-**Build (Expert)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Build (Expert)** - [All 15 tutorials and learning paths](00-roadmap.md)
 
 ## Before you start
 
@@ -17,13 +17,13 @@ python -c "import rapn; print('RAPN environment: ready')"
 
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
-YAML are file contents, not terminal commands. Run command blocks in order;
-reusing a result directory may replace its files. Choose a new output directory
+YAML are file contents, not terminal commands. Run command blocks in order.
+Reusing a result directory may replace its files. Choose a new output directory
 to preserve an earlier run.
 
 The optional `rapn-animate` command renders **an existing full JSON trace**. It does
 not run a simulation, execute actions, draw random values or evaluate guards.
-Start from a source checkout; no private media repository is needed.
+Start from a source checkout. No private media repository is needed.
 
 ## Install the optional renderer
 
@@ -40,7 +40,7 @@ rapn-animate --help
 ??? example "See the installation check"
 
     `rapn-animate --help` prints usage and the `--trace`, `--output`, `--speed`
-    and `--fps` options. Help alone does not verify Manim or system libraries;
+    and `--fps` options. Help alone does not verify Manim or system libraries.
     the first render below does. If installation fails, follow the linked OS
     prerequisites before continuing.
 
@@ -66,11 +66,11 @@ rapn-animate "$model" --trace generated/mission/trace_mission/trace.json \
 ![Mission replay: recorded marking, execution and declared energy range](../assets/replay/mission.png)
 
 There are 17 state samples, including time zero. Drive runs from 0 to 3, Collect
-from 3 to 5 and Return from 5 to 8. Energy changes from 18 to 12, 10 and 4;
+from 3 to 5 and Return from 5 to 8. Energy changes from 18 to 12, 10 and 4.
 `Delivered` ends at 1. The energy range `[0, 18]` comes from declared
 `resource_limits`. A token is shown only when the corresponding **step sample**
 contains it. Execution events can coincide with a sample taken before another
-start at that same time; the panel identifies the state sampling time separately.
+start at that same time. The panel identifies the state sampling time separately.
 
 ## Replay without simulating again
 
@@ -80,12 +80,12 @@ rapn-animate examples/headless/03_resource_accounting/mission.yaml \
   --output 'generated/mission/slow replay.mp4' --speed 0.5 --fps 30
 ```
 
-The input trace is unchanged. `--speed` is model-time units per video second;
+The input trace is unchanged. `--speed` is model-time units per video second.
 `--fps` controls image sampling, not simulation `delta_t`. One-second opening and
-closing holds freeze the displayed clock. State values use a zero-order hold;
-only the clock advances between observations. Starts, active execution IDs,
+closing holds freeze the displayed clock. State values use a zero-order hold.
+Only the clock advances between observations. Starts, active execution IDs,
 completions, enabled states, recorded blocks and failures are distinguished.
-Concurrent executions retain their IDs; a `fired_transitions` entry is not
+Concurrent executions retain their IDs. A `fired_transitions` entry is not
 interpreted as a successful completion. A running execution without `end_time`
 remains active through the last observation.
 
@@ -112,21 +112,21 @@ See the [battery tutorial](07-battery-cycle.md) for its unchanged baseline resul
 
 - Use full logging from step 0 with consecutive step indices. Missing initial
   states, gaps, non-finite numbers, unknown IDs and incompatible model fields
-  are rejected with regeneration guidance. Existing JSON contains four logs;
+  are rejected with regeneration guidance. Existing JSON contains four logs.
   CSV is not accepted. No new trace format or engine changes are required.
 - Names and the initial state are consistency checks, not proof of model
   identity. Keep the exact YAML (including relative includes), trace, command,
   parameters, source revision and local changes together. A seed alone is not
   enough to reproduce a chosen stochastic realization.
 - Relative YAML includes use the existing loader's merge rules. Replay uses its
-  data-collection stage only; it does not evaluate expressions. Numeric initial
+  data-collection stage only. It does not evaluate expressions. Numeric initial
   markings (including aliases), literal numeric arc weights and consistent
   per-resource display limits are supported. Unknown constructs or ambiguous
   display ranges are rejected where they would misrepresent the topology.
 - The MVP targets small networks (up to 24 displayed nodes and four watch/resource
   fields). Inspect your layout: arbitrary dense graphs may be unreadable. Arc
   places are shown as circles, transitions as bars. Resource-only fields use the
-  panel; other non-arc fields require `--watch`. Inhibitors have an open circle;
+  panel. Other non-arc fields require `--watch`. Inhibitors have an open circle.
   failure outputs have red dashed/dotted paths. This is not a layout editor or a
   replacement for Graphviz's complete static annotations.
 - Empty blocked/failed logs do not establish that no block/failure happened:
@@ -134,9 +134,9 @@ See the [battery tutorial](07-battery-cycle.md) for its unchanged baseline resul
   recorded diagnostics, never inferred from battery levels. Full reasons remain
   in the original JSON. The `Simulation Termination` meta-event is not a node.
 - Video frame sampling can merge events closer than one frame. Their identities
-  and times remain in the recorded-event list; reduce speed or increase FPS to
+  and times remain in the recorded-event list. Reduce speed or increase FPS to
   see short actions. Physical values are never interpolated.
-- Missing Manim gives an installation hint; `--help` works without it. Missing
+- Missing Manim gives an installation hint. `--help` works without it. Missing
   `dot` requires the system Graphviz package. Ordinary labels need no TeX.
 - A render uses a private temporary directory and replaces the destination only
   after success. An existing movie survives a failed render. MP4 is the only
@@ -162,7 +162,7 @@ ffmpeg -ss 4 -i generated/mission/mission.mp4 -frames:v 1 generated/mission/fram
     r_frame_rate=30/1
     ```
 
-    These are the key fields from the default render; ffprobe also prints a
+    These are the key fields from the default render. Ffprobe also prints a
     frame count. `frame.png` is the frame extracted at video second 4. Open it
     to compare against the original trace.
 
@@ -173,4 +173,4 @@ not against a separately rerun simulation.
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T14. Your own model and study](08-external-projects.md)
+[All tutorials](00-roadmap.md) - [Previous: T14. Your own model and study](08-external-projects.md)
