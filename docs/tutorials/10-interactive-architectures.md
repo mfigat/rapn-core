@@ -14,12 +14,12 @@ computed by RAPN Core; it does not simulate a second implementation of RAPN.
 
 Open a **Bash terminal**. If RAPN is not installed yet, complete the
 [first-time environment setup in T2](09-interactive-mission.md#1-activate-rapn-from-its-repository).
-Then activate it and unpack a fresh bundle (adjust only the checkout path):
+Open a terminal in your checkout, next to `pyproject.toml`, then activate it
+and unpack a fresh bundle:
 
 ```bash
-cd "$HOME/git/rapn-core"
 export RAPN_ROOT="$PWD"
-source "$RAPN_ROOT/.venv-review/bin/activate"
+source "$RAPN_ROOT/.venv/bin/activate"
 export RAPN_RUN_DIR="$(mktemp -d "${TMPDIR:-/tmp}/rapn-architectures.XXXXXX")"
 unzip -q "$RAPN_ROOT/docs/assets/interactive/tutorial-inputs.zip" -d "$RAPN_RUN_DIR/tutorial-inputs"
 cd "$RAPN_RUN_DIR/tutorial-inputs"

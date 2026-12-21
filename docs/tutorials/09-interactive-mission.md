@@ -76,18 +76,18 @@ folder, so repeating the walkthrough does not overwrite previous results.
 
 ### 1. Activate RAPN from its repository
 
-This example assumes the checkout is at `~/git/rapn-core`. Change **only the first
-line** if yours is elsewhere. `.venv-review` contains RAPN; `.venv-docs` alone does not.
+Open the terminal in your RAPN Core checkout, next to `pyproject.toml`.
+Reuse the `.venv` from [installation](../installation.md); `.venv-docs` alone
+does not contain RAPN.
 `unset` clears inherited Python paths in this terminal, so a previously sourced
 ROS environment does not leak packages into the tutorial environment. It does not
 change your installed ROS packages or shell configuration.
 
 ```bash
-cd "$HOME/git/rapn-core"
 export RAPN_ROOT="$PWD"
 unset PYTHONPATH PYTHONHOME
-python3 -m venv .venv-review
-source .venv-review/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -e '.[dev]'
 python -m pip check
 python -c "import rapn; print('RAPN import: OK')"
@@ -143,7 +143,7 @@ python -c "from pathlib import Path; assert Path('models/mission-50-standard-dt0
 
 ### 3. Execute sufficient and limited batteries
 
-Remain in the extracted `tutorial-inputs` directory with `.venv-review` active.
+Remain in the extracted `tutorial-inputs` directory with `.venv` active.
 The 2000-step limit accommodates every downloadable variant, including 0.05 s.
 
 <!-- test: mission-run -->
@@ -232,7 +232,7 @@ It does not reproduce the paper experiments.
 
 ```bash
 cd "$RAPN_ROOT"
-source .venv-review/bin/activate
+source .venv/bin/activate
 python -m pip install -e '.[dev]'
 python scripts/validation/build_interactive_tutorials.py
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q tests/test_interactive_tutorials.py

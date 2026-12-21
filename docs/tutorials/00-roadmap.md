@@ -1,8 +1,15 @@
 # Tutorials: three levels, three learning paths
 
-**15 tutorials** take you from the RAPN idea to your own executable study.
-Each has a unique ID, **T1-T15**, used in the navigation and the paths below.
-You can choose a path rather than completing every tutorial in numerical order.
+Start with [first execution](../getting-started.md), then
+[T4: define a model](01-model-definition.md),
+[T5: inspect a headless run](02-headless-config.md) and
+[T10: run a Monte Carlo study](04-monte-carlo.md).
+**This is the recommended starting path.** Stop once it covers your use case.
+Add [T11: campaigns](05-campaigns.md) only when comparing architectures.
+
+The full catalog has 15 tutorials, identified by **T1-T15**. The browser labs,
+Pygame scenes, battery lessons, modularity and movie rendering are optional.
+The paths below are deeper alternatives, not a checklist required to use RAPN.
 
 ## Choose your path
 

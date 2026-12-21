@@ -4,33 +4,16 @@
 
 ## Before you start
 
-Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
-and a source checkout of RAPN Core; a wheel alone does not include these repository
-examples. Replace the first path if your checkout is elsewhere. Run this block
-at the start of each new terminal session:
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core
+checkout, next to `pyproject.toml`. Complete [installation](../installation.md)
+once, then reuse its `.venv` for this tutorial. A wheel installation alone does
+not include these repository examples.
 
 ```bash
-cd "$HOME/git/rapn-core"
 export RAPN_ROOT="$PWD"
-source "$RAPN_ROOT/.venv-review/bin/activate"
+source "$RAPN_ROOT/.venv/bin/activate"
 python -c "import rapn; print('RAPN environment: ready')"
 ```
-
-??? info "First visit: create the environment before activating it"
-
-    If `.venv-review/bin/activate` does not exist, run the following from the
-    checkout, then repeat the activation block above. Installation needs internet
-    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
-
-    ```bash
-    python3 -m venv .venv-review
-    source .venv-review/bin/activate
-    python -m pip install -e '.[dev,viz,pygame]'
-    python -m pip check
-    ```
-
-    Expected final line: `No broken requirements found.` Installation progress
-    and versions vary. See [installation](../installation.md) for platform details.
 
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
@@ -486,6 +469,7 @@ The automated suite executes every example scene, renders it with the SDL dummy
 display driver, exercises its controls and verifies reset:
 
 ```bash
+python -m pip install -e '.[dev]'
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q tests/test_pygame_examples.py
 ```
 

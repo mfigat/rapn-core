@@ -9,14 +9,13 @@ of any paper companion repository.
 
 ## 1. Install RAPN Core
 
-Open a Bash terminal (Linux/macOS or WSL) with Python 3.10+. Replace the checkout
-path below if yours differs. This tutorial deliberately uses a regular package
+Open a Bash terminal (Linux/macOS or WSL) with Python 3.10+ in your checkout,
+next to `pyproject.toml`. This tutorial deliberately uses a regular package
 installation to verify that the generated project works independently of the
 checkout. It uses a separate environment, `.venv-study`, so it does not change
 the editable environment used by the other tutorials.
 
 ```bash
-cd "$HOME/git/rapn-core"
 export RAPN_ROOT="$PWD"
 python3 -m venv .venv-study
 source "$RAPN_ROOT/.venv-study/bin/activate"

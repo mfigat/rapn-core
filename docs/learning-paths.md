@@ -4,6 +4,10 @@ The [tutorial map](tutorials/00-roadmap.md) contains **15 tutorials in three lev
 Introduction (Beginner), Explore (Intermediate), and Build (Expert).
 The IDs T1-T15 are the same in page titles, navigation and these paths.
 
+For a short practical introduction, follow **first execution → T4 → T5 → T10**
+in the [recommended starting path](tutorials/00-roadmap.md). You do not need
+Pygame, Manim or all 15 lessons to use the library.
+
 ## 1. I want to understand PN and RAPN
 
 **T1 → T2 → T3**
