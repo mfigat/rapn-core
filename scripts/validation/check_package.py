@@ -84,7 +84,8 @@ def main() -> int:
         required_sources = [
             path.relative_to(root).as_posix()
             for directory in (
-                root / "docs/assets/interactive",
+                root / "docs/assets",
+                root / "examples/pygame",
                 root / "examples/headless/03_resource_accounting",
                 root / "tests/js",
             )

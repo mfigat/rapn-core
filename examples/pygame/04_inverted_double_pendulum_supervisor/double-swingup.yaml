@@ -1,0 +1,156 @@
+metadata:
+  description: Swing-up from hanging using an offline planned cart acceleration sequence; then local upright
+    feedback. Nonlinear coupled dynamics, no replayed positions. Nominal initial state only; external
+    pushes may spoil the open-loop swing-up.
+delta_t: 0.005
+selection_policy: priority
+marking:
+  Running: 1
+  Balanced: 0
+  Failed: 0
+  dt: 0.005
+  g: 9.81
+  damping: 0.08
+  cart_position: 0.0
+  cart_velocity: 0.0
+  cart_target: 0.0
+  theta1: 3.141592653589793
+  theta2: 3.141592653589793
+  omega1: 0.0
+  omega2: 0.0
+  push_acceleration: 0.0
+  control_acceleration: 0.0
+  acceleration: 0.0
+  stable_time: 0.0
+  time_used: 0.0
+  pivot_x: 380.0
+  pivot_y: 420.0
+  x1_end: 380.0
+  y1_end: 520.0
+  x2_end: 380.0
+  y2_end: 620.0
+  coupling: 1.0
+  rhs1: 0.0
+  rhs2: 0.0
+  alpha1: 0.0
+  alpha2: 0.0
+  push_strength: 4
+  push_direction: 0
+  applied_push: 0.0
+  balance_mode: 0
+  swing_duration: 8.0
+  rail_limit: 4.0
+transitions:
+- name: RailLimit
+  duration: 0.005
+  priority: 110
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Failed: 1
+  guard: abs(cart_position) >= rail_limit
+  action_updates:
+    Balanced: '0'
+- name: CaptureFailed
+  duration: 0.005
+  priority: 105
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Failed: 1
+  guard: time_used >= swing_duration - dt/2 and time_used < swing_duration + dt/2 and (abs(theta1) > 0.25
+    or abs(theta2) > 0.25 or abs(omega1) > 1 or abs(omega2) > 1)
+  action_updates:
+    Balanced: '0'
+- name: SwingUp
+  duration: 0.005
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Running: 1
+  action_updates:
+    balance_mode: '0'
+    control_acceleration: 1.4220138085328653 if time_used + dt/2 < 0.20000000000000001 else (-0.99711624893351347
+      if time_used + dt/2 < 0.40000000000000002 else (-2.968527725457863 if time_used + dt/2 < 0.60000000000000009
+      else (3.9953937695135657 if time_used + dt/2 < 0.80000000000000004 else (-2.611959774525213 if time_used
+      + dt/2 < 1 else (-3.7897598660992666 if time_used + dt/2 < 1.2000000000000002 else (-2.8359464421788609
+      if time_used + dt/2 < 1.4000000000000001 else (-1.3722011723210481 if time_used + dt/2 < 1.6000000000000001
+      else (0.31942290553071939 if time_used + dt/2 < 1.8 else (2.3832598928577342 if time_used + dt/2
+      < 2 else (6.6369747827736729 if time_used + dt/2 < 2.2000000000000002 else (3.4668743204141297 if
+      time_used + dt/2 < 2.4000000000000004 else (3.2404830584314888 if time_used + dt/2 < 2.6000000000000001
+      else (3.3392171986307195 if time_used + dt/2 < 2.8000000000000003 else (4.3626144937424227 if time_used
+      + dt/2 < 3 else (1.0541146323427024 if time_used + dt/2 < 3.2000000000000002 else (-1.8986912642648055
+      if time_used + dt/2 < 3.4000000000000004 else (-5.0673664704718835 if time_used + dt/2 < 3.6000000000000001
+      else (-6.8010115277959455 if time_used + dt/2 < 3.8000000000000003 else (-2.6463912870755899 if
+      time_used + dt/2 < 4 else (-0.65179695163101803 if time_used + dt/2 < 4.2000000000000002 else (1.5194219643716984
+      if time_used + dt/2 < 4.4000000000000004 else (-2.6382311722779694 if time_used + dt/2 < 4.6000000000000005
+      else (-5.7249043953620289 if time_used + dt/2 < 4.8000000000000007 else (-2.2972081411714482 if
+      time_used + dt/2 < 5 else (-0.34212890740215973 if time_used + dt/2 < 5.2000000000000002 else (0.48511952482494608
+      if time_used + dt/2 < 5.4000000000000004 else (7.4388642713177653 if time_used + dt/2 < 5.6000000000000005
+      else (-4.9545367261147009 if time_used + dt/2 < 5.8000000000000007 else (-6.9811820484431131 if
+      time_used + dt/2 < 6 else (8.1779835155795926 if time_used + dt/2 < 6.2000000000000002 else (10.539937364012811
+      if time_used + dt/2 < 6.4000000000000004 else (8.7640833901736919 if time_used + dt/2 < 6.6000000000000005
+      else (-13.069978449814046 if time_used + dt/2 < 6.8000000000000007 else (-9.2769833168412532 if
+      time_used + dt/2 < 7 else (10.979737488634802 if time_used + dt/2 < 7.2000000000000002 else (3.9211180537073576
+      if time_used + dt/2 < 7.4000000000000004 else (10.256290395507984 if time_used + dt/2 < 7.6000000000000005
+      else (-3.2147550388015325 if time_used + dt/2 < 7.8000000000000007 else (-12.286478301074444)))))))))))))))))))))))))))))))))))))))
+    applied_push: push_direction*push_strength if push_direction != 0 else push_acceleration
+    push_direction: '0'
+    acceleration: control_acceleration + applied_push
+    coupling: cos(theta1-theta2)
+    rhs1: 2*g*sin(theta1) - sin(theta1-theta2)*omega2**2 - 2*acceleration*cos(theta1) - damping*omega1
+    rhs2: g*sin(theta2) + sin(theta1-theta2)*omega1**2 - acceleration*cos(theta2) - damping*omega2
+    alpha1: (rhs1 - coupling*rhs2)/(2-coupling**2)
+    alpha2: (2*rhs2 - coupling*rhs1)/(2-coupling**2)
+    omega1: omega1 + alpha1*dt
+    omega2: omega2 + alpha2*dt
+    theta1: wrap_pi(theta1 + omega1*dt)
+    theta2: wrap_pi(theta2 + omega2*dt)
+    cart_velocity: cart_velocity + acceleration*dt
+    cart_position: cart_position + cart_velocity*dt
+    stable_time: stable_time + dt if abs(theta1)<0.002 and abs(theta2)<0.002 and abs(omega1)<0.005 and
+      abs(omega2)<0.005 and abs(cart_position-cart_target)<0.005 and abs(cart_velocity)<0.005 else 0
+    Balanced: 1 if balance_mode == 1 and stable_time >= 3 else 0
+    time_used: time_used + dt
+    pivot_x: 380 + 55*cart_position
+    x1_end: pivot_x + 100*sin(theta1)
+    y1_end: pivot_y - 100*cos(theta1)
+    x2_end: x1_end + 100*sin(theta2)
+    y2_end: y1_end - 100*cos(theta2)
+    push_acceleration: applied_push * (0.36787944117144233 ** (dt/0.15))
+  guard: time_used < swing_duration - dt/2
+- name: Balance
+  duration: 0.005
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Running: 1
+  action_updates:
+    balance_mode: '1'
+    control_acceleration: clamp(-2.82842712474619*(cart_position-cart_target) - 6.90972953*cart_velocity
+      + 201.82254814*theta1 + 13.45109637*omega1 - 266.13893977*theta2 - 59.91589799*omega2, -15, 15)
+    applied_push: push_direction*push_strength if push_direction != 0 else push_acceleration
+    push_direction: '0'
+    acceleration: control_acceleration + applied_push
+    coupling: cos(theta1-theta2)
+    rhs1: 2*g*sin(theta1) - sin(theta1-theta2)*omega2**2 - 2*acceleration*cos(theta1) - damping*omega1
+    rhs2: g*sin(theta2) + sin(theta1-theta2)*omega1**2 - acceleration*cos(theta2) - damping*omega2
+    alpha1: (rhs1 - coupling*rhs2)/(2-coupling**2)
+    alpha2: (2*rhs2 - coupling*rhs1)/(2-coupling**2)
+    omega1: omega1 + alpha1*dt
+    omega2: omega2 + alpha2*dt
+    theta1: wrap_pi(theta1 + omega1*dt)
+    theta2: wrap_pi(theta2 + omega2*dt)
+    cart_velocity: cart_velocity + acceleration*dt
+    cart_position: cart_position + cart_velocity*dt
+    stable_time: stable_time + dt if abs(theta1)<0.002 and abs(theta2)<0.002 and abs(omega1)<0.005 and
+      abs(omega2)<0.005 and abs(cart_position-cart_target)<0.005 and abs(cart_velocity)<0.005 else 0
+    Balanced: 1 if balance_mode == 1 and stable_time >= 3 else 0
+    time_used: time_used + dt
+    pivot_x: 380 + 55*cart_position
+    x1_end: pivot_x + 100*sin(theta1)
+    y1_end: pivot_y - 100*cos(theta1)
+    x2_end: x1_end + 100*sin(theta2)
+    y2_end: y1_end - 100*cos(theta2)
+    push_acceleration: applied_push * (0.36787944117144233 ** (dt/0.15))
+  guard: time_used >= swing_duration - dt/2

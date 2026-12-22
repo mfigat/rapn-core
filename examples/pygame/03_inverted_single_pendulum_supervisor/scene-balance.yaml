@@ -1,0 +1,123 @@
+model: cart-balance.yaml
+window:
+  width: 1280
+  height: 820
+  fps: 60
+  title: 'Cart-mounted pendulum: balance near upright'
+simulation:
+  auto_start: false
+  steps_per_second: 50
+  max_steps: 1300
+  stop_when_terminated: true
+layout:
+  right_panel_width: 470
+world:
+  background:
+  - 25
+  - 26
+  - 30
+  grid:
+    enabled: true
+    step: 50
+    color:
+    - 38
+    - 40
+    - 46
+panels:
+  show_marking: true
+  show_enabled: true
+  show_active: true
+  show_controls: true
+  show_timeline: true
+  show_chart: true
+hud:
+  places:
+  - theta
+  - omega
+  - cart_position
+  - cart_velocity
+  - stable_time
+  - Done
+  - Failed
+chart:
+  series:
+  - theta
+  - cart_position
+  - cart_velocity
+  max_points: 300
+  height: 230
+timeline:
+  transitions:
+  - Balance
+  - Finish
+  - Fail
+  max_points: 300
+  height: 170
+controls: []
+parameter_controls:
+  selected_default: theta
+  previous_key: left
+  next_key: right
+  increase_key: up
+  decrease_key: down
+  select:
+  - key: '1'
+    place: theta
+    label: angle (rad)
+    step: 0.05
+    min: -0.3
+    max: 0.3
+objects:
+- id: track
+  type: line
+  x1: 120
+  y1: 445
+  x2: 640
+  y2: 445
+  color: gray
+- id: cart
+  type: rect
+  x: pivot_x
+  x_scale: 1
+  x_offset: -30
+  y: 420
+  width: 60
+  height: 25
+  color: blue
+  label: cart
+- id: pivot
+  type: circle
+  x: pivot_x
+  y: pivot_y
+  radius: 10
+  color: white
+  label: pivot
+- id: link
+  type: line
+  x1: pivot_x
+  y1: pivot_y
+  x2: mass_x
+  y2: mass_y
+  color: yellow
+  width: 5
+- id: pendulum_mass
+  type: circle
+  x: mass_x
+  y: mass_y
+  radius: 18
+  color: orange
+  label: m
+- id: done
+  type: label
+  x: 250
+  y: 510
+  text: BALANCED AND CENTERED
+  color: green
+  visible_if: Done > 0
+- id: fail
+  type: label
+  x: 250
+  y: 510
+  text: OUTSIDE BALANCE RANGE
+  color: red
+  visible_if: Failed > 0

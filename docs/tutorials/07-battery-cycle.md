@@ -1,41 +1,33 @@
 # T7. Drive and recharge
 
-**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
+
+**What you will learn:** Isolate the rover’s drive/recharge subsystem, measure one cycle and change a consumption parameter. The values are illustrative rather than identical to the T2 mission budget.
 
 ## Before you start
 
-Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
-and a source checkout of RAPN Core; a wheel alone does not include these repository
-examples. Replace the first path if your checkout is elsewhere. Run this block
-at the start of each new terminal session:
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core
+checkout, next to `pyproject.toml`. Complete [installation](../installation.md)
+once, then reuse its `.venv` for this tutorial. A wheel installation alone does
+not include these repository examples.
 
 ```bash
-cd "$HOME/git/rapn-core"
 export RAPN_ROOT="$PWD"
-source "$RAPN_ROOT/.venv-review/bin/activate"
+source "$RAPN_ROOT/.venv/bin/activate"
 python -c "import rapn; print('RAPN environment: ready')"
 ```
 
-??? info "First visit: create the environment before activating it"
+This lesson creates graphical reports. Install the optional dependencies once
+in that environment:
 
-    If `.venv-review/bin/activate` does not exist, run the following from the
-    checkout, then repeat the activation block above. Installation needs internet
-    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
-
-    ```bash
-    python3 -m venv .venv-review
-    source .venv-review/bin/activate
-    python -m pip install -e '.[dev,viz,pygame]'
-    python -m pip check
-    ```
-
-    Expected final line: `No broken requirements found.` Installation progress
-    and versions vary. See [installation](../installation.md) for platform details.
+```bash
+python -m pip install -e '.[viz]'
+```
 
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
-YAML are file contents, not terminal commands. Run command blocks in order;
-reusing a result directory may replace its files. Choose a new output directory
+YAML are file contents, not terminal commands. Run command blocks in order.
+Reusing a result directory may replace its files. Choose a new output directory
 to preserve an earlier run.
 
 | Tutorial | What you will learn |
@@ -49,10 +41,16 @@ tutorial, you will run its RAPN model, inspect the battery level over time and
 compare two charging rates. You will then modify your own copy of the model.
 Later parts introduce variable rates and organize the model into three modules.
 
+
+![Battery state and enabled transitions during driving and charging](../assets/showcase/battery-replay.png){ .rapn-animation data-animation="battery-replay.gif" loading="lazy" decoding="async" width="960" height="540" }
+
+
+*Recorded baseline: driving lowers the battery from 70 to 30. Charging raises it to 100. [T15](06-trace-animation.md#a-second-example-battery-state) shows how to render this trace.*
+
 ![Energy falls during driving and rises during charging](../assets/battery/battery-cycle.png)
 
 The plot comes from the executable example below. Energy and time use abstract
-model units; these are illustrative parameters, not measurements from a robot.
+model units. These are illustrative parameters, not measurements from a robot.
 
 ## 1. Scope and assumptions
 
@@ -63,7 +61,7 @@ up to 100. We stop recording when the first recharge is complete.
 Charger access is assumed at the end of driving. The model includes neither
 navigation nor time and energy for travel to a charger. It cannot establish
 whether a physical robot can safely reach a charger. The first model uses a constant
-charging rate. [T8. Variable energy rates](07-battery-variable-rates.md) introduces a taper; neither model includes battery
+charging rate. [T8. Variable energy rates](07-battery-variable-rates.md) introduces a taper. Neither model includes battery
 chemistry or losses.
 
 This is a deterministic example. A fixed seed of 42 is supplied for explicit
@@ -81,13 +79,13 @@ single token and returns it on completion, serializing the actions.
 
 | Transition | Activation condition | Effect during execution | Duration |
 | --- | --- | --- | --- |
-| `drive` | Battery above 30; not charging | Decrease battery at the consumption rate | 1.0 |
-| `begin_charging` | Battery at or below 30; not charging | Set `charging` to 1 | 0.1 |
-| `recharge` | Charging; battery below 100 | Increase battery, capped at 100 | 1.0 |
-| `charge_complete` | Charging; battery at least 100 | Clear `charging`; set `fully_recharged` | 0.1 |
+| `drive` | Battery above 30. Not charging | Decrease battery at the consumption rate | 1.0 |
+| `begin_charging` | Battery at or below 30. Not charging | Set `charging` to 1 | 0.1 |
+| `recharge` | Charging. Battery below 100 | Increase battery, capped at 100 | 1.0 |
+| `charge_complete` | Charging. Battery at least 100 | Clear `charging`. Set `fully_recharged` | 0.1 |
 
 Driving and recharging each repeat as needed. The simulation step is 0.1.
-Guards control activation; they do not interrupt an already running action.
+Guards control activation. They do not interrupt an already running action.
 Consequently, a different consumption rate or action duration may cause the
 battery to pass below the threshold before the action ends. The threshold is
 not a guaranteed lower bound for arbitrary parameters.
@@ -111,7 +109,7 @@ Read the complete model in
 
 ## 3. Run the example
 
-Use the terminal and `.venv-review` environment from **Before you start**.
+Use the terminal and `.venv` environment from **Before you start**.
 Check the working directory and required files:
 
 <!-- test: battery-working-directory -->
@@ -122,7 +120,7 @@ ls pyproject.toml examples/monte_carlo/03_battery_charging/net.yaml examples/mon
 ```
 
 `pwd` should print your checkout path. `ls` should list all three files. If either
-check fails, correct `RAPN_ROOT` before continuing; stay in the checkout root.
+check fails, correct `RAPN_ROOT` before continuing. Stay in the checkout root.
 
 Generate both configurations and all figures:
 
@@ -134,7 +132,7 @@ python examples/monte_carlo/03_battery_charging/illustrate.py \
 
 No display, ROS installation or robot is required. The script runs fewer than
 1,000 steps per configuration. It writes CSV data and static figures to the
-chosen directory; rerunning it replaces files with the same names there.
+chosen directory. Rerunning it replaces files with the same names there.
 
 ??? example "See expected terminal output"
 
@@ -160,14 +158,14 @@ Both configurations use initial energy 70, driving consumption rate 5, threshold
 | 10 | 8.1 | 15.2 | 100 |
 
 These are simulator observation times from `summary.csv`, rounded to one decimal
-place. The ideal driving phase lasts `(70 - 30) / 5 = 8` time units; replenishing
+place. The ideal driving phase lasts `(70 - 30) / 5 = 8` time units. Replenishing
 70 units requires 14 or 7 units of charging time. The two short switching actions
 account for the remaining 0.2 units in this example. General timing interpretation
 is discussed in [simulation-step sensitivity](../time-step-sensitivity.md).
 
 Doubling the charging rate shortens this cycle by 7 time units. It does not halve
 the entire cycle: driving and switching still take time. This result follows from
-the constant-rate model; it is not a prediction for a particular battery.
+the constant-rate model. It is not a prediction for a particular battery.
 
 ## 5. Inspect and modify the experiment
 
@@ -219,7 +217,7 @@ all other values unchanged.
 We will repeat the earlier comparison of charging rates 5 and 10 using your
 lower consumption rate. For each run, `illustrate.py` loads your model and sets
 `battery_charging_rate` to one of these two values in memory. This overrides the
-value loaded from YAML for that run; the file itself remains unchanged.
+value loaded from YAML for that run. The file itself remains unchanged.
 
 Use `--model` to select **your copy** and `--output` to keep the new results in a
 separate directory:
@@ -252,17 +250,17 @@ Next, [make consumption and charging rates depend on the current state](07-batte
 
 The figures on this page are generated by `illustrate.py` from `net.yaml`,
 with step 0.1, seed 42 and a first-recharge stopping rule. They illustrate this
-model; no paper experiment data is used.
+model. No paper experiment data is used.
 
 ## Optional network replay
 
 The [second replay example](06-trace-animation.md#a-second-example-battery-state)
 records 152 steps from this model and stops after the first charging cycle.
 It shows all four transitions looping through `idle`. A phase diagram explains
-control stages; it is not the RAPN topology. A battery plot shows a marking
+control stages. It is not the RAPN topology. A battery plot shows a marking
 variable updated by actions, not a declared resource limit. This optional
 workflow does not change the simulations or results above.
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T6. Connect a Pygame scene](03-pygame-scene.md) | [Next: T8. Variable energy rates](07-battery-variable-rates.md)
+[All tutorials](00-roadmap.md) - [Previous: T6. Connect a Pygame scene](03-pygame-scene.md) - [Next: T8. Variable energy rates](07-battery-variable-rates.md)

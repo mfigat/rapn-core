@@ -1,22 +1,23 @@
 # T14. Your own model and study
 
-**Build (Expert)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Build (Expert)** - [All 15 tutorials and learning paths](00-roadmap.md)
+
+**What you will learn:** Move a small rover task model and study outside the source checkout. Keep model inputs, seeds and reports together so the same method scales to the sample-return mission.
 
 This walkthrough reuses `examples/campaign/01_architecture_comparison/`.
-It takes a few minutes on a typical laptop and needs only the base package;
-plots are optional. The example is a small architecture comparison, independent
+It takes a few minutes on a typical laptop and needs only the base package.
+Plots are optional. The example is a small architecture comparison, independent
 of any paper companion repository.
 
 ## 1. Install RAPN Core
 
-Open a Bash terminal (Linux/macOS or WSL) with Python 3.10+. Replace the checkout
-path below if yours differs. This tutorial deliberately uses a regular package
+Open a Bash terminal (Linux/macOS or WSL) with Python 3.10+ in your checkout,
+next to `pyproject.toml`. This tutorial deliberately uses a regular package
 installation to verify that the generated project works independently of the
 checkout. It uses a separate environment, `.venv-study`, so it does not change
 the editable environment used by the other tutorials.
 
 ```bash
-cd "$HOME/git/rapn-core"
 export RAPN_ROOT="$PWD"
 python3 -m venv .venv-study
 source "$RAPN_ROOT/.venv-study/bin/activate"
@@ -25,7 +26,7 @@ python -c "import rapn; print(rapn.__file__)"
 ```
 
 This regular installation copies the package into the environment. The model
-project can live outside the checkout; keep the environment active after changing
+project can live outside the checkout. Keep the environment active after changing
 directory. If another checkout is selected by `PYTHONPATH`, remove that setting.
 See [installation](../installation.md) for Windows activation and dependencies.
 
@@ -71,7 +72,7 @@ Open `net.yaml` and `MODEL.md`. One token starts in `Ready`. The `ExecuteMission
 transition takes 2 simulated seconds and finishes in `Done` with probability
 0.95, or in `Failed` otherwise. The engine step is 0.1 seconds and the example
 sets its engine seed to 42. There are no resource flows in this deliberately
-small model; the [battery tutorial](07-battery-cycle.md) demonstrates those.
+small model. The [battery tutorial](07-battery-cycle.md) demonstrates those.
 
 <!-- test: external-single -->
 ```bash
@@ -107,7 +108,7 @@ PY
     for the CSV records and `MODEL.md` for the generated model reference.
 
 The transition event log records completion time. Sampled trace timestamps
-include engine observation steps; see [simulation-step semantics](../time-step-sensitivity.md).
+include engine observation steps. See [simulation-step semantics](../time-step-sensitivity.md).
 A successful single run demonstrates execution, not a probability estimate.
 
 ## 4. Run Monte Carlo
@@ -119,7 +120,7 @@ rapn-mc --config mc.yaml
 
 The configuration performs 20 runs at one parameter combination, with master
 seed 42 and one worker. Results appear in `generated/mc/`: `summary.csv` and
-`summary.json` contain individual outcomes and seeds; `stats.json` contains
+`summary.json` contain individual outcomes and seeds. `stats.json` contains
 aggregate and per-configuration statistics, including interval estimates.
 
 <!-- test: external-mc-results -->
@@ -135,12 +136,28 @@ PY
 
 ??? example "See the Monte Carlo result"
 
-    The printed status counts total 20. The configured seed fixes the trials;
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    [MC] Summary
+    Runs:             20
+    Success rate:     1.000
+    Failure rate:     0.000
+    Timeout rate:     0.000
+    Deadlock rate:    0.000
+    Mean final time:  2.000000
+    P95 final time:   2.000000
+    Output dir:       <project>/generated/mc
+    Analysis CSV:     <project>/generated/mc/parameter_effects.csv
+    HTML report:      <project>/generated/mc/report.html
+    ```
+
+    The printed status counts total 20. The configured seed fixes the trials.
     inspect `generated/mc/summary.csv` to see each outcome and its seed.
     The assertion block checks the run count and allowed outcome categories.
 
 The model's 0.95 completion probability is an input. An observed success fraction
-is an estimate from this small sample; it need not equal 0.95. Interpret it with
+is an estimate from this small sample. It need not equal 0.95. Interpret it with
 its uncertainty, as explained in [statistics](../mc_statistics.md).
 
 ## 5. Compare architecture alternatives
@@ -171,6 +188,30 @@ PY
 
 ??? example "See the campaign result"
 
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    [Campaign] Summary
+    - premium_architecture: <project>/net.yaml -> <project>/generated/campaign/premium_architecture
+    - simple_architecture: <project>/net.yaml -> <project>/generated/campaign/simple_architecture
+    ========================================================================
+    Campaign scenario: premium_architecture
+    Model: <project>/net.yaml
+    Output: <project>/generated/campaign/premium_architecture
+    ========================================================================
+    ========================================================================
+    Campaign scenario: simple_architecture
+    Model: <project>/net.yaml
+    Output: <project>/generated/campaign/simple_architecture
+    ========================================================================
+    [COMPLETION FAILED] time=2.50, transition=ExecuteMission, r=0.926, completion_prob=0.850
+
+    [Campaign] Summary
+    - premium_architecture: runs=20, success=1.000, output=<project>/generated/campaign/premium_architecture
+    - simple_architecture: runs=20, success=0.950, output=<project>/generated/campaign/simple_architecture
+    Campaign summary: <project>/generated/campaign/campaign_summary.csv
+    ```
+
     The printed table has two rows, `premium_architecture` and
     `simple_architecture`, each with `total_runs=20`. Rates and final times are
     measured outputs from those 40 runs. Open `generated/campaign/index.html`
@@ -179,7 +220,7 @@ PY
 The premium alternative has shorter modeled durations and higher specified
 reliabilities. The summary combines all four configurations within each scenario.
 Inspect each scenario's `stats.json` and `summary.csv` to compare equal parameter
-settings. `mean_final_time` includes failed runs; it is not the mean successful
+settings. `mean_final_time` includes failed runs. It is not the mean successful
 completion time. The per-configuration statistics distinguish these populations.
 Five repetitions per configuration are an execution check, not strong evidence
 that one architecture is superior. Both duration and reliability vary here, so
@@ -207,12 +248,12 @@ rapn-campaign --config campaign.yaml --runs 200 --output-dir generated/campaign-
 
 That command runs 1,600 simulations: 200 per combination, four combinations
 per scenario, two scenarios. Record the package version, configurations and
-seeds alongside results. Reusing an output path can replace previous files;
-choose a new path when preserving an experiment.
+seeds alongside results. Reusing an output path can replace previous files.
+Choose a new path when preserving an experiment.
 
 Model paths in these configurations are resolved relative to their YAML file.
-Monte Carlo and campaign output paths are also relative to their configuration;
-single-run output paths and explicit CLI output overrides are relative to the
+Monte Carlo and campaign output paths are also relative to their configuration.
+Single-run output paths and explicit CLI output overrides are relative to the
 current working directory. Running from the project directory makes these agree.
 For another working directory, pass absolute configuration and output paths.
 
@@ -221,4 +262,4 @@ and protocols belong in their [separate companion](../research-applications.md).
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T13. One model, three workflows](11-shared-model.md) | [Next: T15. Replay recorded executions](06-trace-animation.md)
+[All tutorials](00-roadmap.md) - [Previous: T13. One model, three workflows](11-shared-model.md) - [Next: T15. Replay recorded executions](06-trace-animation.md)

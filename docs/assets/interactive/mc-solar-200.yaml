@@ -1,0 +1,19 @@
+model: models/solar-200.yaml
+runs: 100
+steps: 2000
+seed: 42
+max_time: 600
+workers: 1
+save_final_marking: true
+success:
+  places:
+    Delivered:
+      ge: 10
+failure:
+  places:
+    Failed: 1
+report:
+  html: false
+  analysis: false
+  plots: false
+output_dir: results/solar-200

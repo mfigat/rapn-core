@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import random
 import tempfile
 import zipfile
 from importlib.metadata import version
@@ -49,12 +50,22 @@ def model(capacity, design="battery", stochastic=False):
     )
 
 
-MISSION_CAPACITIES = (30, 40, 50)
+MISSION_CAPACITIES = (30, 40, 50, 100)
 MISSION_STEPS = (0.5, 0.1, 0.05)
 MISSION_VARIANTS = (("standard", 1.0), ("quadratic", 0.5), ("quadratic", 1.0), ("quadratic", 2.0))
 
 
-def mission_model(capacity, profile="standard", delta_t=0.5, speed=1.0):
+def mission_model(
+    capacity,
+    profile="standard",
+    delta_t=0.5,
+    speed=1.0,
+    samples=1,
+    design="battery",
+    stochastic=False,
+    charger=0,
+    threshold=70,
+):
     if capacity <= 0 or speed <= 0 or delta_t <= 0:
         raise ValueError("Capacity, speed and simulation step must be positive")
     if profile not in {"standard", "quadratic"}:
@@ -73,15 +84,42 @@ def mission_model(capacity, profile="standard", delta_t=0.5, speed=1.0):
             transition["resource_rates"]["energy"] = (
                 "-(idle_power + drag_factor * v**2)" if profile == "quadratic" else -2.0
             )
+    result["marking"].update(target_samples=samples, energy_max=capacity)
+    if samples > 1:
+        result["transitions"][-1]["output_arcs"]["Ready"] = 1
+    result["transitions"][0]["guard"] = "Delivered < target_samples"
+    for t in result["transitions"]:
+        t["completion_probability"] = 0.995 if stochastic else 1.0
+        if t["name"] != "Collect" and samples > 1:
+            t.update(sigma=2.0 / speed, distribution="uniform")
+        if design != "battery" and t["name"] != "Collect":
+            t["resource_rates"]["energy"] = -({"solar": 0.75, "rtg": 0.2}[design])
+    if charger:
+        result["marking"].update(charge_threshold=threshold)
+        result["transitions"][0]["guard"] += " and energy > charge_threshold"
+        result["transitions"].append(
+            dict(
+                name="Recharge",
+                duration=1.0,
+                input_arcs={"Ready": 1},
+                output_arcs={"Ready": 1},
+                guard=f"Delivered < target_samples and energy <= charge_threshold and energy <= energy_max - {charger}",
+                resource_rates={"energy": charger},
+                resource_limits={"energy": [0, capacity]},
+            )
+        )
     return result
 
 
-def mission_key(capacity, profile, delta_t, speed=1.0):
-    suffix = f"-v{speed:g}" if profile == "quadratic" else ""
+def mission_key(capacity, profile, delta_t, speed=1.0, samples=1):
+    suffix = (f"-v{speed:g}" if profile == "quadratic" else "") + (
+        f"-n{samples}" if samples != 1 else ""
+    )
     return f"mission-{capacity}-{profile}{suffix}-dt{delta_t:g}".replace(".", "p")
 
 
 def replay(path):
+    random.seed(42)
     sim = build_simulator_from_yaml(path, rng_seed=42)
     frames = []
 
@@ -122,11 +160,11 @@ def generate(destination=DEST):
     models = destination / "models"
     models.mkdir(exist_ok=True)
     data = {
-        "schema": 3,
+        "schema": 4,
         "mission_cases": {},
         "core_version": version("rapn-core"),
         "seed": 42,
-        "runs_per_configuration": 50,
+        "runs_per_configuration": 100,
         "replays": {},
         "experiments": {},
         "hashes": {},
@@ -140,39 +178,51 @@ def generate(destination=DEST):
     for capacity in MISSION_CAPACITIES:
         for profile, speed in MISSION_VARIANTS:
             for delta_t in MISSION_STEPS:
-                key = mission_key(capacity, profile, delta_t, speed)
-                path = models / f"{key}.yaml"
-                path.write_text(
-                    yaml.safe_dump(
-                        mission_model(capacity, profile, delta_t, speed), sort_keys=False
+                for samples in (1, 5, 10):
+                    key = mission_key(capacity, profile, delta_t, speed, samples)
+                    path = models / f"{key}.yaml"
+                    path.write_text(
+                        yaml.safe_dump(
+                            mission_model(capacity, profile, delta_t, speed, samples),
+                            sort_keys=False,
+                        )
                     )
-                )
-                data["replays"][key] = replay(path)
-                data["mission_cases"][key] = {
-                    "capacity": capacity,
-                    "profile": profile,
-                    "delta_t": delta_t,
-                    "speed": speed,
-                    "drive_rate": 1 + speed**2 if profile == "quadratic" else 2.0,
-                    "collect_rate": 1.0,
-                    "durations": {"Drive": 10.0 / speed, "Collect": 5.0, "Return": 10.0 / speed},
-                    "model": f"models/{key}.yaml",
-                }
+                    data["replays"][key] = replay(path)
+                    data["mission_cases"][key] = {
+                        "capacity": capacity,
+                        "profile": profile,
+                        "delta_t": delta_t,
+                        "speed": speed,
+                        "samples": samples,
+                        "drive_rate": 1 + speed**2 if profile == "quadratic" else 2.0,
+                        "collect_rate": 1.0,
+                        "durations": {
+                            "Drive": 10.0 / speed,
+                            "Collect": 5.0,
+                            "Return": 10.0 / speed,
+                        },
+                        "model": f"models/{key}.yaml",
+                    }
     with tempfile.TemporaryDirectory(prefix="rapn-tutorial-") as temporary:
-        for capacity in (10, 18):
+        for capacity in (100, 200):
             for design in DESIGNS:
                 key = f"{design}-{capacity}"
                 path = models / f"{key}.yaml"
-                path.write_text(yaml.safe_dump(model(capacity, design, True), sort_keys=False))
+                path.write_text(
+                    yaml.safe_dump(
+                        mission_model(capacity, samples=10, design=design, stochastic=True),
+                        sort_keys=False,
+                    )
+                )
                 cfg = dict(
                     model=f"models/{key}.yaml",
-                    runs=50,
-                    steps=100,
+                    runs=100,
+                    steps=2000,
                     seed=42,
-                    max_time=50,
+                    max_time=600,
                     workers=1,
                     save_final_marking=True,
-                    success={"places": {"Delivered": 1}},
+                    success={"places": {"Delivered": {"ge": 10}}},
                     failure={"places": {"Failed": 1}},
                     report={"html": False, "analysis": False, "plots": False},
                     output_dir=f"results/{key}",
@@ -198,7 +248,7 @@ def generate(destination=DEST):
         data["hashes"][str(path.relative_to(destination))] = hashlib.sha256(
             path.read_bytes()
         ).hexdigest()
-    (destination / "data.json").write_text(json.dumps(data, indent=2) + "\n")
+    (destination / "data.json").write_text(json.dumps(data, separators=(",", ":")) + "\n")
     with zipfile.ZipFile(destination / "tutorial-inputs.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(destination.rglob("*.yaml")) + [destination / "data.json"]:
             info = zipfile.ZipInfo(str(path.relative_to(destination)), (2026, 12, 18, 0, 0, 0))
@@ -229,4 +279,4 @@ if __name__ == "__main__":
         print(f"Mission model written to: {output}")
     else:
         generate()
-        print("Tutorial data: 36 deterministic replays and 300 seeded MC runs generated")
+        print("Tutorial data: 144 seeded mission replays and 600 MC runs generated")

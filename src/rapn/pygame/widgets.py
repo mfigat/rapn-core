@@ -17,7 +17,7 @@ PALETTE = [
 ]
 
 AXIS_LEFT_W = 52
-LEGEND_W = 130
+LEGEND_W = 180
 BOTTOM_PAD = 58
 
 MAX_LABEL_LEN_TRUNCATED = 10  # max length for labels in legends and panels before truncation
@@ -33,9 +33,12 @@ def truncate(s: str, max_len: int = 16) -> str:
 
 
 class LiveChart:
-    def __init__(self, series: list[str], max_points: int = MAX_POINTS):
+    def __init__(
+        self, series: list[str], max_points: int = MAX_POINTS, history_time_window: float = 60.0
+    ):
         self.series = series
         self.max_points = max_points
+        self.history_time_window = max(0.0, float(history_time_window))
         self.t = deque()
         self.y = {k: deque() for k in series}
         self.font = None
@@ -49,9 +52,10 @@ class LiveChart:
                 v = 0.0
             self.y[k].append(v)
 
-        max_stored = max(self.max_points * 5, 5000)
-
-        while len(self.t) > max_stored:
+        # Keep the entire displayed time interval even for high-rate models.
+        # Preserve one boundary sample; storage is bounded by simulation time.
+        cutoff = float(t) - self.history_time_window
+        while len(self.t) > 2 and self.t[1] < cutoff:
             self.t.popleft()
             for values in self.y.values():
                 values.popleft()
@@ -233,11 +237,18 @@ class LiveChart:
             legend_y = plot.top + i * 18
 
             last_value = self.y[k][-1] if self.y[k] else 0.0
-            label = truncate(str(k), MAX_LABEL_LEN_TRUNCATED)
             value = self._fmt_value(last_value)
-
+            suffix = f": {value}"
+            # Measure pixels, including the value, instead of assuming a fixed
+            # character count will fit every font and number format.
+            width = LEGEND_W - 10
+            label = str(k)
+            while label and self.font.size(label + suffix)[0] > width:
+                label = label[:-1]
+            if label != str(k):
+                label = label[:-1] + "…" if label else ""
             surf.blit(
-                self.font.render(f"{label}: {value}", True, col),
+                self.font.render(label + suffix, True, col),
                 (legend_x, legend_y),
             )
 
@@ -402,7 +413,8 @@ class TimelinePanel:
             names = []
         else:
             t0, t1 = self._compute_time_window(entries, t0, t1)
-            visible = self._filter_visible(entries, t0, t1)[-self.max_points :]
+            # Keep the full time window, even when fast transitions exceed max_points.
+            visible = self._filter_visible(entries, t0, t1)
             names = self._compute_names(visible) if visible else []
 
         plot, legend_x, lane_h = self._layout(rect, names)

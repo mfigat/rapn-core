@@ -12,6 +12,7 @@ import math
 
 class ExternalExecutionMixin:
     def external_execution(self, execution_id):
+        """Return the active external execution with this ID, or None if absent."""
         return next(
             (
                 t
@@ -22,6 +23,7 @@ class ExternalExecutionMixin:
         )
 
     def resource_reservations(self):
+        """Refresh and return a copy of remaining resource commitments in model units."""
         self.reserve_resources()
         return dict(self._reserved_resources)
 
@@ -87,6 +89,8 @@ class ExternalExecutionMixin:
     def advance_external(self, execution_id, elapsed):
         """Account observed time; False means this execution is already terminal.
 
+        ``elapsed`` is seconds since dispatch on the host's monotonic clock.
+        Return True while active; unknown/terminal IDs return False.
         The deadline is exclusive for success: a result at or after the bound
         times out. Repeated equal observations are idempotent; backwards or
         nonfinite observations are errors. Validate all resources before mutation.
@@ -121,7 +125,11 @@ class ExternalExecutionMixin:
         return True
 
     def complete_external(self, execution_id, *, succeeded, reason="external result"):
-        """Complete exactly once after advance_external has accounted result time."""
+        """Complete once after advance_external has accounted result time.
+
+        Return True when completed, False for unknown, terminal or inhibited IDs.
+        ``succeeded`` selects normal versus failure outputs.
+        """
         active = self.external_execution(execution_id)
         if active is None:
             return False
@@ -133,6 +141,11 @@ class ExternalExecutionMixin:
         return True
 
     def cancel_external(self, execution_id, *, reason="cancelled", failure_outputs=True):
+        """Cancel and release reservations; return False for unknown/terminal IDs.
+
+        Failure outputs are produced unless explicitly disabled. No elapsed time
+        is inferred; account host time with advance_external before cancellation.
+        """
         active = self.external_execution(execution_id)
         if active is None:
             return False

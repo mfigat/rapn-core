@@ -1,138 +1,145 @@
 # T13. One model, three workflows
 
-**Build (Expert)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Build (Expert)** - [All 15 tutorials and learning paths](00-roadmap.md)
+
+**What you will learn:** Use one repeated sample-return YAML in a terminal, Pygame and Monte Carlo. Identify which files change presentation or experiment settings and which define the robot.
 
 ## Before you start
 
-Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
-and a source checkout of RAPN Core; a wheel alone does not include these repository
-examples. Replace the first path if your checkout is elsewhere. Run this block
-at the start of each new terminal session:
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core
+checkout, next to `pyproject.toml`. Complete [installation](../installation.md)
+once, then reuse its `.venv` for this tutorial. A wheel installation alone does
+not include these repository examples.
 
 ```bash
-cd "$HOME/git/rapn-core"
 export RAPN_ROOT="$PWD"
-source "$RAPN_ROOT/.venv-review/bin/activate"
+source "$RAPN_ROOT/.venv/bin/activate"
 python -c "import rapn; print('RAPN environment: ready')"
 ```
 
-??? info "First visit: create the environment before activating it"
-
-    If `.venv-review/bin/activate` does not exist, run the following from the
-    checkout, then repeat the activation block above. Installation needs internet
-    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
-
-    ```bash
-    python3 -m venv .venv-review
-    source .venv-review/bin/activate
-    python -m pip install -e '.[dev,viz,pygame]'
-    python -m pip check
-    ```
-
-    Expected final line: `No broken requirements found.` Installation progress
-    and versions vary. See [installation](../installation.md) for platform details.
-
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
-YAML are file contents, not terminal commands. Run command blocks in order;
-reusing a result directory may replace its files. Choose a new output directory
+YAML are file contents, not terminal commands. Run command blocks in order.
+Reusing a result directory may replace its files. Choose a new output directory
 to preserve an earlier run.
 
-The sample-return project maintains its graph in `examples/sample_return/net.yaml`.
-The generator writes explicit variants and a manifest of parameter differences.
-Headless execution, Pygame, and a campaign all use those generated inputs.
+“One model, three workflows” means loading the same RAPN YAML in a terminal,
+in a Pygame scene, and in a Monte Carlo experiment. The clients choose how to
+run or display it. They do not each implement a different robot.
 
-## 1. Generate and validate the shared inputs
+We return to T2's sample-return mission and let it repeat. A 100-unit battery
+must support a five-sample goal. Return increments Delivered and restores Ready.
+Travel duration varies from 8 to 12 seconds independently on each leg. Collection
+takes 5 seconds. The GUI includes a smooth schematic view of task progress.
 
-Run in the activated terminal from the checkout root. The output directory must
-not exist; choose a different name if you already ran this exercise.
-
-```bash
-python examples/sample_return/validate_example.py --output generated/sample-return
-```
-
-??? example "See the validation result"
-
-    The terminal prints a JSON object and saves `generated/sample-return/validation.json`.
-    Its `nominal` entry has 17 states, time 8, `Delivered=1`, energy 4.
-    Its `limited` entry has 11 states, time 5, `Delivered=0`, energy 2.
-    It also checks nine speed/initial-energy combinations. An assertion failure
-    would indicate disagreement between the compared execution paths.
-
-## 2. Run the nominal model headlessly
+## 1. Prepare the shared inputs
 
 ```bash
-rapn --config generated/sample-return/run-nominal.yaml
+python examples/mission_lab/prepare.py --output generated/mission-lab-t13
 ```
 
-??? example "See the single execution"
+??? example "See the generated inputs"
 
-    The final marking contains `Delivered=1` and `energy=4` at time 8.
-    The command reports its trace directory. Inspect the CSV files there; the
-    separately generated `trace-nominal.json` is the validation script's state list.
+    ```text
+    Mission, run, scene, MC and campaign inputs written to: generated/mission-lab-t13
+    ```
 
-## 3. Inspect the limited model in Pygame
+Open `mission.yaml`, `run.yaml`, `scene.yaml` and `mc.yaml`. The terminal and
+Monte Carlo configurations point to `mission.yaml`. The smooth T6 viewer
+`scene.yaml` points to `mission-view.yaml`, generated from the same task graph
+with a finer 0.02 s time step instead of 0.5 s. For an exact same-file comparison,
+copy the scene and change its model path as shown below. Use a fresh output
+directory if you already generated this project.
+
+## 2. Follow the mission in the terminal
 
 ```bash
-rapn-pygame generated/sample-return/scene-limited.yaml
+rapn --config generated/mission-lab-t13/run.yaml
 ```
 
-??? example "See the limited mission"
+The terminal prints the marking after each step. Watch `Delivered` increment
+when Return finishes, `Ready` reappear and energy decline on the next trip.
+With this budget the five-sample goal is infeasible. A stop with two delivered
+samples is partial delivery, not a simulator error. Random travel draws can
+change the exact final energy/time between standalone runs.
 
-    Press Space to start. The rover collects the sample but cannot start Return:
-    only 2 energy units remain and Return requires 6. This is the intended
-    limited-budget outcome. Press R to reset, S to step, and Q/Esc to close.
-    Close the window before issuing the next terminal command.
+??? example "See terminal output structure"
 
-![Actual shared-model Pygame scene at its limited-energy endpoint](../assets/tutorials/pygame-shared-model.png)
+    The printed fields include these entries (other markings omitted):
 
-## 4. Run the campaign and inspect its report
+    ```text
+    'Ready': 1, 'AtSample': 0, 'Collected': 0, 'Delivered': 0, 'Failed': 0, 'energy': 100
+    ```
+
+    At subsequent Return completions, `Delivered` advances to 1 and then 2.
+    The command reports files under
+    `generated/mission-lab-t13/single-run/trace_mission/`.
+
+## 3. Inspect the same mission in Pygame
 
 ```bash
-rapn-campaign --config generated/sample-return/campaign.yaml
+python -m pip install -e '.[pygame]'
+python - <<'PYTHON'
+from pathlib import Path
+import yaml
+folder = Path("generated/mission-lab-t13")
+scene = yaml.safe_load((folder / "scene.yaml").read_text())
+scene["model"] = "mission.yaml"
+scene["simulation"]["steps_per_second"] = 2
+(folder / "scene-shared.yaml").write_text(yaml.safe_dump(scene, sort_keys=False))
+PYTHON
+rapn-pygame generated/mission-lab-t13/scene-shared.yaml
 ```
 
-??? example "See the campaign result"
+Space starts/pauses, S advances one step and R resets. The default playback is
+two simulation steps per real second. Use +/− to change playback speed. Q/Esc
+closes the window. This exact same-file run has visible 0.5 s position increments.
+For smooth display, open `scene.yaml` instead: it uses the finer time step.
+Both views show schematic task progress, not a physical rover trajectory.
 
-    The campaign completes 120 trials and prints each scenario's run count,
-    success rate and output directory, followed by the path to `campaign_summary.csv`.
-    Open `index.html` beside that CSV for the overview. The complete reporting
-    setup, local HTTP server and scenario panels are explained in
-    [T11. Graphical campaign reports](05-campaigns.md#generate-a-campaign-dashboard-with-scenario-reports).
+![Recorded Pygame rendering of the repeated mission](../assets/tutorials/sample-mission-poster.png){ .rapn-animation data-animation="sample-mission.gif" loading="lazy" decoding="async" width="960" height="615" }
 
-## What the comparison establishes
+*Actual frames from the smooth `scene.yaml` variant (0.02 s step), not the
+coarse `scene-shared.yaml` comparison. Separate runs and different time steps
+need not have identical time/energy histories.*
 
-Validation compares 17 nominal and 11 limited states between the headless simulator
-and Pygame adapter, including time zero. With initial energy 18, delivery occurs at
-time 8 with 4 remaining. With initial energy 10, collection finishes at time 5 with
-2 remaining, insufficient for the return cost of 6. The scene is symbolic; its
-screen coordinates do not define additional physical dynamics.
+## 4. Evaluate the same model with Monte Carlo
 
-The default campaign performs 120 trials: three travel profiles, two initial
-energies, and 20 repetitions. The three profiles retain one graph and use
-completion probability 0.92 instead of the deterministic runs' probability 1.
-The example README documents generation of a separate 6,000-trial configuration.
-Use a new destination when generating inputs again.
+```bash
+python -m pip install -e '.[viz]'
+rapn-mc --config generated/mission-lab-t13/mc.yaml
+xdg-open generated/mission-lab-t13/mc-results/report.html
+```
 
-| Material | Purpose | Trials |
-| --- | --- | ---: |
-| Interactive architecture lab | Prerecorded teaching data for battery/solar/rtg | 300 |
-| Shared sample-return quick campaign | Runnable introduction with A/B/C profiles | 120 |
-| Full SoftwareX configuration | Separate reproducibility experiment | 6,000 |
-| RA-L companion S1-S15 | Research protocols; full execution requires separate verification | 58,000 planned |
 
-Browser tutorials replay saved engine data; they do not execute the RAPN engine in
-JavaScript. A quick demonstration does not establish reproduction of the larger
-experiments.
+??? example "See the shared-model Monte Carlo summary"
 
-**Exercise:** use the generated fixed-distance speed variants at initial energy 24.
-For speeds 1, 1.5, and 2, both travel duration and power derive from the same speed.
-Which delivers by time 6? Which retains a positive reserve? Read `validation.json`
-and explain why these are different design requirements.
+    ```text
+    [MC] Summary
+    Runs:             40
+    Success rate:     0.000
+    Failure rate:     0.000
+    Timeout rate:     0.000
+    Deadlock rate:    0.000
+    Mean final time:  38.312500
+    P95 final time:   54.000000
+    Output dir:       <checkout>/generated/mission-lab-t13/mc-results
+    Analysis CSV:     <checkout>/generated/mission-lab-t13/mc-results/parameter_effects.csv
+    HTML report:      <checkout>/generated/mission-lab-t13/mc-results/report.html
+    ```
 
-Continue with [report inspection](05-campaigns.md) and
-[charging admission](07-battery-resource-limits.md).
+There are 40 trials: initial energy 50/100 and 20 repetitions each. The model's
+capacity stays 100. Open **Runs** and compare `Delivered` and energy, then group
+by initial energy. The seeded MC runner controls both random streams. Its batch
+is repeatable, while the GUI uses its own seeded realization. Matching the seed alone does not
+make different integration time steps identical.
+
+The charger models generated beside `mission.yaml` are explicit extensions for
+[T11](05-campaigns.md#sample-return-with-charger-policies). They add Recharge and
+compare threshold/rate choices. They are not silently substituted in the three
+commands above. None of these teaching runs reproduces the RA-L campaign.
+
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T12. Build a modular model](07-battery-modules.md) | [Next: T14. Your own model and study](08-external-projects.md)
+[All tutorials](00-roadmap.md) - [Previous: T12. Build a modular model](07-battery-modules.md) - [Next: T14. Your own model and study](08-external-projects.md)

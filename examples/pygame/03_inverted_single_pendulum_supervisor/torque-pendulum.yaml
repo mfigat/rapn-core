@@ -1,0 +1,59 @@
+metadata:
+  description: Illustrative fixed-pivot torque pendulum, not a cart-pole physical
+    validation
+delta_t: 0.02
+selection_policy: priority
+marking:
+  Running: 1
+  Done: 0
+  Failed: 0
+  theta: 3.141592653589793
+  omega: 0.05
+  u: 0
+  dt: 0.02
+  g: 9.81
+  damping: 0.15
+  swing_gain: 0.0
+  balance_gain: 25.0
+  balance_damping: 8.0
+  stable_time: 0
+  time_used: 0
+  pivot_x: 380
+  pivot_y: 340
+  L: 180
+  mass_x: 380
+  mass_y: 520
+transitions:
+- name: Finish
+  duration: 0.02
+  priority: 100
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Done: 1
+  guard: stable_time >= 2
+- name: Timeout
+  duration: 0.02
+  priority: 90
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Failed: 1
+  guard: time_used >= 40
+- name: Control
+  duration: 0.02
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Running: 1
+  action_updates:
+    u: (-balance_gain * theta - balance_damping * omega) if abs(theta) < 0.6 and abs(omega)
+      < 3 else swing_gain * (2*g - (0.5*omega**2 + g*(cos(theta)+1))) * (1 if omega
+      >= 0 else -1)
+    omega: omega + (g*sin(theta) - damping*omega + clamp(u, -25, 25)) * dt
+    theta: wrap_pi(theta + omega * dt)
+    stable_time: stable_time + dt if abs(theta) <= 0.05 and abs(omega) <= 0.1 else
+      0
+    time_used: time_used + dt
+    mass_x: pivot_x + L*sin(theta)
+    mass_y: pivot_y - L*cos(theta)

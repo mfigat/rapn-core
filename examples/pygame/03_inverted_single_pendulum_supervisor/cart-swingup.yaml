@@ -1,0 +1,115 @@
+metadata:
+  description: 'Cart acceleration control: energy-based swing-up from rest below the
+    pivot, followed by continuous upright balance. Illustrative numerical model.'
+delta_t: 0.02
+selection_policy: priority
+marking:
+  Running: 1
+  Balanced: 0
+  Failed: 0
+  dt: 0.02
+  theta: 3.141592653589793
+  omega: 0.0
+  cart_position: 0.0
+  cart_velocity: 0.0
+  acceleration: 0.0
+  g: 9.81
+  length: 1.0
+  damping: 0.1
+  angle_gain: 35.0
+  angular_gain: 12.0
+  position_gain: 2.0
+  velocity_gain: 5.0
+  stable_time: 0.0
+  time_used: 0.0
+  pivot_x: 380.0
+  pivot_y: 420.0
+  mass_x: 380.0
+  mass_y: 600.0
+  balance_mode: 0
+  swing_gain: 0.25
+  swing_position_gain: 2.0
+  swing_velocity_gain: 1.0
+  energy_boost: 0.5
+  energy_error: -19.62
+  kick_acceleration: 3.0
+  kick_duration: 0.3
+  cart_target: 0.0
+  push_acceleration: 0.0
+  control_acceleration: 0.0
+  push_strength: 8
+  push_direction: 0
+  applied_push: 0.0
+transitions:
+- name: RailLimit
+  duration: 0.02
+  priority: 110
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Failed: 1
+  guard: abs(cart_position) >= 2
+- name: SwingUp
+  duration: 0.02
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Running: 1
+  guard: balance_mode == 0
+  action_updates:
+    balance_mode: (1 if abs(theta) < 0.35 and abs(omega) < 2 else 0) if balance_mode
+      == 0 else (0 if abs(theta) > 0.8 else 1)
+    energy_error: 0.5*(length*omega)**2 + g*length*cos(theta) - g*length
+    control_acceleration: clamp(angle_gain*theta + angular_gain*omega + position_gain*(cart_position
+      - cart_target) + velocity_gain*cart_velocity, -15, 15) if balance_mode else
+      clamp(kick_acceleration if time_used < kick_duration else swing_gain*omega*cos(theta)*(energy_error
+      - energy_boost) - swing_position_gain*(cart_position - cart_target) - swing_velocity_gain*cart_velocity,
+      -15, 15)
+    applied_push: push_direction*push_strength if push_direction != 0 else push_acceleration
+    push_direction: '0'
+    acceleration: control_acceleration + applied_push
+    omega: omega + (g/length*sin(theta) - acceleration/length*cos(theta) - damping*omega)*dt
+    theta: wrap_pi(theta + omega*dt)
+    cart_velocity: cart_velocity + acceleration*dt
+    cart_position: cart_position + cart_velocity*dt
+    stable_time: stable_time + dt if abs(theta) <= 0.002 and abs(omega) <= 0.005 and
+      abs(cart_position - cart_target) <= 0.005 and abs(cart_velocity) <= 0.005 else
+      0
+    Balanced: 1 if stable_time >= 3 else 0
+    time_used: time_used + dt
+    pivot_x: 380 + 130*cart_position
+    mass_x: pivot_x + 180*sin(theta)
+    mass_y: pivot_y - 180*cos(theta)
+    push_acceleration: applied_push * (0.36787944117144233 ** (dt/0.15))
+- name: Balance
+  duration: 0.02
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Running: 1
+  guard: balance_mode == 1
+  action_updates:
+    balance_mode: (1 if abs(theta) < 0.35 and abs(omega) < 2 else 0) if balance_mode
+      == 0 else (0 if abs(theta) > 0.8 else 1)
+    energy_error: 0.5*(length*omega)**2 + g*length*cos(theta) - g*length
+    control_acceleration: clamp(angle_gain*theta + angular_gain*omega + position_gain*(cart_position
+      - cart_target) + velocity_gain*cart_velocity, -15, 15) if balance_mode else
+      clamp(kick_acceleration if time_used < kick_duration else swing_gain*omega*cos(theta)*(energy_error
+      - energy_boost) - swing_position_gain*(cart_position - cart_target) - swing_velocity_gain*cart_velocity,
+      -15, 15)
+    applied_push: push_direction*push_strength if push_direction != 0 else push_acceleration
+    push_direction: '0'
+    acceleration: control_acceleration + applied_push
+    omega: omega + (g/length*sin(theta) - acceleration/length*cos(theta) - damping*omega)*dt
+    theta: wrap_pi(theta + omega*dt)
+    cart_velocity: cart_velocity + acceleration*dt
+    cart_position: cart_position + cart_velocity*dt
+    stable_time: stable_time + dt if abs(theta) <= 0.002 and abs(omega) <= 0.005 and
+      abs(cart_position - cart_target) <= 0.005 and abs(cart_velocity) <= 0.005 else
+      0
+    Balanced: 1 if stable_time >= 3 else 0
+    time_used: time_used + dt
+    pivot_x: 380 + 130*cart_position
+    mass_x: pivot_x + 180*sin(theta)
+    mass_y: pivot_y - 180*cos(theta)
+    push_acceleration: applied_push * (0.36787944117144233 ** (dt/0.15))

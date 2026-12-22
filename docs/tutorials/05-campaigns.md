@@ -1,41 +1,33 @@
 # T11. Compare architecture campaigns
 
-**Explore (Intermediate)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Explore (Intermediate)** - [All 15 tutorials and learning paths](00-roadmap.md)
+
+**What you will learn:** Compare the sample-return rover’s speed, charger size and charging threshold under one trial protocol. Interpret scenario reports without confusing fast failure with fast delivery.
 
 ## Before you start
 
-Open a **terminal** (Bash on Linux/macOS, or WSL on Windows). Use Python 3.10+
-and a source checkout of RAPN Core; a wheel alone does not include these repository
-examples. Replace the first path if your checkout is elsewhere. Run this block
-at the start of each new terminal session:
+Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core
+checkout, next to `pyproject.toml`. Complete [installation](../installation.md)
+once, then reuse its `.venv` for this tutorial. A wheel installation alone does
+not include these repository examples.
 
 ```bash
-cd "$HOME/git/rapn-core"
 export RAPN_ROOT="$PWD"
-source "$RAPN_ROOT/.venv-review/bin/activate"
+source "$RAPN_ROOT/.venv/bin/activate"
 python -c "import rapn; print('RAPN environment: ready')"
 ```
 
-??? info "First visit: create the environment before activating it"
+This lesson creates graphical reports. Install the optional dependencies once
+in that environment:
 
-    If `.venv-review/bin/activate` does not exist, run the following from the
-    checkout, then repeat the activation block above. Installation needs internet
-    access. Use `.venv-review` for execution; a docs-only environment is insufficient.
-
-    ```bash
-    python3 -m venv .venv-review
-    source .venv-review/bin/activate
-    python -m pip install -e '.[dev,viz,pygame]'
-    python -m pip check
-    ```
-
-    Expected final line: `No broken requirements found.` Installation progress
-    and versions vary. See [installation](../installation.md) for platform details.
+```bash
+python -m pip install -e '.[viz]'
+```
 
 The activation check prints `RAPN environment: ready`. Unless a step explicitly
 changes directories, keep this terminal in **`$RAPN_ROOT`**. Code blocks labelled
-YAML are file contents, not terminal commands. Run command blocks in order;
-reusing a result directory may replace its files. Choose a new output directory
+YAML are file contents, not terminal commands. Run command blocks in order.
+Reusing a result directory may replace its files. Choose a new output directory
 to preserve an earlier run.
 
 A **campaign** is the layer above a single Monte Carlo configuration. It runs
@@ -87,13 +79,67 @@ rapn-campaign \
 
 ??? example "See the dry-run and small campaign results"
 
+    Captured terminal excerpt (paths shortened, progress/timing details omitted):
+
+    ```text
+    [Campaign] Summary
+    - premium_architecture: runs=8, success=1.000, output=<checkout>/generated/tutorial-t11/premium_architecture
+    - simple_architecture: runs=8, success=0.875, output=<checkout>/generated/tutorial-t11/simple_architecture
+    Campaign summary: <checkout>/generated/tutorial-t11/campaign_summary.csv
+    ```
+
     The dry-run lists `premium_architecture` and `simple_architecture` with
     resolved model paths. The actual run evaluates four parameter combinations
     per scenario with two repetitions each: **16 runs total**.
     Open `generated/tutorial-t11/index.html` for the campaign overview, or
     `campaign_summary.csv` for two scenario rows with `total_runs=8` each.
-    Success/failure are modeled outcomes; timeout would indicate an insufficient
+    Success/failure are modeled outcomes. Timeout would indicate an insufficient
     step budget. Scenario HTML reports are disabled in this small configuration.
+
+## Sample return with charger policies
+
+Now apply the same campaign mechanism to the rover from T2. Return puts the
+rover back at Ready and increments Delivered. The goal is five samples.
+Charging is available at base between trips. Generate a fresh project:
+
+```bash
+python examples/mission_lab/prepare.py --output generated/mission-lab-t11
+rapn-campaign --config generated/mission-lab-t11/campaign.yaml
+xdg-open generated/mission-lab-t11/campaign-results/index.html
+```
+
+Read `campaign.yaml`: four scenarios combine speeds 1/2 with charging rates 2/8.
+Each scenario tests charging thresholds 30/70, with 20 trials per threshold.
+That is **160 trials**, not a full research campaign. Travel time is 10/v with
+uniform half-width 2/v, travel power is 1+v² and collection takes 5 s at 1 unit/s.
+Action completion probability is 0.995. All units and coefficients are illustrative.
+
+??? example "See the charger campaign result"
+
+    Captured summary, with long checkout paths shortened:
+
+    ```text
+    [Campaign] Summary
+    - speed-1-charger-2: runs=40, success=0.450
+    - speed-1-charger-8: runs=40, success=0.450
+    - speed-2-charger-2: runs=40, success=0.500
+    - speed-2-charger-8: runs=40, success=0.500
+    Campaign summary: <checkout>/generated/mission-lab-t11/campaign-results/campaign_summary.csv
+    ```
+
+![Actual charger-campaign dashboard](../assets/tutorials/mission-chargers-report.png)
+
+Open a scenario's `report.html` from the dashboard. Group by `charge_threshold`
+and compare delivered samples, remaining energy and successful completion time.
+A low threshold can send the rover out without enough energy for the round trip.
+A stronger charger can reduce waiting time without changing mission success.
+Aggregate time includes failed/stalled trials, so filter for successful missions
+before interpreting it as delivery speed.
+
+Recharge repeats a one-second positive resource rate while energy is at/below
+the threshold. Its guard requires space for the full increment. This is a
+simple policy to compare, not an optimal or universally safe controller.
+See [T9](07-battery-resource-limits.md) for admission limitations.
 
 ## 2. Campaign YAML structure
 
@@ -279,7 +325,7 @@ The smoke run has eight trials in total. Only then substitute the path to your o
 
 The quick campaign above disables individual scenario HTML. To explore the
 complete reporting module, prepare a copy with **HTML, analysis and plots enabled**.
-Run from the checkout root in the active `.venv-review` terminal:
+Run from the checkout root in the active `.venv` terminal:
 
 <!-- test: campaign-report-config -->
 ```bash
@@ -347,9 +393,15 @@ python -m http.server 8017 --bind 127.0.0.1 --directory generated/tutorial-campa
 
 Expected: `Serving HTTP on 127.0.0.1 port 8017 ...`. Leave the terminal running
 and open [the campaign dashboard](http://127.0.0.1:8017/index.html).
-Stop this server with **Ctrl+C** after exploring; use another port if needed.
+Stop this server with **Ctrl+C** after exploring. Use another port if needed.
 
-![Actual campaign dashboard with two architecture scenarios](../assets/tutorials/campaign-report.png)
+
+![Campaign overview followed by the premium scenario report](../assets/showcase/campaign-report-tour.png){ .rapn-animation data-animation="campaign-report-tour.gif" loading="lazy" decoding="async" width="960" height="600" }
+
+
+*Animated tour of captured report screenshots: campaign overview → scenario summary → metrics and plots. Open the HTML dashboard to follow its links yourself.*
+
+[Open the full static campaign screenshot](../assets/tutorials/campaign-report.png)
 
 *Actual output from the 160-run example above. This screenshot is a preview of the
 HTML dashboard, not a separately drawn chart.*
@@ -363,7 +415,7 @@ HTML dashboard, not a separately drawn chart.*
 
 ![Detailed Monte Carlo panel reached from the premium scenario](../assets/tutorials/campaign-scenario-report.png)
 
-*The premium scenario panel contains 80 runs, including one failed run; use its
+*The premium scenario panel contains 80 runs, including one failed run. Use its
 full-run loader and filters as described in T10.*
 
 The output structure is:
@@ -389,8 +441,8 @@ generated/tutorial-campaign-report/
 
 Share the entire directory, not only `index.html`. If a scenario report link is
 unavailable, check its effective `report.html` setting and rerun into a new output
-directory. The two architecture grids differ in both duration and reliability;
-the aggregate comparison does not isolate a causal effect or rank real robots.
+directory. The two architecture grids differ in both duration and reliability.
+The aggregate comparison does not isolate a causal effect or rank real robots.
 
 ## 8. Paper experiments
 
@@ -418,4 +470,4 @@ See [complete outcome accounting](../reports.md#complete-outcome-accounting).
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T10. Monte Carlo experiments](04-monte-carlo.md) | [Next: T12. Build a modular model](07-battery-modules.md)
+[All tutorials](00-roadmap.md) - [Previous: T10. Monte Carlo experiments](04-monte-carlo.md) - [Next: T12. Build a modular model](07-battery-modules.md)

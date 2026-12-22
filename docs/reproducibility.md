@@ -22,6 +22,44 @@ full numerical results. Automated checks and their scope are described in
 [development](development.md); interactive checks are listed in the
 [manual checklist](release-checklist.md).
 
+## Implementation limits
+
+Core is not established as a generally equivalent implementation of every
+resource rule in the article. Its reservations use magnitudes, and timed
+admission checks the bound in the direction of the resource rate. See the
+[precise contract and examples](concepts.md#resource-admission-in-this-implementation).
+Three strict expected failures in `tests/test_resource_semantics_review.py`
+keep the signed-reservation and two-sided-admission differences visible.
+They are known limitations, not passing scientific-equivalence checks.
+Do not change these rules merely to make the suite green: that requires a
+separate scientific decision and a comparison of affected experiment results.
+
+## Representative historical replay
+
+This is the public summary of the validation report **Final representative
+historical reproduction — 2026-12-21**. The full report and execution evidence are
+retained locally at `release/local/historical-reproduction-2026-12-21/REPORT.md`
+and its adjacent `evidence/` directory; they are not bundled with this website.
+
+On 2026-12-21, five complete individual executions from the archived E1–E5
+campaign were replayed with the historical engine
+`cb72be01df1d3ed1be0496185b4e8b28f7207e77` and the current 0.2.0 candidate.
+S2/S3/S4 used historical run 650 (seed 220661337), S8 used run 300
+(seed 323169889), and S15 used the native E5 seed 42. Frozen model inputs,
+parameters, both RNG initializations, the 0.1 s step and stopping rules were
+preserved. E5 did not use Core's adapted campaign seed generator.
+
+All saved scientific fields, including final markings, agreed exactly with the
+archived records on both engines. Wall-clock time was excluded. The selected
+S4 mission failed as it did historically; the other four completed. Every run
+had zero recorded resource errors. This is representative historical
+compatibility, not reproduction of campaign statistics or formal equivalence.
+
+The companion's S4 model has a later charging-phase assignment change. Running
+that existing variant on both engines also matched the selected historical
+result exactly; this single case does not establish equivalence for all seeds
+or time steps. The original model and archived results were not changed.
+
 ## Separate research materials
 
 A separate **rapn-ral-2026** repository is prepared locally for the paper's models,

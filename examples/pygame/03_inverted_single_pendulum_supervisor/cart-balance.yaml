@@ -1,0 +1,64 @@
+metadata:
+  description: Illustrative acceleration-controlled cart balancing near upright; not
+    a swing-up or hardware validation.
+delta_t: 0.02
+selection_policy: priority
+marking:
+  Running: 1
+  Done: 0
+  Failed: 0
+  dt: 0.02
+  theta: 0.2
+  omega: 0.0
+  cart_position: 0.0
+  cart_velocity: 0.0
+  acceleration: 0.0
+  g: 9.81
+  length: 1.0
+  damping: 0.1
+  angle_gain: 35.0
+  angular_gain: 12.0
+  position_gain: 2.0
+  velocity_gain: 5.0
+  stable_time: 0.0
+  time_used: 0.0
+  pivot_x: 380.0
+  pivot_y: 420.0
+  mass_x: 415.760479543
+  mass_y: 243.588015989
+transitions:
+- name: Fail
+  duration: 0.02
+  priority: 110
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Failed: 1
+  guard: abs(cart_position) >= 2 or abs(theta) >= 1.2 or time_used >= 25
+- name: Finish
+  duration: 0.02
+  priority: 100
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Done: 1
+  guard: stable_time >= 2
+- name: Balance
+  duration: 0.02
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Running: 1
+  action_updates:
+    acceleration: clamp(angle_gain*theta + angular_gain*omega + position_gain*cart_position
+      + velocity_gain*cart_velocity, -15, 15)
+    omega: omega + (g/length*sin(theta) - acceleration/length*cos(theta) - damping*omega)*dt
+    theta: theta + omega*dt
+    cart_velocity: cart_velocity + acceleration*dt
+    cart_position: cart_position + cart_velocity*dt
+    stable_time: stable_time + dt if abs(theta) <= 0.02 and abs(omega) <= 0.05 and
+      abs(cart_position) <= 0.05 and abs(cart_velocity) <= 0.05 else 0
+    time_used: time_used + dt
+    pivot_x: 380 + 130*cart_position
+    mass_x: pivot_x + 180*sin(theta)
+    mass_y: pivot_y - 180*cos(theta)

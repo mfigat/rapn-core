@@ -11,6 +11,62 @@ No short check proves every possible model correct; the table below states what
 each check covers. The longer [laptop guide](local-testing.md) explains the
 individual learning tutorials.
 
+## Check CI before pushing
+
+Run this from the repository root with a Python environment containing PyYAML
+(the normal RAPN installation includes it):
+
+```bash
+python scripts/validation/check_ci.py
+```
+
+This requires Docker with an accessible running daemon, Git, Bash, internet
+access and space for the Python/Node images and isolated environments. The runner
+requires at least 10 GiB free in the evidence filesystem at startup (2 GiB in
+native mode) and stops before another job if less than 1 GiB remains. Docker's
+own storage also needs enough space. These thresholds are a guard, not a bound
+on total disk use. Pip downloads are not cached by the runner. It reads
+the Python matrix and Node version from the workflows, then runs the shared
+Python job for every matrix version, the documentation job and the application
+container check. The same Python and documentation job scripts run on GitHub.
+Images are built locally and never pushed. No deployment is performed.
+
+The runner copies the current contents of Git-tracked files, including uncommitted
+edits and staged new files, into a separate directory. It does not modify the
+checkout. **Stage new release files with `git add` first.** Untracked files stop
+the check to prevent a false success that depends on files absent from a clone.
+For a private note that deliberately stays outside Git, use an exact exclusion:
+
+```bash
+python scripts/validation/check_ci.py --exclude-untracked lista_uwag.txt
+```
+
+Each run prints its evidence directory, containing `source.json` with the commit,
+working-tree state and file hashes, per-job logs and `summary.json`. Use
+`--output /path/to/new-directory` to retain evidence in a chosen location.
+Failures name the log to inspect. Exit status **0** means all local jobs passed,
+**1** means a failure or unavailable prerequisite, and **2** means incomplete
+coverage. Long-running commands write progress to their job log.
+
+Without Docker, a partial check is available:
+
+```bash
+python scripts/validation/check_ci.py --native
+```
+
+This creates a fresh environment for the current Python, runs the shared Python
+job and, when the workflow's Node major version is installed, the documentation
+job. It always reports `INCOMPLETE` after successful checks because the remaining
+Python versions and application container were not checked. Native mode requires
+Linux/Bash, Python venv support and the system `dot` command.
+
+A local PASS is evidence for this file snapshot, not a guarantee of GitHub
+availability or future dependency resolution. Local images use Debian Linux,
+whereas hosted CI uses Ubuntu. GitHub permissions, action setup, Pages deployment
+and the manually dispatched optional Manim workflow are outside this check.
+After editing files, run the check again. Keep the remote CI result as the final
+confirmation for the pushed commit.
+
 ## 1. Prepare the checkout and environment
 
 These commands target Linux/Bash with Git and Python 3.12 plus `venv` support.
@@ -158,9 +214,9 @@ bash scripts/validation/check_release.sh 2>&1 | tee "$RAPN_CHECK_DIR/release.log
 Expected final line: `Release checks: PASS`. This runs Ruff, the full pytest
 suite with coverage, all 26 template entry points, documentation checks, a wheel
 build/content check, the 10,000-step trace-size regression and a strict MkDocs
-build with rendered-link validation. The validation baseline is **263 tests**;
-the count may increase as the project develops. Review unexpected skips as well
-as failures. There is no need to run the full pytest suite again afterward.
+build with rendered-link validation. Use the current pytest summary as the test inventory. Review skips and strict
+expected failures as well as ordinary failures; see the
+[resource-semantics limitations](concepts.md#resource-admission-in-this-implementation). There is no need to run the full pytest suite again afterward.
 
 - Coverage: `generated/coverage/html/index.html`.
 - Documentation: `site/index.html`.
@@ -245,3 +301,11 @@ Common fixes: activate the intended `.venv` for a missing CLI; install Graphviz
 for a missing `dot`; use a new evidence directory after an interrupted run;
 reinstall the intended Core checkout if `--workers` is unrecognized. A successful
 command reporting a failed/timed-out mission can be a valid scientific outcome.
+
+The CI test matrix covers Python 3.10, 3.12 and 3.13; Python 3.11 is within
+the supported package range but is not a separate CI job. The documentation
+workflow also runs `node tests/js/test_interactive_tutorials.cjs` with Node 24.
+Python 3.12 may warn when the process pool forks after plotting libraries start
+threads. Worker reproducibility is tested across one and two processes; these
+warnings do not establish safety for embedding a pool in an arbitrary threaded
+host. Run studies from the standalone CLI.

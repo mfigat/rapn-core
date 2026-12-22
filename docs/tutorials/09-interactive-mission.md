@@ -1,6 +1,8 @@
 # T2. Rover mission and energy
 
-**Introduction (Beginner)** | [All 15 tutorials and learning paths](00-roadmap.md)
+**Introduction (Beginner)** - [All 15 tutorials and learning paths](00-roadmap.md)
+
+**What you will learn:** Connect the rover scene to its task graph and energy budget. Compare one delivery with repeated sample collection and explain why a mission stops.
 
 A lander delivers a rover to Mars. One known rock sample lies away from the base.
 The rover must drive to it, collect it and return. **How much battery energy is enough?**
@@ -18,6 +20,24 @@ explanation without losing your selected model. Start with **Play**, or use
 
 <iframe src="../../assets/interactive/index.html?lesson=mission" title="Will your robot finish the mission?" style="width:100%;height:1000px;border:1px solid #8a9c9c;border-radius:12px" loading="lazy"></iframe>
 
+## Extend the mission to more samples
+
+Select a **100-unit battery**, then a goal of **5 or 10 samples**. Return now
+increments Delivered and restores Ready for another trip. Each travel leg draws
+a new duration from the uniform interval around its nominal duration (±2/v s).
+The outbound and return draws are independent, so this is travel-time uncertainty,
+not a physical map with matched distances. The displayed replay always uses seed 42.
+
+Watch how many complete deliveries fit the battery. The mission stops when its
+goal is reached or no next action is feasible. A partly completed trip does not
+count as a delivered sample. The timeline shows repeated actions and the graph
+shows the accumulated Delivered count. Step-size agreement from the simple
+aligned case below does not extend automatically to these random-duration runs.
+
+Instead of selecting parameters manually, [T10](04-monte-carlo.md#from-the-mission-lab-to-an-automatic-study)
+runs a parameter study and [T11](05-campaigns.md#sample-return-with-charger-policies)
+compares charger policies. Both use this same task sequence.
+
 ## What the first model means
 
 | Action | Fixed duration | Standard consumption | Energy needed |
@@ -27,8 +47,8 @@ explanation without losing your selected model. Start with **Play**, or use
 | Return to the lander | T_return = 10 s | 2 units/s | 20 units |
 
 A full mission needs **45 energy units**. With 50 units, delivery finishes at 25 s
-with 5 units left. With 30 units, collection ends at 15 s with 5 units left;
-the 20-unit Return action cannot start. A blocked return is an expected model outcome.
+with 5 units left. With 30 units, collection ends at 15 s with 5 units left.
+The 20-unit Return action cannot start. A blocked return is an expected model outcome.
 
 `Ready`, `AtSample`, `Collected` and `Delivered` are mission states. The robot's
 activities are driving outward, collecting and driving back. During an activity,
@@ -53,15 +73,15 @@ expression `-(idle_power + drag_factor * v**2)` from the declared constants.
 | 2 m/s | 5 units/s | 5 s | 55 units |
 
 With 50 units, only the middle speed finishes in this illustrative model.
-At fixed speed the energy curve is still linear within each action; it is **power
+At fixed speed the energy curve is still linear within each action. It is **power
 versus speed**, not energy versus time, that is quadratic. The constant-drain
 baseline fixes both power (2 units/s) and driving time (10 s).
 
 The first tutorial uses fixed durations. With **stochastic durations**, each action's
 time is sampled from a distribution and can differ between executions, for example
 because terrain conditions vary. The [architecture lab](10-interactive-architectures.md)
-introduces stochastic success/failure, using separate shorter-duration models;
-it does not yet sample durations.
+introduces stochastic success/failure, using separate shorter-duration models.
+It does not yet sample durations.
 
 The browser replays RAPN recordings. The scene is a symbolic illustration of action
 progress, not a second simulator. Values use illustrative model units, not calibrated
@@ -76,18 +96,18 @@ folder, so repeating the walkthrough does not overwrite previous results.
 
 ### 1. Activate RAPN from its repository
 
-This example assumes the checkout is at `~/git/rapn-core`. Change **only the first
-line** if yours is elsewhere. `.venv-review` contains RAPN; `.venv-docs` alone does not.
+Open the terminal in your RAPN Core checkout, next to `pyproject.toml`.
+Reuse the `.venv` from [installation](../installation.md). `.venv-docs` alone
+does not contain RAPN.
 `unset` clears inherited Python paths in this terminal, so a previously sourced
 ROS environment does not leak packages into the tutorial environment. It does not
 change your installed ROS packages or shell configuration.
 
 ```bash
-cd "$HOME/git/rapn-core"
 export RAPN_ROOT="$PWD"
 unset PYTHONPATH PYTHONHOME
-python3 -m venv .venv-review
-source .venv-review/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -e '.[dev]'
 python -m pip check
 python -c "import rapn; print('RAPN import: OK')"
@@ -143,7 +163,7 @@ python -c "from pathlib import Path; assert Path('models/mission-50-standard-dt0
 
 ### 3. Execute sufficient and limited batteries
 
-Remain in the extracted `tutorial-inputs` directory with `.venv-review` active.
+Remain in the extracted `tutorial-inputs` directory with `.venv` active.
 The 2000-step limit accommodates every downloadable variant, including 0.05 s.
 
 <!-- test: mission-run -->
@@ -156,7 +176,7 @@ rapn models/mission-30-standard-dt0p5.yaml --steps 2000 \
 
 ??? example "See expected terminal output (excerpt)"
 
-    Excerpt of the actual output (intermediate steps omitted; your temporary path differs):
+    Excerpt of the actual output (intermediate steps omitted. Your temporary path differs):
 
     ```text
     Step 50: time=25.00, enabled=[], active={}, marking={'Ready': 0, 'AtSample': 0, 'Collected': 0, 'Delivered': 1, 'Failed': 0, 'energy': 5.0, '_resource_error': 0}
@@ -205,7 +225,7 @@ exactly which YAML produced the selected recording.
 ## Generate a model with your own speed
 
 Return to the source repository with the environment from step 1 still active.
-This command keeps duration and consumption consistent; changing only `v` inside
+This command keeps duration and consumption consistent. Changing only `v` inside
 an existing YAML would leave its literal durations unchanged.
 
 <!-- test: mission-speed-model -->
@@ -227,12 +247,12 @@ rapn "$RAPN_SPEED_DIR/mission.yaml" --steps 2000   --output-dir "$RAPN_SPEED_DIR
 
 This section is for maintainers. **Return to the RAPN Core repository**, not the
 extracted bundle. In a new terminal, set `RAPN_ROOT` again as in step 1.
-The generator refreshes the 36 mission recordings, 300 architecture trials and ZIP.
+The generator refreshes the 144 mission recordings, 600 architecture trials and ZIP.
 It does not reproduce the paper experiments.
 
 ```bash
 cd "$RAPN_ROOT"
-source .venv-review/bin/activate
+source .venv/bin/activate
 python -m pip install -e '.[dev]'
 python scripts/validation/build_interactive_tutorials.py
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q tests/test_interactive_tutorials.py
@@ -241,7 +261,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q tests/test_interactive_tuto
 ??? example "See expected output (progress and sampled failure messages omitted)"
 
     ```text
-    Tutorial data: 36 deterministic replays and 300 seeded MC runs generated
+    Tutorial data: 144 seeded mission replays and 600 MC runs generated
     ... passed ...
     ```
 
@@ -256,4 +276,4 @@ The input hashes and seeds remain in the downloadable data for reproducibility.
 
 ---
 
-[All tutorials](00-roadmap.md) | [Previous: T1. From Petri nets to RAPN](from-petri-nets-to-rapn.md) | [Next: T3. Compare architectures](10-interactive-architectures.md)
+[All tutorials](00-roadmap.md) - [Previous: T1. From Petri nets to RAPN](from-petri-nets-to-rapn.md) - [Next: T3. Compare architectures](10-interactive-architectures.md)

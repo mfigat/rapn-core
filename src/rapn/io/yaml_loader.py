@@ -211,6 +211,10 @@ def load_rapn_from_yaml(
 ) -> dict[str, Any]:
     """Load a RAPN model and simulation config from YAML.
 
+    Returns resolved marking, Transition objects and simulation configuration.
+    Paths are resolved relative to the model for includes. Missing files raise
+    OSError; invalid model definitions raise ValueError or loader errors.
+
     Supported modes:
     1. Single-file model
     2. Top-level model with `includes`, where included YAML files provide

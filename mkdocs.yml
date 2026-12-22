@@ -67,7 +67,7 @@ nav:
       - Concepts: concepts.md
       - Model format: model-format.md
       - Headless runs: headless.md
-      - Outputs and reports: reports.md
+      - Files and outputs: reports.md
       - Trace configuration: tracing.md
       - Transition outcomes: transition-outcomes.md
       - Visualization: visualization.md
@@ -119,3 +119,4 @@ extra:
 
 extra_javascript:
   - assets/javascripts/local-video.js
+  - assets/javascripts/animation-controls.js

@@ -4,6 +4,10 @@ The [tutorial map](tutorials/00-roadmap.md) contains **15 tutorials in three lev
 Introduction (Beginner), Explore (Intermediate), and Build (Expert).
 The IDs T1-T15 are the same in page titles, navigation and these paths.
 
+For a short practical introduction, follow **first execution → T4 → T5 → T10**
+in the [recommended starting path](tutorials/00-roadmap.md). You do not need
+Pygame, Manim or all 15 lessons to use the library.
+
 ## 1. I want to understand PN and RAPN
 
 **T1 → T2 → T3**
@@ -32,7 +36,7 @@ This path suits students and researchers learning the mechanisms and their limit
 **T4 → T5 → T6 → T7 → T8 → T10 → T11 → T12 → T13 → T14**
 
 Use [T13](tutorials/11-shared-model.md) to connect one graph to headless execution,
-Pygame and Monte Carlo campaigns. Then [T14](tutorials/08-external-projects.md)
+Pygame and Monte Carlo. Then [T14](tutorials/08-external-projects.md)
 creates an independent project with your own inputs. Add
 [T15](tutorials/06-trace-animation.md) to replay a saved execution as a movie.
 This path suits researchers and industry practitioners preparing a reusable study.

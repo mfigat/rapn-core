@@ -1,0 +1,179 @@
+model: double-balance.yaml
+window:
+  width: 1280
+  height: 820
+  fps: 60
+  title: 'Double pendulum: local upright balance'
+simulation:
+  auto_start: false
+  steps_per_second: 200
+  stop_when_terminated: true
+layout:
+  right_panel_width: 470
+world:
+  background:
+  - 25
+  - 26
+  - 30
+  grid:
+    enabled: true
+    step: 50
+    color:
+    - 38
+    - 40
+    - 46
+panels:
+  show_marking: true
+  show_enabled: true
+  show_active: true
+  show_controls: true
+  show_timeline: true
+  show_chart: true
+hud:
+  places:
+  - theta1
+  - theta2
+  - omega1
+  - omega2
+  - cart_position
+  - cart_target
+  - Balanced
+chart:
+  series:
+  - theta1
+  - theta2
+  - cart_position
+  max_points: 300
+  height: 230
+timeline:
+  transitions:
+  - Balance
+  - RailLimit
+  max_points: 300
+  height: 170
+controls:
+- key: j
+  action: set
+  place: push_direction
+  value: -1
+- key: l
+  action: set
+  place: push_direction
+  value: 1
+parameter_controls:
+  selected_default: theta1
+  previous_key: left
+  next_key: right
+  increase_key: up
+  decrease_key: down
+  select:
+  - key: '1'
+    place: theta1
+    label: first link angle
+    step: 0.05
+    min: -3.141592653589793
+    max: 3.141592653589793
+  - key: '2'
+    place: theta2
+    label: second link angle
+    step: 0.05
+    min: -3.141592653589793
+    max: 3.141592653589793
+  - key: '3'
+    place: cart_target
+    label: cart target (m)
+    step: 0.1
+    min: -0.5
+    max: 0.5
+  - key: '4'
+    place: push_strength
+    label: push acceleration (m/s2)
+    step: 1
+    min: 0
+    max: 20
+objects:
+- id: track
+  type: line
+  x1: 160
+  y1: 495
+  x2: 600
+  y2: 495
+  color: gray
+- id: cart
+  type: rect
+  x: pivot_x
+  x_offset: -30
+  y: 470
+  width: 60
+  height: 25
+  color: blue
+  x_scale: 1
+- id: link1
+  type: line
+  x1: pivot_x
+  y1: pivot_y
+  x2: x1_end
+  y2: y1_end
+  color: yellow
+  width: 5
+- id: link2
+  type: line
+  x1: x1_end
+  y1: y1_end
+  x2: x2_end
+  y2: y2_end
+  color: blue
+  width: 5
+- id: mass1
+  type: circle
+  x: x1_end
+  y: y1_end
+  radius: 12
+  color: orange
+- id: mass2
+  type: circle
+  x: x2_end
+  y: y2_end
+  radius: 12
+  color: green
+- id: status
+  type: label
+  x: 180
+  y: 550
+  text: UPRIGHT - CONTROL ACTIVE
+  visible_if: Balanced > 0
+  color: green
+- id: failed
+  type: label
+  x: 180
+  y: 550
+  text: RAIL LIMIT EXCEEDED
+  visible_if: Failed > 0
+  color: red
+- id: help
+  type: label
+  x: 100
+  y: 590
+  text: J/L push | 1/2 angles | 3 target | 4 strength
+  color: white
+- id: target
+  type: circle
+  x: cart_target
+  x_scale: 55
+  x_offset: 380
+  y: 500
+  radius: 5
+  color: green
+- id: external_push
+  type: label
+  x: 180
+  y: 630
+  text: EXTERNAL PUSH
+  visible_if: push_acceleration > 0.01 or push_acceleration < -0.01
+  color: orange
+- id: rail_range
+  type: label
+  x: 160
+  y: 515
+  text: 'Cart travel: -4 m to +4 m'
+  color: gray

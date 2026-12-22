@@ -122,6 +122,37 @@ def fmt(m: dict[str, Any], s: Any) -> str:
         return text
 
 
+def motion_object(obj, execution_log, time):
+    """Animate a schematic route from recorded task progress; never change the model."""
+    routes = obj.get("transition_motion", {})
+    if not routes:
+        return obj
+    # Records can be reordered when old completed entries are trimmed.
+    candidates = [
+        (float(e.get("start_time") or 0), i, e)
+        for i, e in enumerate(execution_log)
+        if e.get("event_type") == "transition"
+        and e.get("name") in routes
+        and float(e.get("start_time") or 0) <= time
+    ]
+    if not candidates:
+        return obj
+    start, _, entry = max(candidates, key=lambda item: item[:2])
+    route = routes[entry["name"]]
+    end = entry.get("end_time")
+    elapsed = max(0.0, min(time, float(end)) - start) if end is not None else max(0.0, time - start)
+    duration = float(entry.get("duration") or 0)
+    progress = min(1.0, elapsed / duration) if duration > 0 else 1.0
+    return dict(
+        obj,
+        **{
+            axis: float(route["from"][i])
+            + progress * (float(route["to"][i]) - float(route["from"][i]))
+            for i, axis in enumerate(("x", "y"))
+        },
+    )
+
+
 class Renderer:
     def __init__(self, scene):
         self.scene = scene
@@ -130,6 +161,7 @@ class Renderer:
         self.chart = LiveChart(
             scene.chart.get("series", []),
             scene.chart.get("max_points", 1000),
+            history_time_window=scene.simulation.get("history_time_window", 60.0),
         )
 
         # Timeline panel:
@@ -225,7 +257,12 @@ class Renderer:
         # Draw other objects on top of the terrain
         for o in self.scene.objects:
             if o.get("type") != "terrain_heightmap" and truth(m, o.get("visible_if"), True):
-                self._object(screen, o, m)
+                animated = (
+                    motion_object(o, adapter.execution_log, current_time)
+                    if o.get("transition_motion")
+                    else o
+                )
+                self._object(screen, animated, m)
 
         show_height_legend = self.scene.panels.get("show_height_legend", True)
         show_info = self.scene.panels.get("show_info", True)
@@ -234,11 +271,12 @@ class Renderer:
         if show_height_legend:
             self._height_legend(screen, m)
 
+        hud_bottom = 10
         if show_info:
-            self._hud(screen, adapter, running, simulation_speed=simulation_speed)
+            hud_bottom = self._hud(screen, adapter, running, simulation_speed=simulation_speed)
 
         if show_marking:
-            top = 110 if show_info else 10
+            top = hud_bottom
             self._state_panel(screen, adapter, top_offset=top)
 
         rw = self.scene.raw.get("layout", {}).get("right_panel_width", 440)
@@ -367,6 +405,7 @@ class Renderer:
         if type == "robot":
             r = int(val(m, o.get("radius", 18), 18))
             th = val(m, o.get("theta", 0), 0)
+            heading_length = float(o.get("heading_scale", 1.6)) * r
 
             pygame.draw.circle(screen, c, (int(x), int(y)), r)
             pygame.draw.line(
@@ -374,8 +413,8 @@ class Renderer:
                 COLORS["white"],
                 (int(x), int(y)),
                 (
-                    int(x + 1.6 * r * math.cos(th)),
-                    int(y + 1.6 * r * math.sin(th)),
+                    int(x + heading_length * math.cos(th)),
+                    int(y + heading_length * math.sin(th)),
                 ),
                 2,
             )
@@ -577,7 +616,10 @@ class Renderer:
                     screen,
                     COLORS["white"],
                     (int(x), int(y)),
-                    (int(x + 1.6 * r * math.cos(th)), int(y + 1.6 * r * math.sin(th))),
+                    (
+                        int(x + heading_length * math.cos(th)),
+                        int(y + heading_length * math.sin(th)),
+                    ),
                     2,
                 )
             ########################################## end of spring
@@ -635,6 +677,7 @@ class Renderer:
             screen.blit(bg, (6, y - 2))
             screen.blit(txt, (10, y))
             y += txt.get_height() + 6
+        return y + 4
 
     # This method draws the current state of the simulation, including the marking of places.
     def _state_panel(self, screen, a, top_offset=110):

@@ -23,15 +23,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: sudo apt-get update && sudo apt-get install -y graphviz
-      - run: python -m pip install -e '.[dev,viz,pygame,docs]'
-      - run: python -m pip install -r requirements-validation.txt
-      - run: python scripts/validation/check_metadata.py
-      - run: bash scripts/validation/check_release.sh
-      - run: python -m build
-      - name: Install wheel and source archive in separate clean environments
-        run: |
-          python scripts/validation/check_install.py dist/*.whl --output "$RUNNER_TEMP/rapn-wheel"
-          python scripts/validation/check_install.py dist/*.tar.gz --output "$RUNNER_TEMP/rapn-sdist"
+      - run: bash scripts/validation/check_ci_python.sh
       - uses: actions/upload-artifact@v4
         with:
           name: coverage-python-${{ matrix.python }}

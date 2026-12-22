@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from rapn import run_simulation as run_public_simulation
 from rapn.core.simulation_trace import SimulationTrace
 from rapn.io.yaml_loader import build_simulator_from_yaml
 from rapn.simulation.runner import run_simulation
@@ -74,6 +75,20 @@ def test_execution_markings_can_be_disabled(simple_model_path):
     assert transition_entries
     assert all(entry.get("initial_marking") is None for entry in transition_entries)
     assert all(entry.get("final_marking") is None for entry in transition_entries)
+
+
+def test_public_runner_preserves_final_sample_and_return_value(repo_root):
+    model = repo_root / "examples/monte_carlo/03_battery_charging/net.yaml"
+    sim = build_simulator_from_yaml(model)
+    sim.configure_trace(step_log_interval=10)
+    sim.log_current_step_state()
+
+    assert run_public_simulation(sim, max_steps=7) is sim
+    assert sim.step_index == 7 and not sim.terminated
+    trace = sim.get_trace_dict()["step_log"]
+    assert [row["step"] for row in trace] == [0, 7]
+    assert trace[-1]["marking"] == sim.marking
+    assert trace[-1]["time"] == sim.time
 
 
 def test_trace_json_is_opt_in(simple_model_path, tmp_path):

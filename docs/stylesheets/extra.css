@@ -54,3 +54,20 @@ body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sa
 /* Visually separate the three tutorial levels in the nested sidebar. */
 .md-nav--primary .md-nav__item--nested:has(> nav > ul > li > a:is([href*="from-petri-nets-to-rapn/"], [href*="01-model-definition/"], [href*="07-battery-modules/"])) > .md-nav__link { border-top: 1px solid var(--md-default-fg-color--lightest); padding-top: .75rem; margin-top: .6rem; color: var(--rapn-accent); font-weight: 750; }
 .md-typeset hr { margin: 2rem 0; border-bottom-color: var(--md-default-fg-color--lightest); }
+
+/* Mission recordings lead the homepage; reports remain readable on narrow screens. */
+.rapn-mission-gallery, .rapn-evidence-gallery { display: grid; gap: 1rem; margin: 1rem 0; }
+.rapn-mission-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rapn-evidence-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.md-typeset .rapn-mission-gallery figure, .md-typeset .rapn-evidence-gallery figure { margin: 0; min-width: 0; padding: .6rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .35rem; }
+.rapn-mission-gallery img, .rapn-evidence-gallery img { width: 100%; height: auto; display: block; border-radius: .2rem; }
+.md-typeset .rapn-mission-gallery figcaption, .md-typeset .rapn-evidence-gallery figcaption { margin-top: .5rem; text-align: left; font-style: normal; font-size: .73rem; }
+.rapn-animation { max-width: 100%; height: auto; }
+.rapn-animation-toggle { display: block; cursor: pointer; margin: .35rem 0; padding: .25rem .55rem; border: 1px solid var(--rapn-accent); border-radius: .2rem; color: var(--md-typeset-a-color); background: var(--md-default-bg-color); font: inherit; font-size: .65rem; }
+.rapn-animation-toggle:focus-visible { outline: 2px solid var(--rapn-accent); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .rapn-mission-gallery, .rapn-evidence-gallery { grid-template-columns: minmax(0, 1fr); }
+  .rapn-mission-gallery figure { max-width: 30rem; }
+}
+
+.rapn-mission-gallery figure > p:first-child, .rapn-evidence-gallery figure > p:first-child { margin-top: 0; }

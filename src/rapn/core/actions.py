@@ -1,6 +1,7 @@
 import ast
 import math
 import random
+from functools import lru_cache
 from typing import Any
 
 # ==========================
@@ -168,7 +169,12 @@ def _check_safe(node: ast.AST, allowed_vars: set):
 
 
 def compile_expr(expr: str, allowed_vars: set):
-    # print(f"[actions.py] - Compile_expr: {expr}")
+    return _compile_expr_cached(expr, frozenset(allowed_vars))
+
+
+@lru_cache(maxsize=1024)
+def _compile_expr_cached(expr: str, allowed_vars: frozenset):
+    # Cache code, never values. The variable schema remains part of validation.
     tree = ast.parse(expr, mode="eval")
     _check_safe(tree, allowed_vars)
     return compile(tree, "<expr>", "eval")
