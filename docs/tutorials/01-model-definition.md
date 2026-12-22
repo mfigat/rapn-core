@@ -627,3 +627,8 @@ rapn-draw generated/tutorial-t4/net.yaml --detail-level full
 ---
 
 [All tutorials](00-roadmap.md) - [Previous: T3. Compare architectures](10-interactive-architectures.md) - [Next: T5. Run a headless model](02-headless-config.md)
+
+Tutorial text: Copyright (c) 2026 Maksym Figat, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code snippets and YAML models remain under the MIT License.
+See [license scope and attribution](../license.md#tutorial-text-cc-by-40).

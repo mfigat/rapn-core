@@ -1,12 +1,43 @@
 # License
 
-RAPN source code, examples and accompanying documentation are distributed under
-the MIT License below, except where a file explicitly states other terms.
-Third-party dependencies retain their respective licenses. The IEEE article
-has its own publication terms.
+RAPN source code, executable examples, YAML models and code snippets are
+licensed under the MIT License below, including code shown inside tutorials.
+Tutorial prose in `docs/tutorials/*.md` is licensed under CC BY 4.0 as described
+below. Other documentation retains the MIT License unless explicitly stated
+otherwise.
+
+Images, diagrams and recordings retain their existing license terms. The
+CC BY notice for tutorial text does not change their licenses. Third-party
+materials and dependencies retain their respective licenses. The IEEE articles
+have their own publication terms.
+
+## Tutorial text (CC BY 4.0)
+
+Copyright (c) 2026 Maksym Figat. The prose of the RAPN tutorials is licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/),
+except third-party text identified as subject to other terms.
+The [full license](https://creativecommons.org/licenses/by/4.0/legalcode.en)
+defines the permissions and conditions.
+
+You may share, translate and adapt this text, including for commercial purposes.
+When doing so, give appropriate credit, retain the supplied copyright and license
+notices, link to the source and license, and indicate any changes. Do not imply
+that the author endorses your use.
+
+For example, an adapted tutorial can carry this attribution, with the link
+pointing to the specific source page:
+
+> Adapted from a RAPN tutorial by Maksym Figat, Copyright (c) 2026,
+> licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> Source: [RAPN tutorials](tutorials/00-roadmap.md). Changes: translated and shortened.
+
+Code snippets, shell commands and YAML models remain under MIT so that examples
+can be reused under the same terms as the software. This notice does not revoke
+permissions already granted for earlier versions under MIT.
 
 Please [cite the RAPN article](citation.md) when using the formalism in research.
-This request is separate from the software license and adds no license condition.
+Article citation is appreciated and is separate from the tutorial attribution
+requirements and the software license.
 
 ## MIT License
 

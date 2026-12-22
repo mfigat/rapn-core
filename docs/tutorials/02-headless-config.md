@@ -465,3 +465,8 @@ Keep compact logging for large experiments that do not need this replay detail.
 ---
 
 [All tutorials](00-roadmap.md) - [Previous: T4. Define a model](01-model-definition.md) - [Next: T6. Connect a Pygame scene](03-pygame-scene.md)
+
+Tutorial text: Copyright (c) 2026 Maksym Figat, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code snippets and YAML models remain under the MIT License.
+See [license scope and attribution](../license.md#tutorial-text-cc-by-40).

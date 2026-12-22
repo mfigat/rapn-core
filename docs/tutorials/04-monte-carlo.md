@@ -722,3 +722,8 @@ shown on [Generated reports and outputs](../reports.md).
 ---
 
 [All tutorials](00-roadmap.md) - [Previous: T9. Resource limits and admission](07-battery-resource-limits.md) - [Next: T11. Compare architecture campaigns](05-campaigns.md)
+
+Tutorial text: Copyright (c) 2026 Maksym Figat, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code snippets and YAML models remain under the MIT License.
+See [license scope and attribution](../license.md#tutorial-text-cc-by-40).

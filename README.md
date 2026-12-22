@@ -187,10 +187,16 @@ Also record the software version used. See [the citation guide](docs/citation.md
 
 ## License
 
-RAPN Core is distributed under the [MIT License](LICENSE), which permits research and
-commercial use, modification and redistribution with the required copyright and
-license notices. Citation of the article is appreciated and is not a condition
-of the license. See [the release guide](docs/release.md) for archiving.
+RAPN Core source code, executable examples, YAML models and code snippets use the
+[MIT License](LICENSE), including code shown in tutorials. Tutorial prose in
+`docs/tutorials/*.md` uses
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which requires attribution
+and an indication of changes when reused or adapted. Other documentation retains
+MIT unless stated otherwise. See [license scope and attribution](docs/license.md)
+for details and exceptions.
+
+Citation of the article is appreciated and is not a condition of the software
+license. See [the release guide](docs/release.md) for archiving.
 
 ## Inspect and reproduce a resource-aware mission
 

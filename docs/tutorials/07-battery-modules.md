@@ -401,3 +401,8 @@ them, copy `battery-system.svg` and `battery-rate-functions.png` to
 ---
 
 [All tutorials](00-roadmap.md) - [Previous: T11. Compare architecture campaigns](05-campaigns.md) - [Next: T13. One model, three workflows](11-shared-model.md)
+
+Tutorial text: Copyright (c) 2026 Maksym Figat, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code snippets and YAML models remain under the MIT License.
+See [license scope and attribution](../license.md#tutorial-text-cc-by-40).

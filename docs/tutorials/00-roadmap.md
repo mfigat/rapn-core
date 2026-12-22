@@ -104,3 +104,8 @@ The three execution workflows are **headless**, **interactive Pygame** and
 **Monte Carlo**. Campaigns coordinate Monte Carlo experiments. Trace replay
 visualizes an existing result. Use [external actions](../external-actions.md)
 for callbacks and [reproducibility](../reproducibility.md) for the scope of paper experiments.
+
+Tutorial text: Copyright (c) 2026 Maksym Figat, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code snippets and YAML models remain under the MIT License.
+See [license scope and attribution](../license.md#tutorial-text-cc-by-40).

@@ -91,3 +91,8 @@ rendering software and is not a prerequisite for the beginner path.
 ---
 
 [All tutorials](00-roadmap.md) - [Next: T2. Rover mission and energy](09-interactive-mission.md)
+
+Tutorial text: Copyright (c) 2026 Maksym Figat, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code snippets and YAML models remain under the MIT License.
+See [license scope and attribution](../license.md#tutorial-text-cc-by-40).

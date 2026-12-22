@@ -201,3 +201,8 @@ not against a separately rerun simulation.
 ---
 
 [All tutorials](00-roadmap.md) - [Previous: T14. Your own model and study](08-external-projects.md)
+
+Tutorial text: Copyright (c) 2026 Maksym Figat, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code snippets and YAML models remain under the MIT License.
+See [license scope and attribution](../license.md#tutorial-text-cc-by-40).
