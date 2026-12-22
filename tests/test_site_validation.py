@@ -3,6 +3,8 @@
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/validation/check_site.py"
 SPEC = importlib.util.spec_from_file_location("rapn_check_site", SCRIPT)
 checker = importlib.util.module_from_spec(SPEC)
@@ -60,3 +62,38 @@ def test_site_accepts_real_captions_and_inline_html_examples(tmp_path):
         '<a href="#next" class="rapn-button">Next</a><h2 id="next">Next</h2>'
     )
     assert checker.check_site(tmp_path) == []
+
+
+@pytest.mark.parametrize("poster", ["../assets/poster.png", "/rapn-core/assets/poster.png"])
+@pytest.mark.parametrize("animation", ["motion%20demo.gif", "/rapn-core/assets/motion%20demo.gif"])
+def test_animation_is_resolved_relative_to_poster_and_checked(tmp_path, poster, animation):
+    (tmp_path / "guide").mkdir()
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "assets/poster.png").touch()
+    (tmp_path / "guide/index.html").write_text(
+        f'<img class="extra rapn-animation" data-animation="{animation}" src="{poster}">'
+    )
+    site_url = "https://mfigat.github.io/rapn-core/"
+    errors = checker.check_site(tmp_path, site_url)
+    assert len(errors) == 1
+    assert errors[0].startswith("guide/index.html: missing ")
+    assert errors[0].endswith("motion%20demo.gif")
+    (tmp_path / "assets/motion demo.gif").touch()
+    assert checker.check_site(tmp_path, site_url) == []
+
+
+def test_animation_external_url_is_not_treated_as_local_file(tmp_path):
+    (tmp_path / "poster.png").touch()
+    (tmp_path / "index.html").write_text(
+        '<img class="rapn-animation" src="poster.png" '
+        'data-animation="https://example.org/motion.gif">'
+    )
+    assert checker.check_site(tmp_path) == []
+
+
+def test_animation_missing_configuration_is_reported(tmp_path):
+    (tmp_path / "poster.png").touch()
+    (tmp_path / "index.html").write_text(
+        '<img class="rapn-animation" src="poster.png" data-animation="">'
+    )
+    assert checker.check_site(tmp_path) == ["index.html: animation requires src and data-animation"]

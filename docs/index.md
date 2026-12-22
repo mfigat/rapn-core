@@ -13,11 +13,62 @@ Model robotic tasks together with their execution time, resource use and
 uncertainty. RAPN provides a Python engine, a YAML model format and tools for
 simulation and architecture comparison before detailed controller implementation.
 
+<div class="rapn-callout" markdown="1">
+
+**RAPN research in IEEE Robotics and Automation Letters (RA-L), 2026**
+
+[Resource-Aware Petri Nets for Robotic Architecture Evaluation](https://doi.org/10.1109/LRA.2026.3754631)
+
+Maksym Figat, Alessandro Pinto and Ryan M. Mackey. [Citation and BibTeX](citation.md).
+
+**Related RA-L research: RSTM2**
+
+[A Methodology for Robotic Specification Synthesis](https://ieeexplore.ieee.org/abstract/document/11802925)
+presents a methodology for synthesizing robotic specifications from structured
+task and system descriptions. [RSTM2 and its relationship to RAPN](related-research.md#rstm2).
+
+
+</div>
+
 [Get started](getting-started.md){ .md-button .md-button--primary }
 [Try the interactive mission](tutorials/09-interactive-mission.md){ .md-button }
 [Compare architectures](tutorials/10-interactive-architectures.md){ .md-button }
 [Read the tutorials](tutorials/00-roadmap.md){ .md-button }
 </div>
+
+## Watch a robotic mission unfold
+
+Sample collection, concurrent tasks and changing operating conditions, from one
+rover to a team. These recordings come from the Mars Sample Return-inspired
+research case study.
+
+<div class="rapn-mission-gallery" markdown="1">
+<figure markdown="1">
+
+![1 rover, S8 Mars Sample Return simulation](assets/showcase/msr-one-rover.png){ .rapn-animation data-animation="msr-one-rover.gif" loading="eager" decoding="async" width="480" height="479" }
+
+<figcaption><strong>1 rover, S8</strong><br>One premium rover collects samples across changing day/night conditions.</figcaption>
+</figure>
+<figure markdown="1">
+
+![2 rovers, S9 Mars Sample Return simulation](assets/showcase/msr-two-rovers.png){ .rapn-animation data-animation="msr-two-rovers.gif" loading="eager" decoding="async" width="480" height="479" }
+
+<figcaption><strong>2 rovers, S9</strong><br>Two simpler rovers execute their sampling and return tasks concurrently.</figcaption>
+</figure>
+<figure markdown="1">
+
+![3 rovers, S10 Mars Sample Return simulation](assets/showcase/msr-three-rovers.png){ .rapn-animation data-animation="msr-three-rovers.gif" loading="eager" decoding="async" width="480" height="479" }
+
+<figcaption><strong>3 rovers, S10</strong><br>Three simpler rovers share the mission. Night capability constrains progress.</figcaption>
+</figure>
+</div>
+
+*Archival scenario recordings: S8 has one premium rover. S9/S10 use teams of
+simpler rovers. These excerpts are not a controlled comparison of team size or
+synchronized mission clocks. [What the recordings show](research-applications.md#mission-recordings).*
+
+[Explore the case study](article-case-study.md){ .md-button .md-button--primary }
+[Run the teaching rover](tutorials/03-pygame-scene.md#follow-the-sample-return-rover){ .md-button }
 
 <div class="rapn-status" markdown="1">
 
@@ -62,15 +113,73 @@ system requires.
 
 </div>
 
-## See a complete simulation
+## From execution to evidence
 
-Follow a robot battery through driving and charging, then compare two charging
-rates. The example includes the executable model, recorded data and a script
-that regenerates the figures.
+Watch a recorded task sequence and its energy budget, then inspect the reports
+used to compare model configurations. Both workflows have runnable tutorials.
 
-![Battery energy during driving and charging](assets/battery/battery-cycle.png)
+<div class="rapn-evidence-gallery" markdown="1">
+<figure markdown="1">
 
-[Run the battery example](tutorials/07-battery-cycle.md){ .md-button }
+
+![Recorded Drive, Collect and Return transitions with energy consumption](assets/showcase/mission-replay.png){ .rapn-animation data-animation="mission-replay.gif" loading="lazy" decoding="async" width="960" height="540" }
+
+
+<figcaption>A recorded RAPN execution: task state, active transitions and energy.</figcaption>
+
+[Replay an execution](tutorials/06-trace-animation.md)
+</figure>
+<figure markdown="1">
+
+
+![Animated overview of real campaign and scenario report screenshots](assets/showcase/campaign-report-tour.png){ .rapn-animation data-animation="campaign-report-tour.gif" loading="lazy" decoding="async" width="960" height="600" }
+
+
+<figcaption>Report screenshot tour: compare architectures, then inspect one scenario.</figcaption>
+
+[Generate campaign reports](tutorials/05-campaigns.md#generate-a-campaign-dashboard-with-scenario-reports)
+</figure>
+</div>
+
+## Advanced examples of dynamics and control
+
+These optional examples extend the mission and resource workflows with numerical
+dynamics and control. **RAPN executes the controller defined in the model.**
+In the pendulum examples, it evaluates the programmed control inputs alongside
+the simulated dynamics. Select **Play animation** to watch an example.
+
+<div class="rapn-evidence-gallery" markdown="1">
+<figure markdown="1">
+
+![Cart pendulum swinging up and balancing upright](assets/tutorials/cart-balance-poster.png){ .rapn-animation data-animation="cart-balance.gif" loading="lazy" decoding="async" width="960" height="615" }
+
+<figcaption><strong>Pendulum swing-up and balance</strong><br>RAPN executes the controller defined in the model and switches between swing-up and balance. Pygame displays the resulting state.</figcaption>
+
+[Try the pendulum and push the cart](tutorials/03-pygame-scene.md#5-more-advanced-example-single-inverted-pendulum-supervisor)
+</figure>
+<figure markdown="1">
+
+![Double cart pendulum correcting a push during swing-up and balancing upright](assets/tutorials/double-feedback-poster.png){ .rapn-animation data-animation="double-feedback.gif" loading="lazy" decoding="async" width="960" height="615" }
+
+<figcaption><strong>Double pendulum with feedback throughout</strong><br>RAPN executes a controller that corrects deviations from a reference trajectory during swing-up, then maintains upright balance. This recording includes a push during swing-up and a push five times stronger after stabilization.</figcaption>
+
+[Try feedback during swing-up](tutorials/03-pygame-scene.md#feedback-during-double-pendulum-swing-up)
+</figure>
+<figure markdown="1">
+
+![Mass oscillating on a spring with a damper](assets/tutorials/mass-spring-poster.png){ .rapn-animation data-animation="mass-spring.gif" loading="lazy" decoding="async" width="768" height="492" }
+
+<figcaption><strong>Mass, spring and damper</strong><br>RAPN updates position and velocity and detects when motion settles. This example simulates passive spring and damping forces.</figcaption>
+
+[Explore the mass, spring and damper](tutorials/03-pygame-scene.md#4-main-tutorial-example-mass-spring-damper)
+</figure>
+</div>
+
+The control laws and reference trajectory are explicitly supplied in the models.
+RAPN executes the controllers alongside the simulated dynamics. The double
+pendulum adjusts its control input from the current state at every step, while
+retaining its reference trajectory. This is local trajectory tracking, not a
+controller that can recover from any initial state.
 
 ## Run your first model
 

@@ -80,9 +80,11 @@ rapn-animate "$model" --trace generated/mission/trace_mission/trace.json \
     The trace command saves `generated/mission/trace_mission/trace.json`.
     The renderer writes `generated/mission/mission.mp4` after its progress log.
     Open that MP4 in a video player: the final state shows `Delivered=1` and
-    `energy=4`. The screenshot below is a frame from this replay, not a Pygame scene.
+    `energy=4`. The animation below replays this recorded execution. It is not a Pygame scene.
 
-![Mission replay: recorded marking, execution and declared energy range](../assets/replay/mission.png)
+
+![Mission replay: recorded marking, execution and declared energy range](../assets/showcase/mission-replay.png){ .rapn-animation data-animation="mission-replay.gif" loading="lazy" decoding="async" width="960" height="540" }
+
 
 There are 17 state samples, including time zero. Drive runs from 0 to 3, Collect
 from 3 to 5 and Return from 5 to 8. Energy changes from 18 to 12, 10 and 4.
@@ -126,6 +128,12 @@ marking variable: 30 is a control threshold and 100 is a cap in `min`, **not** a
 pair of declared resource limits. Therefore it gets a numeric state panel, not a
 resource-limit gauge. Charger availability is an assumption of this example.
 See the [battery tutorial](07-battery-cycle.md) for its unchanged baseline results.
+
+
+![Battery replay: drive, begin charging, recharge and complete](../assets/showcase/battery-replay.png){ .rapn-animation data-animation="battery-replay.gif" loading="lazy" decoding="async" width="960" height="540" }
+
+
+*Recorded battery trace, including the final charged state. Playback is one model-time unit per second.*
 
 ## Contract, limitations and troubleshooting
 

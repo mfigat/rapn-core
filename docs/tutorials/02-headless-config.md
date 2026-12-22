@@ -4,6 +4,12 @@
 
 **What you will learn:** Execute rover task fragments without a window, control trace size and inspect state/action reports. Then apply the same commands to the repeated mission from T2.
 
+
+![A recorded headless mission with task state and energy](../assets/showcase/mission-replay.png){ .rapn-animation data-animation="mission-replay.gif" loading="lazy" decoding="async" width="960" height="540" }
+
+
+*Where this workflow leads: a recorded resource-accounting mission, rendered from its trace. [T15](06-trace-animation.md) provides the exact model and replay commands.*
+
 ## Before you start
 
 Open a **terminal** (Bash on Linux/macOS, or WSL on Windows) in your RAPN Core

@@ -11,6 +11,18 @@ The full catalog has 15 tutorials, identified by **T1-T15**. The browser labs,
 Pygame scenes, battery lessons, modularity and movie rendering are optional.
 The paths below are deeper alternatives, not a checklist required to use RAPN.
 
+## See what you can build
+
+- **A mission in motion:** [sample-return rover and robot teams (T6)](03-pygame-scene.md).
+- **An explainable execution:** [battery state and transitions (T7)](07-battery-cycle.md), [recorded trace replay (T15)](06-trace-animation.md).
+- **An experiment with evidence:** [Monte Carlo report tour (T10)](04-monte-carlo.md#generate-and-explore-the-graphical-monte-carlo-report), [architecture campaign tour (T11)](05-campaigns.md#generate-a-campaign-dashboard-with-scenario-reports).
+- **A research application:** [archival Mars mission recordings with 1, 2 and 3 rovers](../research-applications.md#mission-recordings).
+
+Pendulum scenes are optional advanced demonstrations of continuous dynamics and
+supervisory logic. Start with missions and resource constraints to learn what
+RAPN contributes. The numerical controller in a pendulum model is explicitly
+programmed, not synthesized by the Petri net.
+
 ## Choose your path
 
 | You want to... | Suggested sequence | What you will leave with |

@@ -41,6 +41,12 @@ tutorial, you will run its RAPN model, inspect the battery level over time and
 compare two charging rates. You will then modify your own copy of the model.
 Later parts introduce variable rates and organize the model into three modules.
 
+
+![Battery state and enabled transitions during driving and charging](../assets/showcase/battery-replay.png){ .rapn-animation data-animation="battery-replay.gif" loading="lazy" decoding="async" width="960" height="540" }
+
+
+*Recorded baseline: driving lowers the battery from 70 to 30. Charging raises it to 100. [T15](06-trace-animation.md#a-second-example-battery-state) shows how to render this trace.*
+
 ![Energy falls during driving and rises during charging](../assets/battery/battery-cycle.png)
 
 The plot comes from the executable example below. Energy and time use abstract

@@ -654,10 +654,14 @@ and open [the Monte Carlo panel](http://127.0.0.1:8016/report.html) in your brow
 Stop the server with **Ctrl+C** when finished. If port 8016 is busy, choose another
 port and change the browser URL to match.
 
-![Actual Monte Carlo panel from the 60-run duration example](../assets/tutorials/mc-report.png)
 
-*Actual generated report: 40 completed runs and 20 timeouts. The image is a
-preview. The local HTML panel below your server URL is interactive.*
+![Tour of the 60-run report: summary, outcomes and duration effects](../assets/showcase/mc-report-tour.png){ .rapn-animation data-animation="mc-report-tour.gif" loading="lazy" decoding="async" width="960" height="600" }
+
+
+[Open the full static screenshot](../assets/tutorials/mc-report.png)
+
+*Screenshot tour of an actual generated report: 40 completed runs and 20 timeouts.
+The GIF cycles through captured report sections. Open the local HTML panel to interact with the data.*
 
 1. Read **Summary** and **Computational cost**. Distinguish model time from wall time.
 2. Inspect **Plots**, **Parameter effects** and **Grouped results**. Compare duration

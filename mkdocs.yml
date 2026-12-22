@@ -119,3 +119,4 @@ extra:
 
 extra_javascript:
   - assets/javascripts/local-video.js
+  - assets/javascripts/animation-controls.js

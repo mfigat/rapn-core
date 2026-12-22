@@ -50,7 +50,8 @@ Maksym Figat, Ryan M. Mackey, and Michel D. Ingham.
 *IEEE Robotics and Automation Letters*, vol. 12, no. 1, pp. 646-653,
 January 2027.
 [DOI: 10.1109/LRA.2026.3754636](https://doi.org/10.1109/LRA.2026.3754636).
-[IEEE Xplore](https://ieeexplore.ieee.org/document/11802925).
+[Read RSTM2 on IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11802925){ .md-button }
+[Download RSTM2 BibTeX](assets/rstm2.bib){ .md-button }
 
 The journal record assigns RSTM2 to the January 2027 issue; the DOI contains
 2026. An openly available [earlier preprint on arXiv](https://arxiv.org/abs/2602.05456)

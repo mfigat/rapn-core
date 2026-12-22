@@ -1,0 +1,969 @@
+metadata:
+  description: Feedback tracking from hanging to upright. RAPN corrects state deviations throughout swing-up
+    using scheduled LQR gains. A nominal reference is retained. This is not global replanning.
+delta_t: 0.005
+selection_policy: priority
+marking:
+  Running: 1
+  Balanced: 0
+  Failed: 0
+  dt: 0.005
+  g: 9.81
+  damping: 0.08
+  cart_position: 0.0
+  cart_velocity: 0.0
+  cart_target: 0.0
+  theta1: 3.141592653589793
+  theta2: 3.141592653589793
+  omega1: 0.0
+  omega2: 0.0
+  push_acceleration: 0.0
+  control_acceleration: 0.0
+  acceleration: 0.0
+  stable_time: 0.0
+  time_used: 0.0
+  pivot_x: 380.0
+  pivot_y: 420.0
+  x1_end: 380.0
+  y1_end: 520.0
+  x2_end: 380.0
+  y2_end: 620.0
+  coupling: 1.0
+  rhs1: 0.0
+  rhs2: 0.0
+  alpha1: 0.0
+  alpha2: 0.0
+  push_strength: 4
+  push_direction: 0
+  applied_push: 0.0
+  balance_mode: 0
+  swing_duration: 8.0
+  feedback_enabled: 1
+  feedback_correction: 0.0
+  tracking_error: 0.0
+  nominal_acceleration: 0.0
+  ref_coupling: 1.0
+  ref_rhs1: 0.0
+  ref_rhs2: 0.0
+  ref_alpha1: 0.0
+  ref_alpha2: 0.0
+  ref_omega1: 0.0
+  ref_omega2: 0.0
+  ref_theta1: 3.141592653589793
+  ref_theta2: 3.141592653589793
+  ref_cart_velocity: 0.0
+  ref_cart_position: 0.0
+  gain_cart_position: 2.755899618364339
+  gain_cart_velocity: 4.651139171707669
+  gain_theta1: 25.63546220355286
+  gain_omega1: 3.79802522392538
+  gain_theta2: -4.96491561038673
+  gain_omega2: 1.1820482130047738
+  rail_limit: 4.0
+transitions:
+- name: RailLimit
+  duration: 0.005
+  priority: 110
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Failed: 1
+  guard: abs(cart_position) >= rail_limit
+  action_updates:
+    Balanced: '0'
+- name: CaptureFailed
+  duration: 0.005
+  priority: 105
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Failed: 1
+  guard: time_used >= swing_duration - dt/2 and time_used < swing_duration + dt/2 and (abs(theta1) > 0.25
+    or abs(theta2) > 0.25 or abs(omega1) > 1 or abs(omega2) > 1)
+  action_updates:
+    Balanced: '0'
+- name: TrackSwingUp
+  duration: 0.005
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Running: 1
+  action_updates:
+    balance_mode: '0'
+    nominal_acceleration: 1.4220138085328653 if time_used + dt/2 < 0.20000000000000001 else (-0.99711624893351347
+      if time_used + dt/2 < 0.40000000000000002 else (-2.968527725457863 if time_used + dt/2 < 0.60000000000000009
+      else (3.9953937695135657 if time_used + dt/2 < 0.80000000000000004 else (-2.611959774525213 if time_used
+      + dt/2 < 1 else (-3.7897598660992666 if time_used + dt/2 < 1.2000000000000002 else (-2.8359464421788609
+      if time_used + dt/2 < 1.4000000000000001 else (-1.3722011723210481 if time_used + dt/2 < 1.6000000000000001
+      else (0.31942290553071939 if time_used + dt/2 < 1.8 else (2.3832598928577342 if time_used + dt/2
+      < 2 else (6.6369747827736729 if time_used + dt/2 < 2.2000000000000002 else (3.4668743204141297 if
+      time_used + dt/2 < 2.4000000000000004 else (3.2404830584314888 if time_used + dt/2 < 2.6000000000000001
+      else (3.3392171986307195 if time_used + dt/2 < 2.8000000000000003 else (4.3626144937424227 if time_used
+      + dt/2 < 3 else (1.0541146323427024 if time_used + dt/2 < 3.2000000000000002 else (-1.8986912642648055
+      if time_used + dt/2 < 3.4000000000000004 else (-5.0673664704718835 if time_used + dt/2 < 3.6000000000000001
+      else (-6.8010115277959455 if time_used + dt/2 < 3.8000000000000003 else (-2.6463912870755899 if
+      time_used + dt/2 < 4 else (-0.65179695163101803 if time_used + dt/2 < 4.2000000000000002 else (1.5194219643716984
+      if time_used + dt/2 < 4.4000000000000004 else (-2.6382311722779694 if time_used + dt/2 < 4.6000000000000005
+      else (-5.7249043953620289 if time_used + dt/2 < 4.8000000000000007 else (-2.2972081411714482 if
+      time_used + dt/2 < 5 else (-0.34212890740215973 if time_used + dt/2 < 5.2000000000000002 else (0.48511952482494608
+      if time_used + dt/2 < 5.4000000000000004 else (7.4388642713177653 if time_used + dt/2 < 5.6000000000000005
+      else (-4.9545367261147009 if time_used + dt/2 < 5.8000000000000007 else (-6.9811820484431131 if
+      time_used + dt/2 < 6 else (8.1779835155795926 if time_used + dt/2 < 6.2000000000000002 else (10.539937364012811
+      if time_used + dt/2 < 6.4000000000000004 else (8.7640833901736919 if time_used + dt/2 < 6.6000000000000005
+      else (-13.069978449814046 if time_used + dt/2 < 6.8000000000000007 else (-9.2769833168412532 if
+      time_used + dt/2 < 7 else (10.979737488634802 if time_used + dt/2 < 7.2000000000000002 else (3.9211180537073576
+      if time_used + dt/2 < 7.4000000000000004 else (10.256290395507984 if time_used + dt/2 < 7.6000000000000005
+      else (-3.2147550388015325 if time_used + dt/2 < 7.8000000000000007 else (-12.286478301074444)))))))))))))))))))))))))))))))))))))))
+    gain_cart_position: ((((((((2.75589961836434 + (time_used - 0)*-0.314077883005313) if time_used <
+      0.05 else (2.74019572421407 + (time_used - 0.05)*-0.340562508191136)) if time_used < 0.1 else ((2.72316759880452
+      + (time_used - 0.1)*-0.299431034961808) if time_used < 0.15 else ((2.70819604705643 + (time_used
+      - 0.15)*-0.178926806031061) if time_used < 0.2 else (2.69924970675487 + (time_used - 0.2)*-0.0289896279832469))))
+      if time_used < 0.25 else (((2.69780022535571 + (time_used - 0.25)*0.0920777496891034) if time_used
+      < 0.3 else (2.70240411284017 + (time_used - 0.3)*0.182335988728575)) if time_used < 0.35 else ((2.71152091227659
+      + (time_used - 0.35)*0.2442295705736) if time_used < 0.4 else ((2.72373239080527 + (time_used -
+      0.4)*0.266732085347421) if time_used < 0.45 else (2.73706899507265 + (time_used - 0.45)*0.318739756699173)))))
+      if time_used < 0.5 else ((((2.7530059829076 + (time_used - 0.5)*0.509579019873349) if time_used
+      < 0.55 else (2.77848493390127 + (time_used - 0.55)*0.867818665321601)) if time_used < 0.6 else ((2.82187586716735
+      + (time_used - 0.6)*1.1566347504539) if time_used < 0.65 else ((2.87970760469005 + (time_used -
+      0.65)*1.07393670562447) if time_used < 0.7 else (2.93340443997127 + (time_used - 0.7)*0.69529122154461))))
+      if time_used < 0.75 else (((2.9681690010485 + (time_used - 0.75)*0.209421874228992) if time_used
+      < 0.8 else (2.97864009475995 + (time_used - 0.8)*0.041807351675347)) if time_used < 0.85 else ((2.98073046234372
+      + (time_used - 0.85)*0.223442265079772) if time_used < 0.9 else ((2.99190257559771 + (time_used
+      - 0.9)*0.540016931337348) if time_used < 0.95 else (3.01890342216457 + (time_used - 0.95)*0.843391768983414))))))
+      if time_used < 1 else (((((3.06107301061374 + (time_used - 1)*0.95498400314442) if time_used < 1.05
+      else (3.10882221077097 + (time_used - 1.05)*0.725539325723571)) if time_used < 1.1 else ((3.14509917705714
+      + (time_used - 1.1)*0.102118851823363) if time_used < 1.15 else ((3.15020511964831 + (time_used
+      - 1.15)*-0.806120986173674) if time_used < 1.2 else (3.10989907033963 + (time_used - 1.2)*-1.77904335868056))))
+      if time_used < 1.25 else (((3.0209469024056 + (time_used - 1.25)*-2.54877361957807) if time_used
+      < 1.3 else (2.8935082214267 + (time_used - 1.3)*-2.88924842247041)) if time_used < 1.35 else ((2.74904580030318
+      + (time_used - 1.35)*-2.77731222303186) if time_used < 1.4 else ((2.61018018915158 + (time_used
+      - 1.4)*-2.52338943890431) if time_used < 1.45 else (2.48401071720637 + (time_used - 1.45)*-2.2588167918096)))))
+      if time_used < 1.5 else ((((2.37106987761589 + (time_used - 1.5)*-1.81336410862823) if time_used
+      < 1.55 else (2.28040167218448 + (time_used - 1.55)*-1.12656757578467)) if time_used < 1.6 else ((2.22407329339524
+      + (time_used - 1.6)*-0.459611824551791) if time_used < 1.65 else ((2.20109270216765 + (time_used
+      - 1.65)*0.095861006835776) if time_used < 1.7 else (2.20588575250944 + (time_used - 1.7)*0.655868457699701))))
+      if time_used < 1.75 else (((2.23867917539443 + (time_used - 1.75)*1.17738568613408) if time_used
+      < 1.8 else (2.29754845970113 + (time_used - 1.8)*1.39744400638218)) if time_used < 1.85 else ((2.36742066002024
+      + (time_used - 1.85)*1.39447773029129) if time_used < 1.9 else ((2.43714454653481 + (time_used -
+      1.9)*1.53158679214014) if time_used < 1.95 else (2.51372388614181 + (time_used - 1.95)*1.87378321279992)))))))
+      if time_used < 2 else ((((((2.60741304678181 + (time_used - 2)*2.13681180594139) if time_used <
+      2.05 else (2.71425363707888 + (time_used - 2.05)*2.36331305217954)) if time_used < 2.1 else ((2.83241928968785
+      + (time_used - 2.1)*2.62091837065509) if time_used < 2.15 else ((2.96346520822061 + (time_used -
+      2.15)*2.68028095062752) if time_used < 2.2 else (3.09747925575199 + (time_used - 2.2)*2.21347569988086))))
+      if time_used < 2.25 else (((3.20815304074603 + (time_used - 2.25)*1.05320000013877) if time_used
+      < 2.3 else (3.26081304075297 + (time_used - 2.3)*-0.610736839555133)) if time_used < 2.35 else ((3.23027619877521
+      + (time_used - 2.35)*-2.4797609045892) if time_used < 2.4 else ((3.10628815354575 + (time_used -
+      2.4)*-4.01893063678529) if time_used < 2.45 else (2.90534162170649 + (time_used - 2.45)*-4.40976509780426)))))
+      if time_used < 2.5 else ((((2.68485336681627 + (time_used - 2.5)*-3.41857372319634) if time_used
+      < 2.55 else (2.51392468065646 + (time_used - 2.55)*-1.85723894622979)) if time_used < 2.6 else ((2.42106273334497
+      + (time_used - 2.6)*-0.840931466414204) if time_used < 2.65 else ((2.37901616002426 + (time_used
+      - 2.65)*-1.49055712876812) if time_used < 2.7 else (2.30448830358585 + (time_used - 2.7)*-4.41324211275412))))
+      if time_used < 2.75 else (((2.08382619794814 + (time_used - 2.75)*-8.04863508239191) if time_used
+      < 2.8 else (1.68139444382855 + (time_used - 2.8)*-8.43021864180473)) if time_used < 2.85 else ((1.25988351173831
+      + (time_used - 2.85)*-3.83211284900413) if time_used < 2.9 else ((1.06827786928811 + (time_used
+      - 2.9)*3.44536386876167) if time_used < 2.95 else (1.24054606272619 + (time_used - 2.95)*9.85875415405825))))))
+      if time_used < 3 else (((((1.7334837704291 + (time_used - 3)*11.4519035207183) if time_used < 3.05
+      else (2.30607894646502 + (time_used - 3.05)*9.65137338078715)) if time_used < 3.1 else ((2.78864761550438
+      + (time_used - 3.1)*7.84000714395831) if time_used < 3.15 else ((3.18064797270229 + (time_used -
+      3.15)*6.88458861395593) if time_used < 3.2 else (3.52487740340009 + (time_used - 3.2)*5.94500969401691))))
+      if time_used < 3.25 else (((3.82212788810093 + (time_used - 3.25)*4.03663677640778) if time_used
+      < 3.3 else (4.02395972692132 + (time_used - 3.3)*0.757499260095325)) if time_used < 3.35 else ((4.06183468992609
+      + (time_used - 3.35)*-3.51874106509194) if time_used < 3.4 else ((3.88589763667149 + (time_used
+      - 3.4)*-8.23984505155006) if time_used < 3.45 else (3.47390538409399 + (time_used - 3.45)*-11.3906109620718)))))
+      if time_used < 3.5 else ((((2.9043748359904 + (time_used - 3.5)*-11.2683819612648) if time_used
+      < 3.55 else (2.34095573792715 + (time_used - 3.55)*-9.29855556635497)) if time_used < 3.6 else ((1.87602795960941
+      + (time_used - 3.6)*-7.02330790287477) if time_used < 3.65 else ((1.52486256446567 + (time_used
+      - 3.65)*-4.69331247656034) if time_used < 3.7 else (1.29019694063765 + (time_used - 3.7)*-1.71038916691774))))
+      if time_used < 3.75 else (((1.20467748229176 + (time_used - 3.75)*3.12342149110306) if time_used
+      < 3.8 else (1.36084855684692 + (time_used - 3.8)*9.1090366253482)) if time_used < 3.85 else ((1.81630038811433
+      + (time_used - 3.85)*11.5365830283683) if time_used < 3.9 else ((2.39312953953274 + (time_used -
+      3.9)*6.81121627122424) if time_used < 3.95 else (2.73369035309395 + (time_used - 3.95)*-3.55147526537777))))))))
+      if time_used < 4 else (((((((2.55611658982506 + (time_used - 4)*-10.9279344924659) if time_used
+      < 4.05 else (2.00971986520177 + (time_used - 4.05)*-7.64633846119572)) if time_used < 4.1 else ((1.62740294214199
+      + (time_used - 4.1)*4.40812960722908) if time_used < 4.15 else ((1.84780942250344 + (time_used -
+      4.15)*17.7213746970304) if time_used < 4.2 else (2.73387815735496 + (time_used - 4.2)*19.7162224755353))))
+      if time_used < 4.25 else (((3.71968928113172 + (time_used - 4.25)*7.5746054117455) if time_used
+      < 4.3 else (4.098419551719 + (time_used - 4.3)*-3.55375089066454)) if time_used < 4.35 else ((3.92073200718577
+      + (time_used - 4.35)*-6.54591891476696) if time_used < 4.4 else ((3.59343606144742 + (time_used
+      - 4.4)*-4.91566884906131) if time_used < 4.45 else (3.34765261899435 + (time_used - 4.45)*-2.82309845678432)))))
+      if time_used < 4.5 else ((((3.20649769615514 + (time_used - 4.5)*-2.84352657421425) if time_used
+      < 4.55 else (3.06432136744443 + (time_used - 4.55)*-5.30709536612472)) if time_used < 4.6 else ((2.79896659913819
+      + (time_used - 4.6)*-7.75342093852279) if time_used < 4.65 else ((2.41129555221205 + (time_used
+      - 4.65)*-8.12030792899864) if time_used < 4.7 else (2.00528015576212 + (time_used - 4.7)*-6.75909503194751))))
+      if time_used < 4.75 else (((1.66732540416474 + (time_used - 4.75)*-4.15101026847475) if time_used
+      < 4.8 else (1.45977489074101 + (time_used - 4.8)*-1.53183481104369)) if time_used < 4.85 else ((1.38318315018882
+      + (time_used - 4.85)*1.540307238128) if time_used < 4.9 else ((1.46019851209522 + (time_used - 4.9)*6.70320567193121)
+      if time_used < 4.95 else (1.79535879569178 + (time_used - 4.95)*16.0203784425464)))))) if time_used
+      < 5 else (((((2.5963777178191 + (time_used - 5)*32.4515180084422) if time_used < 5.05 else (4.2189536182412
+      + (time_used - 5.05)*52.0442335013353)) if time_used < 5.1 else ((6.821165293308 + (time_used -
+      5.1)*21.5968047140742) if time_used < 5.15 else ((7.90100552901171 + (time_used - 5.15)*-74.2721267617818)
+      if time_used < 5.2 else (4.18739919092263 + (time_used - 5.2)*-64.4540416515127)))) if time_used
+      < 5.25 else (((0.964697108347005 + (time_used - 5.25)*-19.5369598908587) if time_used < 5.3 else
+      (-0.012150886195925 + (time_used - 5.3)*-16.9846725966989)) if time_used < 5.35 else ((-0.861384516030884
+      + (time_used - 5.35)*-16.6838146280175) if time_used < 5.4 else ((-1.69557524743176 + (time_used
+      - 5.4)*-5.81458446390544) if time_used < 5.45 else (-1.98630447062703 + (time_used - 5.45)*17.8691966279431)))))
+      if time_used < 5.5 else ((((-1.09284463922988 + (time_used - 5.5)*50.39142005573) if time_used <
+      5.55 else (1.42672636355661 + (time_used - 5.55)*67.8877717952455)) if time_used < 5.6 else ((4.82111495331894
+      + (time_used - 5.6)*26.3692557275378) if time_used < 5.65 else ((6.13957773969582 + (time_used -
+      5.65)*-32.5805861090055) if time_used < 5.7 else (4.51054843424556 + (time_used - 5.7)*-41.3475839187499))))
+      if time_used < 5.75 else (((2.44316923830807 + (time_used - 5.75)*-26.6612335531035) if time_used
+      < 5.8 else (1.1101075606529 + (time_used - 5.8)*-14.9730377682986)) if time_used < 5.85 else ((0.361455672237959
+      + (time_used - 5.85)*-9.30872775768706) if time_used < 5.9 else ((-0.103980715646392 + (time_used
+      - 5.9)*-7.35672242533608) if time_used < 5.95 else (-0.471816836913195 + (time_used - 5.95)*-8.26462169705901)))))))
+      if time_used < 6 else ((((((-0.885047921766144 + (time_used - 6)*-6.91871606749162) if time_used
+      < 6.05 else (-1.23098372514072 + (time_used - 6.05)*-3.93957597091748)) if time_used < 6.1 else
+      ((-1.4279625236866 + (time_used - 6.1)*-2.18626258987033) if time_used < 6.15 else ((-1.53727565318012
+      + (time_used - 6.15)*-0.812636097212829) if time_used < 6.2 else (-1.57790745804076 + (time_used
+      - 6.2)*1.19695160694061)))) if time_used < 6.25 else (((-1.51805987769373 + (time_used - 6.25)*4.57777051390086)
+      if time_used < 6.3 else (-1.28917135199868 + (time_used - 6.3)*9.50683815415996)) if time_used <
+      6.35 else ((-0.81382944429068 + (time_used - 6.35)*16.1012454270896) if time_used < 6.4 else ((-0.0087671729362033
+      + (time_used - 6.4)*23.1004227860086) if time_used < 6.45 else (1.14625396636422 + (time_used -
+      6.45)*25.2354056517151))))) if time_used < 6.5 else ((((2.40802424894997 + (time_used - 6.5)*15.4204187994245)
+      if time_used < 6.55 else (3.17904518892119 + (time_used - 6.55)*6.57828515186516)) if time_used
+      < 6.6 else ((3.50795944651445 + (time_used - 6.6)*3.40877751260147) if time_used < 6.65 else ((3.67839832214453
+      + (time_used - 6.65)*-1.60147530411453) if time_used < 6.7 else (3.5983245569388 + (time_used -
+      6.7)*-5.77249582513094)))) if time_used < 6.75 else (((3.30969976568225 + (time_used - 6.75)*-8.15243079948098)
+      if time_used < 6.8 else (2.90207822570821 + (time_used - 6.8)*-3.31354269470807)) if time_used <
+      6.85 else ((2.7364010909728 + (time_used - 6.85)*10.9258640713096) if time_used < 6.9 else ((3.28269429453828
+      + (time_used - 6.9)*33.8351462104586) if time_used < 6.95 else (4.9744516050612 + (time_used - 6.95)*67.647389653305))))))
+      if time_used < 7 else (((((8.35682108772644 + (time_used - 7)*-34.538707369598) if time_used < 7.05
+      else (6.62988571924655 + (time_used - 7.05)*-114.738175826053)) if time_used < 7.1 else ((0.892976927943798
+      + (time_used - 7.1)*-36.0935338638311) if time_used < 7.15 else ((-0.911699765247749 + (time_used
+      - 7.15)*-11.6011140635194) if time_used < 7.2 else (-1.49175546842372 + (time_used - 7.2)*2.80944010508236))))
+      if time_used < 7.25 else (((-1.3512834631696 + (time_used - 7.25)*10.3347513878767) if time_used
+      < 7.3 else (-0.834545893775768 + (time_used - 7.3)*9.32834330070918)) if time_used < 7.35 else ((-0.368128728740303
+      + (time_used - 7.35)*2.95608730203832) if time_used < 7.4 else ((-0.220324363638387 + (time_used
+      - 7.4)*-5.15042400734953) if time_used < 7.45 else (-0.477845564005863 + (time_used - 7.45)*-15.0951877260807)))))
+      if time_used < 7.5 else ((((-1.2326049503099 + (time_used - 7.5)*-29.488999006043) if time_used
+      < 7.55 else (-2.70705490061204 + (time_used - 7.55)*-41.1254176484504)) if time_used < 7.6 else
+      ((-4.76332578303459 + (time_used - 7.6)*-1.30795661085357) if time_used < 7.65 else ((-4.82872361357727
+      + (time_used - 7.65)*54.8908219636448) if time_used < 7.7 else (-2.08418251539504 + (time_used -
+      7.7)*45.7399474723599)))) if time_used < 7.75 else (((0.202814858222949 + (time_used - 7.75)*26.8334255245313)
+      if time_used < 7.8 else (1.54448613444951 + (time_used - 7.8)*14.6685312428572)) if time_used <
+      7.85 else ((2.27791269659238 + (time_used - 7.85)*6.08714703422345) if time_used < 7.9 else ((2.58227004830355
+      + (time_used - 7.9)*1.84878585663442) if time_used < 7.95 else (2.67470934113528 + (time_used -
+      7.95)*0.240056623624045)))))))))
+    gain_cart_velocity: ((((((((4.65113917170767 + (time_used - 0)*-0.40402415890016) if time_used < 0.05
+      else (4.63093796376266 + (time_used - 0.05)*-0.392154749506854)) if time_used < 0.1 else ((4.61133022628732
+      + (time_used - 0.1)*-0.27236439371146) if time_used < 0.15 else ((4.59771200660175 + (time_used
+      - 0.15)*-0.0343513152093067) if time_used < 0.2 else (4.59599444084128 + (time_used - 0.2)*0.235246611005842))))
+      if time_used < 0.25 else (((4.60775677139157 + (time_used - 0.25)*0.441146086765159) if time_used
+      < 0.3 else (4.62981407572983 + (time_used - 0.3)*0.578577697850572)) if time_used < 0.35 else ((4.65874296062236
+      + (time_used - 0.35)*0.653672619524457) if time_used < 0.4 else ((4.69142659159858 + (time_used
+      - 0.4)*0.656012984347285) if time_used < 0.45 else (4.72422724081595 + (time_used - 0.45)*0.704997712105318)))))
+      if time_used < 0.5 else ((((4.75947712642121 + (time_used - 0.5)*0.978992662025052) if time_used
+      < 0.55 else (4.80842675952246 + (time_used - 0.55)*1.51791799870775)) if time_used < 0.6 else ((4.88432265945785
+      + (time_used - 0.6)*1.93283547285) if time_used < 0.65 else ((4.98096443310035 + (time_used - 0.65)*1.74546202174197)
+      if time_used < 0.7 else (5.06823753418745 + (time_used - 0.7)*1.09482335387734)))) if time_used
+      < 0.75 else (((5.12297870188132 + (time_used - 0.75)*0.313077531810961) if time_used < 0.8 else
+      (5.13863257847187 + (time_used - 0.8)*0.0999724407024873)) if time_used < 0.85 else ((5.14363120050699
+      + (time_used - 0.85)*0.4816902611282) if time_used < 0.9 else ((5.1677157135634 + (time_used - 0.9)*1.0783862150029)
+      if time_used < 0.95 else (5.22163502431354 + (time_used - 0.95)*1.61788185316171)))))) if time_used
+      < 1 else (((((5.30252911697163 + (time_used - 1)*1.78754560871114) if time_used < 1.05 else (5.39190639740719
+      + (time_used - 1.05)*1.33539168781855)) if time_used < 1.1 else ((5.45867598179812 + (time_used
+      - 1.1)*0.184542163298911) if time_used < 1.15 else ((5.46790308996306 + (time_used - 1.15)*-1.45477660336454)
+      if time_used < 1.2 else (5.39516425979483 + (time_used - 1.2)*-3.17021448985283)))) if time_used
+      < 1.25 else (((5.23665353530219 + (time_used - 1.25)*-4.47305911273536) if time_used < 1.3 else
+      (5.01300057966542 + (time_used - 1.3)*-4.97840363546194)) if time_used < 1.35 else ((4.76408039789233
+      + (time_used - 1.35)*-4.66686331102014) if time_used < 1.4 else ((4.53073723234132 + (time_used
+      - 1.4)*-4.06661317572567) if time_used < 1.45 else (4.32740657355504 + (time_used - 1.45)*-3.41307927121791)))))
+      if time_used < 1.5 else ((((4.15675260999414 + (time_used - 1.5)*-2.47355522465748) if time_used
+      < 1.55 else (4.03307484876127 + (time_used - 1.55)*-1.19568436660875)) if time_used < 1.6 else ((3.97329063043083
+      + (time_used - 1.6)*-0.0441311184927784) if time_used < 1.65 else ((3.97108407450619 + (time_used
+      - 1.65)*0.807167957278552) if time_used < 1.7 else (4.01144247237012 + (time_used - 1.7)*1.55397051769334))))
+      if time_used < 1.75 else (((4.08914099825479 + (time_used - 1.75)*2.18632547044333) if time_used
+      < 1.8 else (4.19845727177695 + (time_used - 1.8)*2.31858330891409)) if time_used < 1.85 else ((4.31438643722266
+      + (time_used - 1.85)*2.13933626498017) if time_used < 1.9 else ((4.42135325047167 + (time_used -
+      1.9)*2.29584558437399) if time_used < 1.95 else (4.53614552969036 + (time_used - 1.95)*2.85878286191263)))))))
+      if time_used < 2 else ((((((4.679084672786 + (time_used - 2)*3.26841564105677) if time_used < 2.05
+      else (4.84250545483883 + (time_used - 2.05)*3.5819940036488)) if time_used < 2.1 else ((5.02160515502128
+      + (time_used - 2.1)*3.90194663272513) if time_used < 2.15 else ((5.21670248665753 + (time_used -
+      2.15)*3.82464618986336) if time_used < 2.2 else (5.4079347961507 + (time_used - 2.2)*2.83572460769299))))
+      if time_used < 2.25 else (((5.54972102653535 + (time_used - 2.25)*0.788818647040173) if time_used
+      < 2.3 else (5.58916195888736 + (time_used - 2.3)*-1.79764974098174)) if time_used < 2.35 else ((5.49927947183827
+      + (time_used - 2.35)*-4.25319828448696) if time_used < 2.4 else ((5.28661955761392 + (time_used
+      - 2.4)*-5.78046202534218) if time_used < 2.45 else (4.99759645634681 + (time_used - 2.45)*-5.50106494197721)))))
+      if time_used < 2.5 else ((((4.72254320924795 + (time_used - 2.5)*-3.42786545136619) if time_used
+      < 2.55 else (4.55114993667964 + (time_used - 2.55)*-0.912615937320357)) if time_used < 2.6 else
+      ((4.50551913981363 + (time_used - 2.6)*0.195264198539516) if time_used < 2.65 else ((4.5152823497406
+      + (time_used - 2.65)*-2.16628683884038) if time_used < 2.7 else (4.40696800779858 + (time_used -
+      2.7)*-9.0587269325156)))) if time_used < 2.75 else (((3.9540316611728 + (time_used - 2.75)*-17.162510502299)
+      if time_used < 2.8 else (3.09590613605785 + (time_used - 2.8)*-18.7413337793047)) if time_used <
+      2.85 else ((2.15883944709261 + (time_used - 2.85)*-10.6807931123012) if time_used < 2.9 else ((1.62479979147756
+      + (time_used - 2.9)*2.64759602855954) if time_used < 2.95 else (1.75717959290554 + (time_used -
+      2.95)*14.9603187031183)))))) if time_used < 3 else (((((2.50519552806145 + (time_used - 3)*19.1276708274671)
+      if time_used < 3.05 else (3.46157906943481 + (time_used - 3.05)*16.9118736379046)) if time_used
+      < 3.1 else ((4.30717275133004 + (time_used - 3.1)*13.8537463981225) if time_used < 3.15 else ((4.99986007123616
+      + (time_used - 3.15)*11.5143150666528) if time_used < 3.2 else (5.57557582456881 + (time_used -
+      3.2)*8.57222317008311)))) if time_used < 3.25 else (((6.00418698307296 + (time_used - 3.25)*3.58378676834952)
+      if time_used < 3.3 else (6.18337632149044 + (time_used - 3.3)*-3.57113708878811)) if time_used <
+      3.35 else ((6.00481946705103 + (time_used - 3.35)*-11.3883181282568) if time_used < 3.4 else ((5.43540356063819
+      + (time_used - 3.4)*-18.2992787067083) if time_used < 3.45 else (4.52043962530277 + (time_used -
+      3.45)*-20.9831345004406))))) if time_used < 3.5 else ((((3.47128290028074 + (time_used - 3.5)*-17.6136727425061)
+      if time_used < 3.55 else (2.59059926315543 + (time_used - 3.55)*-11.5605736477985)) if time_used
+      < 3.6 else ((2.01257058076551 + (time_used - 3.6)*-5.83122404246447) if time_used < 3.65 else ((1.72100937864229
+      + (time_used - 3.65)*-0.958934152481565) if time_used < 3.7 else (1.67306267101821 + (time_used
+      - 3.7)*4.29277071502224)))) if time_used < 3.75 else (((1.88770120676932 + (time_used - 3.75)*12.1960807192451)
+      if time_used < 3.8 else (2.49750524273158 + (time_used - 3.8)*21.7469832395935)) if time_used <
+      3.85 else ((3.58485440471125 + (time_used - 3.85)*25.4358092398838) if time_used < 3.9 else ((4.85664486670543
+      + (time_used - 3.9)*16.793110091257) if time_used < 3.95 else (5.69630037126829 + (time_used - 3.95)*-3.14293849634054))))))))
+      if time_used < 4 else (((((((5.53915344645126 + (time_used - 4)*-18.7768451014605) if time_used
+      < 4.05 else (4.60031119137824 + (time_used - 4.05)*-14.6745653657345)) if time_used < 4.1 else ((3.86658292309151
+      + (time_used - 4.1)*4.8911343705042) if time_used < 4.15 else ((4.11113964161673 + (time_used -
+      4.15)*24.0544895079269) if time_used < 4.2 else (5.31386411701307 + (time_used - 4.2)*21.965202233147))))
+      if time_used < 4.25 else (((6.41212422867041 + (time_used - 4.25)*-0.156513589219323) if time_used
+      < 4.3 else (6.40429854920944 + (time_used - 4.3)*-15.4900354680423)) if time_used < 4.35 else ((5.62979677580732
+      + (time_used - 4.35)*-16.5462555336068) if time_used < 4.4 else ((4.80248399912698 + (time_used
+      - 4.4)*-11.2517208593632) if time_used < 4.45 else (4.23989795615882 + (time_used - 4.45)*-6.10116502700836)))))
+      if time_used < 4.5 else ((((3.9348397048084 + (time_used - 4.5)*-4.49155235346411) if time_used
+      < 4.55 else (3.7102620871352 + (time_used - 4.55)*-6.40833632288461)) if time_used < 4.6 else ((3.38984527099096
+      + (time_used - 4.6)*-8.25485283809315) if time_used < 4.65 else ((2.97710262908631 + (time_used
+      - 4.65)*-7.47047561523139) if time_used < 4.7 else (2.60357884832474 + (time_used - 4.7)*-4.6714228546538))))
+      if time_used < 4.75 else (((2.37000770559205 + (time_used - 4.75)*-0.375299253348099) if time_used
+      < 4.8 else (2.35124274292465 + (time_used - 4.8)*4.00871857624743)) if time_used < 4.85 else ((2.55167867173702
+      + (time_used - 4.85)*9.48862412944139) if time_used < 4.9 else ((3.02610987820909 + (time_used -
+      4.9)*18.77227220192) if time_used < 4.95 else (3.96472348830509 + (time_used - 4.95)*35.334953612551))))))
+      if time_used < 5 else (((((5.73147116893263 + (time_used - 5)*63.3359096022678) if time_used < 5.05
+      else (8.89826664904601 + (time_used - 5.05)*90.6896961391064)) if time_used < 5.1 else ((13.4327514560014
+      + (time_used - 5.1)*14.8523362551577) if time_used < 5.15 else ((14.1753682687593 + (time_used -
+      5.15)*-163.514277998295) if time_used < 5.2 else (5.99965436884455 + (time_used - 5.2)*-125.432489977701))))
+      if time_used < 5.25 else (((-0.271970130040469 + (time_used - 5.25)*-31.3202839052538) if time_used
+      < 5.3 else (-1.83798432530315 + (time_used - 5.3)*-24.9614978712521)) if time_used < 5.35 else ((-3.08605921886577
+      + (time_used - 5.35)*-22.1205325328215) if time_used < 5.4 else ((-4.19208584550684 + (time_used
+      - 5.4)*2.71074856823145) if time_used < 5.45 else (-4.05654841709527 + (time_used - 5.45)*50.7591810174325)))))
+      if time_used < 5.5 else ((((-1.51858936622365 + (time_used - 5.5)*111.169257560146) if time_used
+      < 5.55 else (4.03987351178363 + (time_used - 5.55)*137.392301666605)) if time_used < 5.6 else ((10.909488595114
+      + (time_used - 5.6)*40.1248604939429) if time_used < 5.65 else ((12.9157316198111 + (time_used -
+      5.65)*-83.2282702314749) if time_used < 5.7 else (8.75431810823738 + (time_used - 5.7)*-93.7046447700726))))
+      if time_used < 5.75 else (((4.06908586973376 + (time_used - 5.75)*-58.3261591275121) if time_used
+      < 5.8 else (1.15277791335817 + (time_used - 5.8)*-32.2605773460842)) if time_used < 5.85 else ((-0.460250953946062
+      + (time_used - 5.85)*-19.6622660408072) if time_used < 5.9 else ((-1.44336425598642 + (time_used
+      - 5.9)*-14.8963172533362) if time_used < 5.95 else (-2.18818011865322 + (time_used - 5.95)*-15.7720504763724)))))))
+      if time_used < 6 else ((((((-2.97678264247184 + (time_used - 6)*-13.2251635879507) if time_used
+      < 6.05 else (-3.63804082186937 + (time_used - 6.05)*-7.9265118134603)) if time_used < 6.1 else ((-4.03436641254239
+      + (time_used - 6.1)*-4.43906972381279) if time_used < 6.15 else ((-4.25631989873303 + (time_used
+      - 6.15)*-1.09104483556159) if time_used < 6.2 else (-4.31087214051111 + (time_used - 6.2)*3.93892944176215))))
+      if time_used < 6.25 else (((-4.113925668423 + (time_used - 6.25)*11.8179632171408) if time_used
+      < 6.3 else (-3.52302750756597 + (time_used - 6.3)*22.3348452170382)) if time_used < 6.35 else ((-2.40628524671404
+      + (time_used - 6.35)*34.8115783163671) if time_used < 6.4 else ((-0.665706330895688 + (time_used
+      - 6.4)*46.3664370101008) if time_used < 6.45 else (1.65261551960934 + (time_used - 6.45)*48.3084711522018)))))
+      if time_used < 6.5 else ((((4.06803907721942 + (time_used - 6.5)*30.1439021031443) if time_used
+      < 6.55 else (5.57523418237664 + (time_used - 6.55)*14.610527440117)) if time_used < 6.6 else ((6.30576055438249
+      + (time_used - 6.6)*8.69686877766371) if time_used < 6.65 else ((6.74060399326568 + (time_used -
+      6.65)*-0.372307972944218) if time_used < 6.7 else (6.72198859461847 + (time_used - 6.7)*-7.55021838002635))))
+      if time_used < 6.75 else (((6.34447767561715 + (time_used - 6.75)*-10.5262828390421) if time_used
+      < 6.8 else (5.81816353366505 + (time_used - 6.8)*0.612994481482217)) if time_used < 6.85 else ((5.84881325773916
+      + (time_used - 6.85)*29.8494229539332) if time_used < 6.9 else ((7.34128440543581 + (time_used -
+      6.9)*77.6674193093121) if time_used < 6.95 else (11.2246553709014 + (time_used - 6.95)*147.195761384115))))))
+      if time_used < 7 else (((((18.5844434401071 + (time_used - 7)*-93.4702610031824) if time_used <
+      7.05 else (13.910930389948 + (time_used - 7.05)*-250.19769508936)) if time_used < 7.1 else ((1.40104563547986
+      + (time_used - 7.1)*-69.6404924788939) if time_used < 7.15 else ((-2.08097898846483 + (time_used
+      - 7.15)*-16.5069864949224) if time_used < 7.2 else (-2.90632831321094 + (time_used - 7.2)*11.9006029899347))))
+      if time_used < 7.25 else (((-2.31129816371421 + (time_used - 7.25)*23.3149199517144) if time_used
+      < 7.3 else (-1.14555216612849 + (time_used - 7.3)*16.806150557436)) if time_used < 7.35 else ((-0.305244638256681
+      + (time_used - 7.35)*0.198753270169972) if time_used < 7.4 else ((-0.295306974748183 + (time_used
+      - 7.4)*-19.2442136856434) if time_used < 7.45 else (-1.25751765903035 + (time_used - 7.45)*-43.0518606954604)))))
+      if time_used < 7.5 else ((((-3.41011069380336 + (time_used - 7.5)*-77.3631154607631) if time_used
+      < 7.55 else (-7.2782664668415 + (time_used - 7.55)*-100.791817767856)) if time_used < 7.6 else ((-12.3178573552344
+      + (time_used - 7.6)*6.11194627915934) if time_used < 7.65 else ((-12.0122600412764 + (time_used
+      - 7.65)*141.879559966702) if time_used < 7.7 else (-4.91828204294134 + (time_used - 7.7)*112.505535918722))))
+      if time_used < 7.75 else (((0.706994752994737 + (time_used - 7.75)*63.888702445486) if time_used
+      < 7.8 else (3.90142987526902 + (time_used - 7.8)*34.2690482650973)) if time_used < 7.85 else ((5.61488228852391
+      + (time_used - 7.85)*14.1231007771772) if time_used < 7.9 else ((6.32103732738277 + (time_used -
+      7.9)*4.29438058683025) if time_used < 7.95 else (6.53575635672428 + (time_used - 7.95)*0.560055308827107)))))))))
+    gain_theta1: ((((((((25.6354622035529 + (time_used - 0)*-3.14364567907646) if time_used < 0.05 else
+      (25.478279919599 + (time_used - 0.05)*-2.56919010681294)) if time_used < 0.1 else ((25.3498204142584
+      + (time_used - 0.1)*-1.04948832983887) if time_used < 0.15 else ((25.2973459977664 + (time_used
+      - 0.15)*1.08276923613197) if time_used < 0.2 else (25.351484459573 + (time_used - 0.2)*2.16270030712643))))
+      if time_used < 0.25 else (((25.4596194749294 + (time_used - 0.25)*2.41117841001568) if time_used
+      < 0.3 else (25.5801783954301 + (time_used - 0.3)*1.81521256158824)) if time_used < 0.35 else ((25.6709390235096
+      + (time_used - 0.35)*0.829387139498295) if time_used < 0.4 else ((25.7124083804845 + (time_used
+      - 0.4)*-0.525074369074474) if time_used < 0.45 else (25.6861546620308 + (time_used - 0.45)*0.253920311212568)))))
+      if time_used < 0.5 else ((((25.6988506775914 + (time_used - 0.5)*3.67221720622119) if time_used
+      < 0.55 else (25.8824615379024 + (time_used - 0.55)*8.70056538825965)) if time_used < 0.6 else ((26.3174898073154
+      + (time_used - 0.6)*7.77042828498671) if time_used < 0.65 else ((26.7060112215648 + (time_used -
+      0.65)*3.11203385390783) if time_used < 0.7 else (26.8616129142601 + (time_used - 0.7)*-3.12187620946091))))
+      if time_used < 0.75 else (((26.7055191037871 + (time_used - 0.75)*-7.07277319907255) if time_used
+      < 0.8 else (26.3518804438335 + (time_used - 0.8)*-1.42933620555759)) if time_used < 0.85 else ((26.2804136335556
+      + (time_used - 0.85)*6.32790283539932) if time_used < 0.9 else ((26.5968087753256 + (time_used -
+      0.9)*13.8176877648167) if time_used < 0.95 else (27.2876931635664 + (time_used - 0.95)*18.1059063387804))))))
+      if time_used < 1 else (((((28.1929884805054 + (time_used - 1)*16.7954119636896) if time_used < 1.05
+      else (29.0327590786899 + (time_used - 1.05)*9.35564182740818)) if time_used < 1.1 else ((29.5005411700603
+      + (time_used - 1.1)*-3.03518148373896) if time_used < 1.15 else ((29.3487820958734 + (time_used
+      - 1.15)*-16.6189803430978) if time_used < 1.2 else (28.5178330787185 + (time_used - 1.2)*-26.9676942900983))))
+      if time_used < 1.25 else (((27.1694483642136 + (time_used - 1.25)*-29.4827008442455) if time_used
+      < 1.3 else (25.6953133220013 + (time_used - 1.3)*-23.5209672531785)) if time_used < 1.35 else ((24.5192649593424
+      + (time_used - 1.35)*-11.9190811035828) if time_used < 1.4 else ((23.9233109041632 + (time_used
+      - 1.4)*-1.9385677530066) if time_used < 1.45 else (23.8263825165129 + (time_used - 1.45)*8.37251623425515)))))
+      if time_used < 1.5 else ((((24.2450083282256 + (time_used - 1.5)*17.8473169642217) if time_used
+      < 1.55 else (25.1373741764367 + (time_used - 1.55)*24.9030934637424)) if time_used < 1.6 else ((26.3825288496238
+      + (time_used - 1.6)*23.34629369145) if time_used < 1.65 else ((27.5498435341964 + (time_used - 1.65)*15.7990539066227)
+      if time_used < 1.7 else (28.3397962295275 + (time_used - 1.7)*3.87621992619273)))) if time_used
+      < 1.75 else (((28.5336072258371 + (time_used - 1.75)*-7.53711856290671) if time_used < 1.8 else
+      (28.1567512976918 + (time_used - 1.8)*-18.9254152773984)) if time_used < 1.85 else ((27.2104805338219
+      + (time_used - 1.85)*-22.4920393723867) if time_used < 1.9 else ((26.0858785652025 + (time_used
+      - 1.9)*-16.5125503275554) if time_used < 1.95 else (25.2602510488248 + (time_used - 1.95)*-4.80739933890092)))))))
+      if time_used < 2 else ((((((25.0198810818797 + (time_used - 2)*4.61459809072318) if time_used <
+      2.05 else (25.2506109864159 + (time_used - 2.05)*19.3943140375987)) if time_used < 2.1 else ((26.2203266882958
+      + (time_used - 2.1)*31.512694872727) if time_used < 2.15 else ((27.7959614319322 + (time_used -
+      2.15)*36.78488262655) if time_used < 2.2 else (29.6352055632597 + (time_used - 2.2)*27.9344603285018))))
+      if time_used < 2.25 else (((31.0319285796848 + (time_used - 2.25)*11.9490112989354) if time_used
+      < 2.3 else (31.6293791446315 + (time_used - 2.3)*-9.63103782548185)) if time_used < 2.35 else ((31.1478272533574
+      + (time_used - 2.35)*-28.2735769603675) if time_used < 2.4 else ((29.7341484053391 + (time_used
+      - 2.4)*-24.0395004095289) if time_used < 2.45 else (28.5321733848626 + (time_used - 2.45)*13.7426065714459)))))
+      if time_used < 2.5 else ((((29.2193037134349 + (time_used - 2.5)*58.8959848542036) if time_used
+      < 2.55 else (32.1641029561451 + (time_used - 2.55)*85.1184216014545)) if time_used < 2.6 else ((36.4200240362178
+      + (time_used - 2.6)*80.9839686059645) if time_used < 2.65 else ((40.469222466516 + (time_used -
+      2.65)*27.9595166930743) if time_used < 2.7 else (41.8671983011697 + (time_used - 2.7)*-86.1122310420376))))
+      if time_used < 2.75 else (((37.5615867490679 + (time_used - 2.75)*-216.206465248268) if time_used
+      < 2.8 else (26.7512634866544 + (time_used - 2.8)*-254.583242187906)) if time_used < 2.85 else ((14.0221013772592
+      + (time_used - 2.85)*-169.455620945805) if time_used < 2.9 else ((5.54932032996895 + (time_used
+      - 2.9)*-23.1610616206456) if time_used < 2.95 else (4.39126724893666 + (time_used - 2.95)*85.0380610349283))))))
+      if time_used < 3 else (((((8.64317030068306 + (time_used - 3)*71.1550470652879) if time_used < 3.05
+      else (12.2009226539475 + (time_used - 3.05)*53.6295727107685)) if time_used < 3.1 else ((14.8824012894859
+      + (time_used - 3.1)*44.5108722613376) if time_used < 3.15 else ((17.1079449025528 + (time_used -
+      3.15)*48.2744083185684) if time_used < 3.2 else (19.5216653184812 + (time_used - 3.2)*60.9542196659639))))
+      if time_used < 3.25 else (((22.5693763017794 + (time_used - 3.25)*48.5863980128084) if time_used
+      < 3.3 else (24.9986962024198 + (time_used - 3.3)*15.4229616389386)) if time_used < 3.35 else ((25.7698442843667
+      + (time_used - 3.35)*-21.3638958911464) if time_used < 3.4 else ((24.7016494898094 + (time_used
+      - 3.4)*-52.5163158244943) if time_used < 3.45 else (22.0758336985847 + (time_used - 3.45)*-58.0386824388513)))))
+      if time_used < 3.5 else ((((19.1738995766421 + (time_used - 3.5)*-42.3572426044027) if time_used
+      < 3.55 else (17.056037446422 + (time_used - 3.55)*-33.132816497569)) if time_used < 3.6 else ((15.3993966215435
+      + (time_used - 3.6)*-29.7687809655655) if time_used < 3.65 else ((13.9109575732653 + (time_used
+      - 3.65)*-8.01346564324155) if time_used < 3.7 else (13.5102842911032 + (time_used - 3.7)*60.1607060597701))))
+      if time_used < 3.75 else (((16.5183195940917 + (time_used - 3.75)*201.412898208138) if time_used
+      < 3.8 else (26.5889645044986 + (time_used - 3.8)*362.304719057757)) if time_used < 3.85 else ((44.7042004573864
+      + (time_used - 3.85)*404.137786010526) if time_used < 3.9 else ((64.9110897579126 + (time_used -
+      3.9)*197.743974247658) if time_used < 3.95 else (74.7982884702956 + (time_used - 3.95)*-167.123122485074))))))))
+      if time_used < 4 else (((((((66.4421323460419 + (time_used - 4)*-431.531198361084) if time_used
+      < 4.05 else (44.8655724279878 + (time_used - 4.05)*-368.94112330341)) if time_used < 4.1 else ((26.4185162628174
+      + (time_used - 4.1)*-129.06458246315) if time_used < 4.15 else ((19.9652871396598 + (time_used -
+      4.15)*64.0186219449596) if time_used < 4.2 else (23.1662182369078 + (time_used - 4.2)*-6.0399035263403))))
+      if time_used < 4.25 else (((22.8642230605908 + (time_used - 4.25)*-119.205048682248) if time_used
+      < 4.3 else (16.9039706264784 + (time_used - 4.3)*-145.776036145915)) if time_used < 4.35 else ((9.61516881918257
+      + (time_used - 4.35)*-93.6620344763329) if time_used < 4.4 else ((4.93206709536594 + (time_used
+      - 4.4)*-63.3668162418696) if time_used < 4.45 else (1.76372628327247 + (time_used - 4.45)*-43.1125111375064)))))
+      if time_used < 4.5 else ((((-0.391899273602845 + (time_used - 4.5)*-29.1643427965475) if time_used
+      < 4.55 else (-1.85011641343022 + (time_used - 4.55)*-15.2359738021898)) if time_used < 4.6 else
+      ((-2.61191510353972 + (time_used - 4.6)*0.763753993280816) if time_used < 4.65 else ((-2.57372740387568
+      + (time_used - 4.65)*54.6457979430632) if time_used < 4.7 else (0.158562493277473 + (time_used -
+      4.7)*102.731876141206)))) if time_used < 4.75 else (((5.29515630033778 + (time_used - 4.75)*139.063354325636)
+      if time_used < 4.8 else (12.2483240166196 + (time_used - 4.8)*167.934479130379)) if time_used <
+      4.85 else ((20.6450479731386 + (time_used - 4.85)*207.352441024566) if time_used < 4.9 else ((31.0126700243669
+      + (time_used - 4.9)*276.764623943748) if time_used < 4.95 else (44.8509012215543 + (time_used -
+      4.95)*405.419029210002)))))) if time_used < 5 else (((((65.1218526820543 + (time_used - 5)*619.723221148329)
+      if time_used < 5.05 else (96.1080137394706 + (time_used - 5.05)*740.217382783244)) if time_used
+      < 5.1 else ((133.118882878633 + (time_used - 5.1)*-301.966174549351) if time_used < 5.15 else ((118.020574151166
+      + (time_used - 5.15)*-2010.27253695406) if time_used < 5.2 else (17.5069473034631 + (time_used -
+      5.2)*-756.62582816834)))) if time_used < 5.25 else (((-20.3243441049538 + (time_used - 5.25)*514.433484595261)
+      if time_used < 5.3 else (5.39733012480911 + (time_used - 5.3)*316.978823242837)) if time_used <
+      5.35 else ((21.2462712869512 + (time_used - 5.35)*160.446581314653) if time_used < 5.4 else ((29.2686003526838
+      + (time_used - 5.4)*-32.3062828130573) if time_used < 5.45 else (27.6532862120309 + (time_used -
+      5.45)*-276.495886158797))))) if time_used < 5.5 else ((((13.8284919040911 + (time_used - 5.5)*-251.922448174191)
+      if time_used < 5.55 else (1.23236949538161 + (time_used - 5.55)*1238.18424756852)) if time_used
+      < 5.6 else ((63.1415818738086 + (time_used - 5.6)*681.555899441017) if time_used < 5.65 else ((97.2193768458593
+      + (time_used - 5.65)*-1022.80831195975) if time_used < 5.7 else (46.078961247872 + (time_used -
+      5.7)*-916.402046269463)))) if time_used < 5.75 else (((0.25885893439902 + (time_used - 5.75)*-410.996155238293)
+      if time_used < 5.8 else (-20.2909488275155 + (time_used - 5.8)*-153.299383617875)) if time_used
+      < 5.85 else ((-27.9559180084094 + (time_used - 5.85)*-51.5013655482677) if time_used < 5.9 else
+      ((-30.5309862858228 + (time_used - 5.9)*-21.8957944474602) if time_used < 5.95 else (-31.6257760081958
+      + (time_used - 5.95)*-26.7484442732556))))))) if time_used < 6 else ((((((-32.9631982218586 + (time_used
+      - 6)*-4.25096190899483) if time_used < 6.05 else (-33.1757463173083 + (time_used - 6.05)*-4.32779346860053))
+      if time_used < 6.1 else ((-33.3921359907384 + (time_used - 6.1)*-6.18454444692747) if time_used
+      < 6.15 else ((-33.7013632130847 + (time_used - 6.15)*-2.47119152446502) if time_used < 6.2 else
+      (-33.824922789308 + (time_used - 6.2)*10.9718115876868)))) if time_used < 6.25 else (((-33.2763322099236
+      + (time_used - 6.25)*40.4384192759166) if time_used < 6.3 else (-31.2544112461278 + (time_used -
+      6.3)*76.4764339659855)) if time_used < 6.35 else ((-27.4305895478285 + (time_used - 6.35)*82.1324943041234)
+      if time_used < 6.4 else ((-23.3239648326223 + (time_used - 6.4)*-16.8269371304867) if time_used
+      < 6.45 else (-24.1653116891467 + (time_used - 6.45)*-270.175534458049))))) if time_used < 6.5 else
+      ((((-37.6740884120491 + (time_used - 6.5)*-204.7440101327) if time_used < 6.55 else (-47.9112889186841
+      + (time_used - 6.55)*213.552663779444)) if time_used < 6.6 else ((-37.2336557297117 + (time_used
+      - 6.6)*645.584516990539) if time_used < 6.65 else ((-4.95442988018483 + (time_used - 6.65)*588.526466169968)
+      if time_used < 6.7 else (24.4718934283135 + (time_used - 6.7)*506.361093283411)))) if time_used
+      < 6.75 else (((49.7899480924839 + (time_used - 6.75)*398.145798739526) if time_used < 6.8 else (69.6972380294601
+      + (time_used - 6.8)*319.300161880522)) if time_used < 6.85 else ((85.6622461234864 + (time_used
+      - 6.85)*482.981833350196) if time_used < 6.9 else ((109.811337790996 + (time_used - 6.9)*1205.21052286001)
+      if time_used < 6.95 else (170.071863933997 + (time_used - 6.95)*2743.88407977704)))))) if time_used
+      < 7 else (((((307.266067922848 + (time_used - 7)*-3486.03079632724) if time_used < 7.05 else (132.964528106487
+      + (time_used - 7.05)*-2442.54819332132)) if time_used < 7.1 else ((10.8371184404188 + (time_used
+      - 7.1)*191.609031730069) if time_used < 7.15 else ((20.4175700269222 + (time_used - 7.15)*353.966852930242)
+      if time_used < 7.2 else (38.1159126734343 + (time_used - 7.2)*605.212060804738)))) if time_used
+      < 7.25 else (((68.3765157136711 + (time_used - 7.25)*640.193123694296) if time_used < 7.3 else (100.386171898386
+      + (time_used - 7.3)*425.380941782244)) if time_used < 7.35 else ((121.655218987498 + (time_used
+      - 7.35)*133.036300230452) if time_used < 7.4 else ((128.307033999021 + (time_used - 7.4)*-294.121773635337)
+      if time_used < 7.45 else (113.600945317254 + (time_used - 7.45)*-583.144962182704))))) if time_used
+      < 7.5 else ((((84.4436972081189 + (time_used - 7.5)*-1102.39158300624) if time_used < 7.55 else
+      (29.324118057807 + (time_used - 7.55)*-1862.74196535825)) if time_used < 7.6 else ((-63.8129802101066
+      + (time_used - 7.6)*237.595269825463) if time_used < 7.65 else ((-51.9332167188335 + (time_used
+      - 7.65)*321.55791666172) if time_used < 7.7 else (-35.8553208857475 + (time_used - 7.7)*-349.338717913252))))
+      if time_used < 7.75 else (((-53.3222567814101 + (time_used - 7.75)*-674.109839831484) if time_used
+      < 7.8 else (-87.0277487729842 + (time_used - 7.8)*-1105.8364959293)) if time_used < 7.85 else ((-142.31957356945
+      + (time_used - 7.85)*-701.754045961085) if time_used < 7.9 else ((-177.407275867504 + (time_used
+      - 7.9)*-293.39860539637) if time_used < 7.95 else (-192.077206137323 + (time_used - 7.95)*-67.3621970026742)))))))))
+    gain_omega1: ((((((((3.79802522392538 + (time_used - 0)*0.124605206764192) if time_used < 0.05 else
+      (3.80425548426359 + (time_used - 0.05)*0.249522130513666)) if time_used < 0.1 else ((3.81673159078927
+      + (time_used - 0.1)*0.306387852521572) if time_used < 0.15 else ((3.83205098341535 + (time_used
+      - 0.15)*0.20690739719182) if time_used < 0.2 else (3.84239635327494 + (time_used - 0.2)*-0.0107496963951004))))
+      if time_used < 0.25 else (((3.84185886845519 + (time_used - 0.25)*-0.226383376027393) if time_used
+      < 0.3 else (3.83053969965382 + (time_used - 0.3)*-0.413758155637289)) if time_used < 0.35 else ((3.80985179187195
+      + (time_used - 0.35)*-0.532996724765571) if time_used < 0.4 else ((3.78320195563367 + (time_used
+      - 0.4)*-0.484438730987016) if time_used < 0.45 else (3.75898001908432 + (time_used - 0.45)*-0.331568380377725)))))
+      if time_used < 0.5 else ((((3.74240160006544 + (time_used - 0.5)*-0.367503125531971) if time_used
+      < 0.55 else (3.72402644378884 + (time_used - 0.55)*-0.876204860853057)) if time_used < 0.6 else
+      ((3.68021620074619 + (time_used - 0.6)*-1.58026853056603) if time_used < 0.65 else ((3.60120277421788
+      + (time_used - 0.65)*-1.72444653813892) if time_used < 0.7 else (3.51498044731094 + (time_used -
+      0.7)*-1.20976331894093)))) if time_used < 0.75 else (((3.45449228136389 + (time_used - 0.75)*-0.139108531067471)
+      if time_used < 0.8 else (3.44753685481052 + (time_used - 0.8)*0.688904706567826)) if time_used <
+      0.85 else ((3.48198209013891 + (time_used - 0.85)*0.917284721945721) if time_used < 0.9 else ((3.5278463262362
+      + (time_used - 0.9)*0.686999672116712) if time_used < 0.95 else (3.56219630984203 + (time_used -
+      0.95)*0.0231784720857587)))))) if time_used < 1 else (((((3.56335523344632 + (time_used - 1)*-0.87422383674009)
+      if time_used < 1.05 else (3.51964404160931 + (time_used - 1.05)*-1.68538752985257)) if time_used
+      < 1.1 else ((3.43537466511669 + (time_used - 1.1)*-2.04921350820856) if time_used < 1.15 else ((3.33291398970626
+      + (time_used - 1.15)*-1.72300965689934) if time_used < 1.2 else (3.24676350686129 + (time_used -
+      1.2)*-0.629730817380051)))) if time_used < 1.25 else (((3.21527696599229 + (time_used - 1.25)*1.0122799574343)
+      if time_used < 1.3 else (3.265890963864 + (time_used - 1.3)*2.61368816002055)) if time_used < 1.35
+      else ((3.39657537186503 + (time_used - 1.35)*3.6602917474106) if time_used < 1.4 else ((3.57958995923556
+      + (time_used - 1.4)*4.43765217561187) if time_used < 1.45 else (3.80147256801615 + (time_used -
+      1.45)*5.24294542290032))))) if time_used < 1.5 else ((((4.06361983916117 + (time_used - 1.5)*5.64872183139348)
+      if time_used < 1.55 else (4.34605593073084 + (time_used - 1.55)*5.34005110787022)) if time_used
+      < 1.6 else ((4.61305848612436 + (time_used - 1.6)*4.6645949213482) if time_used < 1.65 else ((4.84628823219177
+      + (time_used - 1.65)*3.63472594780848) if time_used < 1.7 else (5.02802452958219 + (time_used -
+      1.7)*1.67843569081171)))) if time_used < 1.75 else (((5.11194631412277 + (time_used - 1.75)*-1.06134596013268)
+      if time_used < 1.8 else (5.05887901611614 + (time_used - 1.8)*-3.66309554625491)) if time_used <
+      1.85 else ((4.87572423880339 + (time_used - 1.85)*-5.35519334063685) if time_used < 1.9 else ((4.60796457177155
+      + (time_used - 1.9)*-6.01359632232344) if time_used < 1.95 else (4.30728475565538 + (time_used -
+      1.95)*-5.82863664485882))))))) if time_used < 2 else ((((((4.01585292341244 + (time_used - 2)*-4.8488173597801)
+      if time_used < 2.05 else (3.77341205542344 + (time_used - 2.05)*-3.35855799004007)) if time_used
+      < 2.1 else ((3.60548415592143 + (time_used - 2.1)*-2.1811391957884) if time_used < 2.15 else ((3.49642719613201
+      + (time_used - 2.15)*-1.78783585471708) if time_used < 2.2 else (3.40703540339616 + (time_used -
+      2.2)*-1.79461202405603)))) if time_used < 2.25 else (((3.31730480219336 + (time_used - 2.25)*-1.02578379976165)
+      if time_used < 2.3 else (3.26601561220527 + (time_used - 2.3)*1.34907590990848)) if time_used <
+      2.35 else ((3.3334694077007 + (time_used - 2.35)*5.55006809549169) if time_used < 2.4 else ((3.61097281247528
+      + (time_used - 2.4)*10.5269911939732) if time_used < 2.45 else (4.13732237217394 + (time_used -
+      2.45)*14.0635081065907))))) if time_used < 2.5 else ((((4.84049777750347 + (time_used - 2.5)*14.6987434389885)
+      if time_used < 2.55 else (5.5754349494529 + (time_used - 2.55)*12.7568800913252)) if time_used <
+      2.6 else ((6.21327895401916 + (time_used - 2.6)*8.89534226606638) if time_used < 2.65 else ((6.65804606732248
+      + (time_used - 2.65)*3.65089763486848) if time_used < 2.7 else (6.8405909490659 + (time_used - 2.7)*-1.1366238292862))))
+      if time_used < 2.75 else (((6.78375975760159 + (time_used - 2.75)*-1.65845424045988) if time_used
+      < 2.8 else (6.7008370455786 + (time_used - 2.8)*2.52459402007918)) if time_used < 2.85 else ((6.82706674658256
+      + (time_used - 2.85)*4.96293781339975) if time_used < 2.9 else ((7.07521363725254 + (time_used -
+      2.9)*-2.28246516428099) if time_used < 2.95 else (6.96109037903849 + (time_used - 2.95)*-21.2875354630953))))))
+      if time_used < 3 else (((((5.89671360588373 + (time_used - 3)*-34.4040757455906) if time_used <
+      3.05 else (4.17650981860419 + (time_used - 3.05)*-31.4515081633532)) if time_used < 3.1 else ((2.60393441043654
+      + (time_used - 3.1)*-20.3449541515953) if time_used < 3.15 else ((1.58668670285678 + (time_used
+      - 3.15)*-7.85745156171498) if time_used < 3.2 else (1.19381412477102 + (time_used - 3.2)*3.28241553930047))))
+      if time_used < 3.25 else (((1.35793490173605 + (time_used - 3.25)*11.1241430364617) if time_used
+      < 3.3 else (1.91414205355914 + (time_used - 3.3)*13.7971159786899)) if time_used < 3.35 else ((2.60399785249363
+      + (time_used - 3.35)*11.4620599285864) if time_used < 3.4 else ((3.17710084892295 + (time_used -
+      3.4)*7.85356862009055) if time_used < 3.45 else (3.56977927992748 + (time_used - 3.45)*6.48503045534133)))))
+      if time_used < 3.5 else ((((3.89403080269454 + (time_used - 3.5)*6.97157519779205) if time_used
+      < 3.55 else (4.24260956258415 + (time_used - 3.55)*8.29653716167181)) if time_used < 3.6 else ((4.65743642066773
+      + (time_used - 3.6)*10.8689348957353) if time_used < 3.65 else ((5.2008831654545 + (time_used -
+      3.65)*15.7487034958848) if time_used < 3.7 else (5.98831834024875 + (time_used - 3.7)*22.1995302739182))))
+      if time_used < 3.75 else (((7.09829485394465 + (time_used - 3.75)*27.0169820228577) if time_used
+      < 3.8 else (8.44914395508754 + (time_used - 3.8)*27.7011398945129)) if time_used < 3.85 else ((9.83420094981318
+      + (time_used - 3.85)*28.2293406144523) if time_used < 3.9 else ((11.2456679805358 + (time_used -
+      3.9)*35.9192649600803) if time_used < 3.95 else (13.0416312285398 + (time_used - 3.95)*48.6456920708079))))))))
+      if time_used < 4 else (((((((15.4739158320802 + (time_used - 4)*56.5266778118733) if time_used <
+      4.05 else (18.3002497226739 + (time_used - 4.05)*62.2835123335371)) if time_used < 4.1 else ((21.4144253393507
+      + (time_used - 4.1)*65.5219263977827) if time_used < 4.15 else ((24.6905216592399 + (time_used -
+      4.15)*30.4877153445552) if time_used < 4.2 else (26.2149074264676 + (time_used - 4.2)*-71.4786848534888))))
+      if time_used < 4.25 else (((22.6409731837932 + (time_used - 4.25)*-164.282845522391) if time_used
+      < 4.3 else (14.4268309076737 + (time_used - 4.3)*-170.169392077706)) if time_used < 4.35 else ((5.91836130378825
+      + (time_used - 4.35)*-127.752903202848) if time_used < 4.4 else ((-0.469283856354147 + (time_used
+      - 4.4)*-85.3122248967572) if time_used < 4.45 else (-4.73489510119199 + (time_used - 4.45)*-51.7025952614301)))))
+      if time_used < 4.5 else ((((-7.32002486426349 + (time_used - 4.5)*-24.497035342311) if time_used
+      < 4.55 else (-8.54487663137903 + (time_used - 4.55)*1.17327326133621)) if time_used < 4.6 else ((-8.48621296831222
+      + (time_used - 4.6)*24.7529236938243) if time_used < 4.65 else ((-7.24856678362101 + (time_used
+      - 4.65)*40.2562463967756) if time_used < 4.7 else (-5.23575446378224 + (time_used - 4.7)*46.7615579247889))))
+      if time_used < 4.75 else (((-2.8976765675428 + (time_used - 4.75)*46.4203406243634) if time_used
+      < 4.8 else (-0.576659536324644 + (time_used - 4.8)*43.4243334453051)) if time_used < 4.85 else ((1.59455713594064
+      + (time_used - 4.85)*39.9266393351037) if time_used < 4.9 else ((3.59088910269582 + (time_used -
+      4.9)*34.4829243747685) if time_used < 4.95 else (5.31503532143424 + (time_used - 4.95)*24.2152484411452))))))
+      if time_used < 5 else (((((6.52579774349149 + (time_used - 5)*-0.639018819374171) if time_used <
+      5.05 else (6.49384680252279 + (time_used - 5.05)*-61.9321116316717)) if time_used < 5.1 else ((3.39724122093916
+      + (time_used - 5.1)*-113.391248337415) if time_used < 5.15 else ((-2.27232119593157 + (time_used
+      - 5.15)*50.8835995072244) if time_used < 5.2 else (0.271858779429641 + (time_used - 5.2)*159.96951696526))))
+      if time_used < 5.25 else (((8.27033462769259 + (time_used - 5.25)*62.1439171491842) if time_used
+      < 5.3 else (11.3775304851518 + (time_used - 5.3)*30.2818220642975)) if time_used < 5.35 else ((12.8916215883667
+      + (time_used - 5.35)*19.1487888551298) if time_used < 5.4 else ((13.8490610311232 + (time_used -
+      5.4)*8.11179418729011) if time_used < 5.45 else (14.2546507404877 + (time_used - 5.45)*11.6939195130206)))))
+      if time_used < 5.5 else ((((14.8393467161387 + (time_used - 5.5)*40.8166771224565) if time_used
+      < 5.55 else (16.8801805722615 + (time_used - 5.55)*182.47640250976)) if time_used < 5.6 else ((26.0040006977497
+      + (time_used - 5.6)*198.290549051836) if time_used < 5.65 else ((35.9185281503414 + (time_used -
+      5.65)*-141.405076253907) if time_used < 5.7 else (28.8482743376461 + (time_used - 5.7)*-270.651381159049))))
+      if time_used < 5.75 else (((15.3157052796937 + (time_used - 5.75)*-199.63413373674) if time_used
+      < 5.8 else (5.3339985928567 + (time_used - 5.8)*-120.349150145557)) if time_used < 5.85 else ((-0.683458914421208
+      + (time_used - 5.85)*-73.6268167684097) if time_used < 5.9 else ((-4.36479975284168 + (time_used
+      - 5.9)*-50.8238141261245) if time_used < 5.95 else (-6.90599045914789 + (time_used - 5.95)*-45.2098368457354)))))))
+      if time_used < 6 else ((((((-9.16648230143466 + (time_used - 6)*-38.7583624883191) if time_used
+      < 6.05 else (-11.1044004258506 + (time_used - 6.05)*-26.8003165139158)) if time_used < 6.1 else
+      ((-12.4444162515464 + (time_used - 6.1)*-18.8517344005928) if time_used < 6.15 else ((-13.387002971576
+      + (time_used - 6.15)*-13.1654625867857) if time_used < 6.2 else (-14.0452761009153 + (time_used
+      - 6.2)*-7.81791994141634)))) if time_used < 6.25 else (((-14.4361720979861 + (time_used - 6.25)*-2.58806591924089)
+      if time_used < 6.3 else (-14.5655753939482 + (time_used - 6.3)*-1.54270756337618)) if time_used
+      < 6.35 else ((-14.642710772117 + (time_used - 6.35)*-11.902860334322) if time_used < 6.4 else ((-15.2378537888331
+      + (time_used - 6.4)*-45.4186340610321) if time_used < 6.45 else (-17.5087854918847 + (time_used
+      - 6.45)*-85.1465069136555))))) if time_used < 6.5 else ((((-21.7661108375675 + (time_used - 6.5)*-42.6132277642316)
+      if time_used < 6.55 else (-23.896772225779 + (time_used - 6.55)*55.5604700616978)) if time_used
+      < 6.6 else ((-21.1187487226941 + (time_used - 6.6)*91.5439919344657) if time_used < 6.65 else ((-16.5415491259708
+      + (time_used - 6.65)*103.672333985163) if time_used < 6.7 else (-11.3579324267127 + (time_used -
+      6.7)*115.042096035321)))) if time_used < 6.75 else (((-5.60582762494668 + (time_used - 6.75)*121.158286640727)
+      if time_used < 6.8 else (0.452086707089631 + (time_used - 6.8)*109.061140739518)) if time_used <
+      6.85 else ((5.90514374406562 + (time_used - 6.85)*75.837819933211) if time_used < 6.9 else ((9.69703474072616
+      + (time_used - 6.9)*10.0462457083712) if time_used < 6.95 else (10.1993470261447 + (time_used -
+      6.95)*-139.107013706758)))))) if time_used < 7 else (((((3.24399634080686 + (time_used - 7)*-118.073876771294)
+      if time_used < 7.05 else (-2.65969749775781 + (time_used - 7.05)*178.925995962936)) if time_used
+      < 7.1 else ((6.2866023003891 + (time_used - 7.1)*95.512536834603) if time_used < 7.15 else ((11.0622291421192
+      + (time_used - 7.15)*74.8385085378536) if time_used < 7.2 else (14.8041545690119 + (time_used -
+      7.2)*114.870908769386)))) if time_used < 7.25 else (((20.5477000074812 + (time_used - 7.25)*192.998268592194)
+      if time_used < 7.3 else (30.1976134370909 + (time_used - 7.3)*275.460086473337)) if time_used <
+      7.35 else ((43.9706177607579 + (time_used - 7.35)*330.329001010785) if time_used < 7.4 else ((60.4870678112971
+      + (time_used - 7.4)*360.111884027289) if time_used < 7.45 else (78.4926620126615 + (time_used -
+      7.45)*381.632544367355))))) if time_used < 7.5 else ((((97.5742892310291 + (time_used - 7.5)*315.941221937932)
+      if time_used < 7.55 else (113.371350327926 + (time_used - 7.55)*-178.798857224386)) if time_used
+      < 7.6 else ((104.431407466706 + (time_used - 7.6)*-1233.93146551438) if time_used < 7.65 else ((42.7348341909874
+      + (time_used - 7.65)*-1037.96317940872) if time_used < 7.7 else (-9.16332477944822 + (time_used
+      - 7.7)*-221.332838043419)))) if time_used < 7.75 else (((-20.2299666816191 + (time_used - 7.75)*47.9612772992288)
+      if time_used < 7.8 else (-17.8319028166577 + (time_used - 7.8)*63.355012401297)) if time_used <
+      7.85 else ((-14.6641521965928 + (time_used - 7.85)*29.4682938586576) if time_used < 7.9 else ((-13.1907375036599
+      + (time_used - 7.9)*7.57591519098045) if time_used < 7.95 else (-12.8119417441109 + (time_used -
+      7.95)*0.959032855154698)))))))))
+    gain_theta2: ((((((((-4.96491561038673 + (time_used - 0)*0.563890796102964) if time_used < 0.05 else
+      (-4.93672107058158 + (time_used - 0.05)*0.0280906162281092)) if time_used < 0.1 else ((-4.93531653977018
+      + (time_used - 0.1)*-0.737893598584538) if time_used < 0.15 else ((-4.9722112196994 + (time_used
+      - 0.15)*-1.38822381499169) if time_used < 0.2 else (-5.04162241044899 + (time_used - 0.2)*-1.30346508109717))))
+      if time_used < 0.25 else (((-5.10679566450385 + (time_used - 0.25)*-0.531801814719017) if time_used
+      < 0.3 else (-5.1333857552398 + (time_used - 0.3)*0.76755757851453)) if time_used < 0.35 else ((-5.09500787631407
+      + (time_used - 0.35)*2.23864081362358) if time_used < 0.4 else ((-4.98307583563289 + (time_used
+      - 0.4)*3.50802350090888) if time_used < 0.45 else (-4.80767466058745 + (time_used - 0.45)*3.70508055545601)))))
+      if time_used < 0.5 else ((((-4.62242063281465 + (time_used - 0.5)*2.94036987780687) if time_used
+      < 0.55 else (-4.4754021389243 + (time_used - 0.55)*2.16022782541712)) if time_used < 0.6 else ((-4.36739074765345
+      + (time_used - 0.6)*3.41924504735324) if time_used < 0.65 else ((-4.19642849528579 + (time_used
+      - 0.65)*5.72499608169582) if time_used < 0.7 else (-3.91017869120099 + (time_used - 0.7)*7.43364970528915))))
+      if time_used < 0.75 else (((-3.53849620593654 + (time_used - 0.75)*6.83834927071328) if time_used
+      < 0.8 else (-3.19657874240087 + (time_used - 0.8)*2.73173824760855)) if time_used < 0.85 else ((-3.05999183002045
+      + (time_used - 0.85)*-1.78054966443525) if time_used < 0.9 else ((-3.14901931324221 + (time_used
+      - 0.9)*-5.2025897656092) if time_used < 0.95 else (-3.40914880152267 + (time_used - 0.95)*-6.26997160807708))))))
+      if time_used < 1 else (((((-3.72264738192652 + (time_used - 1)*-4.55232865350696) if time_used <
+      1.05 else (-3.95026381460187 + (time_used - 1.05)*-0.552033657312787)) if time_used < 1.1 else ((-3.97786549746751
+      + (time_used - 1.1)*4.37038883359765) if time_used < 1.15 else ((-3.75934605578763 + (time_used
+      - 1.15)*8.11292573125777) if time_used < 1.2 else (-3.35369976922474 + (time_used - 1.2)*8.82719724258215))))
+      if time_used < 1.25 else (((-2.91233990709563 + (time_used - 1.25)*5.66155544579827) if time_used
+      < 1.3 else (-2.62926213480572 + (time_used - 1.3)*-0.119619481591933)) if time_used < 1.35 else
+      ((-2.63524310888531 + (time_used - 1.35)*-6.10257165924362) if time_used < 1.4 else ((-2.9403716918475
+      + (time_used - 1.4)*-10.2910952356422) if time_used < 1.45 else (-3.45492645362961 + (time_used
+      - 1.45)*-12.8786281344483))))) if time_used < 1.5 else ((((-4.09885786035202 + (time_used - 1.5)*-12.9706870448451)
+      if time_used < 1.55 else (-4.74739221259428 + (time_used - 1.55)*-9.36275199364563)) if time_used
+      < 1.6 else ((-5.21552981227656 + (time_used - 1.6)*-2.29419596760579) if time_used < 1.65 else ((-5.33023961065685
+      + (time_used - 1.65)*9.18731482000041) if time_used < 1.7 else (-4.87087386965683 + (time_used -
+      1.7)*21.504238350348)))) if time_used < 1.75 else (((-3.79566195213943 + (time_used - 1.75)*30.2215961611238)
+      if time_used < 1.8 else (-2.28458214408323 + (time_used - 1.8)*30.1773902352357)) if time_used <
+      1.85 else ((-0.775712632321448 + (time_used - 1.85)*26.141941214899) if time_used < 1.9 else ((0.531384428423502
+      + (time_used - 1.9)*17.6955505919433) if time_used < 1.95 else (1.41616195802067 + (time_used -
+      1.95)*9.02588498431821))))))) if time_used < 2 else ((((((1.86745620723658 + (time_used - 2)*1.37764245832175)
+      if time_used < 2.05 else (1.93633833015266 + (time_used - 2.05)*-2.75961369419903)) if time_used
+      < 2.1 else ((1.79835764544271 + (time_used - 2.1)*-3.82345747790466) if time_used < 2.15 else ((1.60718477154748
+      + (time_used - 2.15)*-2.05243454077421) if time_used < 2.2 else (1.50456304450877 + (time_used -
+      2.2)*0.921159623158479)))) if time_used < 2.25 else (((1.55062102566669 + (time_used - 2.25)*3.76282251232911)
+      if time_used < 2.3 else (1.73876215128315 + (time_used - 2.3)*6.72367050875871)) if time_used <
+      2.35 else ((2.07494567672108 + (time_used - 2.35)*5.23990070617608) if time_used < 2.4 else ((2.33694071202989
+      + (time_used - 2.4)*-14.5030218857102) if time_used < 2.45 else (1.61178961774437 + (time_used -
+      2.45)*-53.5083621169253))))) if time_used < 2.5 else ((((-1.06362848810188 + (time_used - 2.5)*-84.6274467599113)
+      if time_used < 2.55 else (-5.29500082609747 + (time_used - 2.55)*-92.723709938215)) if time_used
+      < 2.6 else ((-9.93118632300821 + (time_used - 2.6)*-81.4512308615689) if time_used < 2.65 else ((-14.0037478660866
+      + (time_used - 2.65)*-48.7325055145776) if time_used < 2.7 else (-16.4403731418155 + (time_used
+      - 2.7)*10.2591351206087)))) if time_used < 2.75 else (((-15.9274163857851 + (time_used - 2.75)*77.2937536254306)
+      if time_used < 2.8 else (-12.0627287045135 + (time_used - 2.8)*106.704920596996)) if time_used <
+      2.85 else ((-6.72748267466377 + (time_used - 2.85)*78.4526802190585) if time_used < 2.9 else ((-2.80484866371086
+      + (time_used - 2.9)*22.9556554347476) if time_used < 2.95 else (-1.65706589197347 + (time_used -
+      2.95)*-8.92684733705768)))))) if time_used < 3 else (((((-2.10340825882635 + (time_used - 3)*13.5442641378411)
+      if time_used < 3.05 else (-1.4261950519343 + (time_used - 3.05)*24.9608495486078)) if time_used
+      < 3.1 else ((-0.178152574503912 + (time_used - 3.1)*26.3206674843825) if time_used < 3.15 else ((1.13788079971521
+      + (time_used - 3.15)*20.3399068615688) if time_used < 3.2 else (2.15487614279365 + (time_used -
+      3.2)*-0.14574579302086)))) if time_used < 3.25 else (((2.14758885314261 + (time_used - 3.25)*-7.2785895776465)
+      if time_used < 3.3 else (1.78365937426028 + (time_used - 3.3)*-10.6139389127597)) if time_used <
+      3.35 else ((1.2529624286223 + (time_used - 3.35)*-17.3187372933907) if time_used < 3.4 else ((0.387025563952764
+      + (time_used - 3.4)*-33.9708049108772) if time_used < 3.45 else (-1.3115146815911 + (time_used -
+      3.45)*-40.2128233812923))))) if time_used < 3.5 else ((((-3.32215585065571 + (time_used - 3.5)*-29.5169128446705)
+      if time_used < 3.55 else (-4.79800149288924 + (time_used - 3.55)*1.1575967282206)) if time_used
+      < 3.6 else ((-4.74012165647821 + (time_used - 3.6)*32.6810021858848) if time_used < 3.65 else ((-3.10607154718398
+      + (time_used - 3.65)*40.9879053284222) if time_used < 3.7 else (-1.05667628076285 + (time_used -
+      3.7)*8.30553657353392)))) if time_used < 3.75 else (((-0.641399452086159 + (time_used - 3.75)*-76.6560585858279)
+      if time_used < 3.8 else (-4.47420238137757 + (time_used - 3.8)*-183.349681536924)) if time_used
+      < 3.85 else ((-13.6416864582238 + (time_used - 3.85)*-193.36160209808) if time_used < 3.9 else ((-23.3097665631277
+      + (time_used - 3.9)*-47.9532083393964) if time_used < 3.95 else (-25.7074269800975 + (time_used
+      - 3.95)*141.981586795621)))))))) if time_used < 4 else (((((((-18.6083476403165 + (time_used - 4)*216.131629598281)
+      if time_used < 4.05 else (-7.80176616040245 + (time_used - 4.05)*158.842493020676)) if time_used
+      < 4.1 else ((0.140358490631339 + (time_used - 4.1)*48.4903834241137) if time_used < 4.15 else ((2.56487766183706
+      + (time_used - 4.15)*-32.3693816934565) if time_used < 4.2 else (0.946408577164237 + (time_used
+      - 4.2)*-38.2600449036239)))) if time_used < 4.25 else (((-0.966593668016953 + (time_used - 4.25)*-3.45639395637793)
+      if time_used < 4.3 else (-1.13941336583585 + (time_used - 4.3)*15.7152889490918)) if time_used <
+      4.35 else ((-0.35364891838125 + (time_used - 4.35)*8.19624287530518) if time_used < 4.4 else ((0.0561632253840075
+      + (time_used - 4.4)*7.4694951783012) if time_used < 4.45 else (0.429637984299066 + (time_used -
+      4.45)*-2.20239079815814))))) if time_used < 4.5 else ((((0.31951844439116 + (time_used - 4.5)*-13.5163282525268)
+      if time_used < 4.55 else (-0.356297968235179 + (time_used - 4.55)*-27.5603064795578)) if time_used
+      < 4.6 else ((-1.73431329221309 + (time_used - 4.6)*-51.9311974133906) if time_used < 4.65 else ((-4.33087316288261
+      + (time_used - 4.65)*-66.6322899145773) if time_used < 4.7 else (-7.66248765861146 + (time_used
+      - 4.7)*-70.03254583691)))) if time_used < 4.75 else (((-11.1641149504569 + (time_used - 4.75)*-63.609141187071)
+      if time_used < 4.8 else (-14.3445720098105 + (time_used - 4.8)*-54.1527265761153)) if time_used
+      < 4.85 else ((-17.0522083386163 + (time_used - 4.85)*-56.6867717202296) if time_used < 4.9 else
+      ((-19.8865469246278 + (time_used - 4.9)*-65.6587325542405) if time_used < 4.95 else (-23.1694835523398
+      + (time_used - 4.95)*-87.7009579799926)))))) if time_used < 5 else (((((-27.5545314513394 + (time_used
+      - 5)*-130.343361882849) if time_used < 5.05 else (-34.0716995454818 + (time_used - 5.05)*-122.691261439981))
+      if time_used < 5.1 else ((-40.2062626174809 + (time_used - 5.1)*253.136734176877) if time_used <
+      5.15 else ((-27.5494259086371 + (time_used - 5.15)*722.313893083169) if time_used < 5.2 else (8.56626874552117
+      + (time_used - 5.2)*-77.8423077066642)))) if time_used < 5.25 else (((4.67415336018797 + (time_used
+      - 5.25)*-612.905901421291) if time_used < 5.3 else (-25.9711417108765 + (time_used - 5.3)*-379.123793732927))
+      if time_used < 5.35 else ((-44.9273313975231 + (time_used - 5.35)*-193.144171785699) if time_used
+      < 5.4 else ((-54.584539986808 + (time_used - 5.4)*156.683312125732) if time_used < 5.45 else (-46.7503743805214
+      + (time_used - 5.45)*729.146764673754))))) if time_used < 5.5 else ((((-10.2930361468338 + (time_used
+      - 5.5)*1097.15052590775) if time_used < 5.55 else (44.5644901485537 + (time_used - 5.55)*-5.08511640463133))
+      if time_used < 5.6 else ((44.3102343283221 + (time_used - 5.6)*-412.968173015448) if time_used <
+      5.65 else ((23.6618256775498 + (time_used - 5.65)*82.9584732909444) if time_used < 5.7 else (27.809749342097
+      + (time_used - 5.7)*-45.7922050201856)))) if time_used < 5.75 else (((25.5201390910877 + (time_used
+      - 5.75)*-146.541229248819) if time_used < 5.8 else (18.1930776286468 + (time_used - 5.8)*-134.452953288906))
+      if time_used < 5.85 else ((11.4704299642014 + (time_used - 5.85)*-88.0659166336716) if time_used
+      < 5.9 else ((7.06713413251783 + (time_used - 5.9)*-49.9179704021942) if time_used < 5.95 else (4.57123561240813
+      + (time_used - 5.95)*-22.03655996259))))))) if time_used < 6 else ((((((3.46940761427864 + (time_used
+      - 6)*-29.2159760919512) if time_used < 6.05 else (2.00860880968108 + (time_used - 6.05)*-12.2860538642623))
+      if time_used < 6.1 else ((1.39430611646796 + (time_used - 6.1)*-1.72629254630124) if time_used <
+      6.15 else ((1.3079914891529 + (time_used - 6.15)*-0.74126785919715) if time_used < 6.2 else (1.27092809619304
+      + (time_used - 6.2)*-14.9209605430312)))) if time_used < 6.25 else (((0.52488006904148 + (time_used
+      - 6.25)*-39.2274241641194) if time_used < 6.3 else (-1.43649113916448 + (time_used - 6.3)*-73.1399457811113))
+      if time_used < 6.35 else ((-5.0934884282201 + (time_used - 6.35)*-96.3186622037288) if time_used
+      < 6.4 else ((-9.90942153840652 + (time_used - 6.4)*-54.9569233832901) if time_used < 6.45 else (-12.657267707571
+      + (time_used - 6.45)*87.5804006080004))))) if time_used < 6.5 else ((((-8.27824767717101 + (time_used
+      - 6.5)*49.7217880351908) if time_used < 6.55 else (-5.79215827541148 + (time_used - 6.55)*-181.309472179343))
+      if time_used < 6.6 else ((-14.8576318843788 + (time_used - 6.6)*-123.178796360418) if time_used
+      < 6.65 else ((-21.0165717023996 + (time_used - 6.65)*-146.542851812639) if time_used < 6.7 else
+      (-28.3437142930316 + (time_used - 6.7)*-137.303621888153)))) if time_used < 6.75 else (((-35.2088953874392
+      + (time_used - 6.75)*-67.1699972049991) if time_used < 6.8 else (-38.5673952476891 + (time_used
+      - 6.8)*58.0585625863491)) if time_used < 6.85 else ((-35.6644671183717 + (time_used - 6.85)*151.315096645323)
+      if time_used < 6.9 else ((-28.0987122861055 + (time_used - 6.9)*-14.085059106103) if time_used <
+      6.95 else (-28.8029652414107 + (time_used - 6.95)*-707.120326013365)))))) if time_used < 7 else
+      (((((-64.1589815420788 + (time_used - 7)*2171.85848949495) if time_used < 7.05 else (44.4339429326685
+      + (time_used - 7.05)*-853.185939285111)) if time_used < 7.1 else ((1.77464596841231 + (time_used
+      - 7.1)*-790.526182768726) if time_used < 7.15 else ((-37.7516631700238 + (time_used - 7.15)*-283.537625874242)
+      if time_used < 7.2 else (-51.9285444637359 + (time_used - 7.2)*-205.251652040825)))) if time_used
+      < 7.25 else (((-62.1911270657771 + (time_used - 7.25)*-156.710419848237) if time_used < 7.3 else
+      (-70.0266480581889 + (time_used - 7.3)*-20.4495235290653)) if time_used < 7.35 else ((-71.0491242346422
+      + (time_used - 7.35)*140.985341118094) if time_used < 7.4 else ((-63.9998571787375 + (time_used
+      - 7.4)*-53.6839189750053) if time_used < 7.45 else (-66.6840531274878 + (time_used - 7.45)*-306.661801396781)))))
+      if time_used < 7.5 else ((((-82.0171431973268 + (time_used - 7.5)*-712.877136101415) if time_used
+      < 7.55 else (-117.661000002397 + (time_used - 7.55)*-860.633212053172)) if time_used < 7.6 else
+      ((-160.692660605057 + (time_used - 7.6)*663.719759250035) if time_used < 7.65 else ((-127.506672642555
+      + (time_used - 7.65)*2066.28233455735) if time_used < 7.7 else (-24.192555914688 + (time_used -
+      7.7)*1863.30820842411)))) if time_used < 7.75 else (((68.9728545065173 + (time_used - 7.75)*1453.16769998525)
+      if time_used < 7.8 else (141.631239505779 + (time_used - 7.8)*1266.23494345518)) if time_used <
+      7.85 else ((204.942986678539 + (time_used - 7.85)*704.917880365387) if time_used < 7.9 else ((240.188880696808
+      + (time_used - 7.9)*269.477360289872) if time_used < 7.95 else (253.662748711302 + (time_used -
+      7.95)*50.1078427125796)))))))))
+    gain_omega2: ((((((((1.18204821300477 + (time_used - 0)*-0.163772418136579) if time_used < 0.05 else
+      (1.17385959209794 + (time_used - 0.05)*-0.226647040973464)) if time_used < 0.1 else ((1.16252724004927
+      + (time_used - 0.1)*-0.176104467985927) if time_used < 0.15 else ((1.15372201664998 + (time_used
+      - 0.15)*0.0151920142098705) if time_used < 0.2 else (1.15448161736047 + (time_used - 0.2)*0.268479513551205))))
+      if time_used < 0.25 else (((1.16790559303803 + (time_used - 0.25)*0.449381281130665) if time_used
+      < 0.3 else (1.19037465709456 + (time_used - 0.3)*0.498113771939467)) if time_used < 0.35 else ((1.21528034569154
+      + (time_used - 0.35)*0.385434491130585) if time_used < 0.4 else ((1.23455207024807 + (time_used
+      - 0.4)*0.0919133766920055) if time_used < 0.45 else (1.23914773908267 + (time_used - 0.45)*-0.250781466320964)))))
+      if time_used < 0.5 else ((((1.22660866576662 + (time_used - 0.5)*-0.382067219357877) if time_used
+      < 0.55 else (1.20750530479872 + (time_used - 0.55)*-0.147203387496706)) if time_used < 0.6 else
+      ((1.20014513542389 + (time_used - 0.6)*0.161337611863041) if time_used < 0.65 else ((1.20821201601704
+      + (time_used - 0.65)*-0.0184642097060683) if time_used < 0.7 else (1.20728880553174 + (time_used
+      - 0.7)*-0.679731388258019)))) if time_used < 0.75 else (((1.17330223611884 + (time_used - 0.75)*-1.54999117033819)
+      if time_used < 0.8 else (1.09580267760193 + (time_used - 0.8)*-1.92359487275372)) if time_used <
+      0.85 else ((0.99962293396424 + (time_used - 0.85)*-1.59865650165244) if time_used < 0.9 else ((0.919690108881618
+      + (time_used - 0.9)*-0.850564096814523) if time_used < 0.95 else (0.877161904040892 + (time_used
+      - 0.95)*0.0985274428966921)))))) if time_used < 1 else (((((0.882088276185726 + (time_used - 1)*0.968915219101637)
+      if time_used < 1.05 else (0.930534037140808 + (time_used - 1.05)*1.50434671192458)) if time_used
+      < 1.1 else ((1.00575137273704 + (time_used - 1.1)*1.56698198527717) if time_used < 1.15 else ((1.0841004720009
+      + (time_used - 1.15)*1.25326881883407) if time_used < 1.2 else (1.1467639129426 + (time_used - 1.2)*0.88459305012078))))
+      if time_used < 1.25 else (((1.19099356544864 + (time_used - 1.25)*0.884457921374645) if time_used
+      < 1.3 else (1.23521646151737 + (time_used - 1.3)*1.59640706045808)) if time_used < 1.35 else ((1.31503681454028
+      + (time_used - 1.35)*3.04602975627277) if time_used < 1.4 else ((1.46733830235391 + (time_used -
+      1.4)*4.8629797713613) if time_used < 1.45 else (1.71048729092198 + (time_used - 1.45)*6.78148364510048)))))
+      if time_used < 1.5 else ((((2.049561473177 + (time_used - 1.5)*8.72836037942047) if time_used <
+      1.55 else (2.48597949214803 + (time_used - 1.55)*10.4110934796572)) if time_used < 1.6 else ((3.00653416613089
+      + (time_used - 1.6)*11.1567090259559) if time_used < 1.65 else ((3.56436961742868 + (time_used -
+      1.65)*10.1848681772715) if time_used < 1.7 else (4.07361302629226 + (time_used - 1.7)*7.13950371797704))))
+      if time_used < 1.75 else (((4.43058821219111 + (time_used - 1.75)*2.41941240979075) if time_used
+      < 1.8 else (4.55155883268065 + (time_used - 1.8)*-3.36401533903158)) if time_used < 1.85 else ((4.38335806572907
+      + (time_used - 1.85)*-9.02539350647491) if time_used < 1.9 else ((3.93208839040532 + (time_used
+      - 1.9)*-12.774349549574) if time_used < 1.95 else (3.29337091292662 + (time_used - 1.95)*-14.0111000398232)))))))
+      if time_used < 2 else ((((((2.59281591093546 + (time_used - 2)*-13.6441561123649) if time_used <
+      2.05 else (1.91060810531722 + (time_used - 2.05)*-11.6589101952883)) if time_used < 2.1 else ((1.3276625955528
+      + (time_used - 2.1)*-7.91457086784906) if time_used < 2.15 else ((0.931934052160348 + (time_used
+      - 2.15)*-3.28794658586123) if time_used < 2.2 else (0.767536722867286 + (time_used - 2.2)*1.00467147754327))))
+      if time_used < 2.25 else (((0.817770296744449 + (time_used - 2.25)*3.90943220369004) if time_used
+      < 2.3 else (1.01324190692895 + (time_used - 2.3)*4.73550389573766)) if time_used < 2.35 else ((1.25001710171583
+      + (time_used - 2.35)*2.88519722645138) if time_used < 2.4 else ((1.3942769630384 + (time_used -
+      2.4)*-1.07709499582125) if time_used < 2.45 else (1.34042221324734 + (time_used - 2.45)*-4.76458382712135)))))
+      if time_used < 2.5 else ((((1.10219302189127 + (time_used - 2.5)*-5.75783926558286) if time_used
+      < 2.55 else (0.814301058612128 + (time_used - 2.55)*-3.38048274651532)) if time_used < 2.6 else
+      ((0.645276921286363 + (time_used - 2.6)*1.63700142993255) if time_used < 2.65 else ((0.72712699278299
+      + (time_used - 2.65)*7.08828096021508) if time_used < 2.7 else (1.08154104079375 + (time_used -
+      2.7)*8.49625274812141)))) if time_used < 2.75 else (((1.50635367819981 + (time_used - 2.75)*1.91204000932975)
+      if time_used < 2.8 else (1.6019556786663 + (time_used - 2.8)*-8.78340959467842)) if time_used <
+      2.85 else ((1.16278519893238 + (time_used - 2.85)*-13.8492419813408) if time_used < 2.9 else ((0.470323099865344
+      + (time_used - 2.9)*-8.74217984879766) if time_used < 2.95 else (0.0332141074254588 + (time_used
+      - 2.95)*3.05730421305977)))))) if time_used < 3 else (((((0.186079318078447 + (time_used - 3)*11.3535801162993)
+      if time_used < 3.05 else (0.753758323893412 + (time_used - 3.05)*13.2577379532372)) if time_used
+      < 3.1 else ((1.41664522155527 + (time_used - 3.1)*12.5384116966098) if time_used < 3.15 else ((2.04356580638575
+      + (time_used - 3.15)*11.2103098881803) if time_used < 3.2 else (2.60408130079477 + (time_used -
+      3.2)*9.72731254913789)))) if time_used < 3.25 else (((3.09044692825166 + (time_used - 3.25)*6.76456903709337)
+      if time_used < 3.3 else (3.42867538010634 + (time_used - 3.3)*0.687584596638289)) if time_used <
+      3.35 else ((3.46305460993825 + (time_used - 3.35)*-7.24957356430637) if time_used < 3.4 else ((3.10057593172293
+      + (time_used - 3.4)*-14.253070972344) if time_used < 3.45 else (2.38792238310573 + (time_used -
+      3.45)*-16.3267660470883))))) if time_used < 3.5 else ((((1.57158408075132 + (time_used - 3.5)*-11.2634219188446)
+      if time_used < 3.55 else (1.00841298480908 + (time_used - 3.55)*-3.10717388054474)) if time_used
+      < 3.6 else ((0.853054290781847 + (time_used - 3.6)*3.9148924458055) if time_used < 3.65 else ((1.04879891307212
+      + (time_used - 3.65)*9.51055690096085) if time_used < 3.7 else (1.52432675812017 + (time_used -
+      3.7)*14.9668280495701)))) if time_used < 3.75 else (((2.27266816059867 + (time_used - 3.75)*20.297806442272)
+      if time_used < 3.8 else (3.28755848271227 + (time_used - 3.8)*28.0477461530255)) if time_used <
+      3.85 else ((4.68994579036354 + (time_used - 3.85)*47.7481767587473) if time_used < 3.9 else ((7.0773546283009
+      + (time_used - 3.9)*70.500144427729) if time_used < 3.95 else (10.6023618496874 + (time_used - 3.95)*55.7476481630709))))))))
+      if time_used < 4 else (((((((13.3897442578409 + (time_used - 4)*1.22129983853107) if time_used <
+      4.05 else (13.4508092497675 + (time_used - 4.05)*-35.9586069226666)) if time_used < 4.1 else ((11.6528789036341
+      + (time_used - 4.1)*-32.3529179163415) if time_used < 4.15 else ((10.035233007817 + (time_used -
+      4.15)*-15.5107013322399) if time_used < 4.2 else (9.25969794120505 + (time_used - 4.2)*-20.8801415782007))))
+      if time_used < 4.25 else (((8.21569086229501 + (time_used - 4.25)*-43.0425517715183) if time_used
+      < 4.3 else (6.06356327371911 + (time_used - 4.3)*-51.7327861049641)) if time_used < 4.35 else ((3.47692396847086
+      + (time_used - 4.35)*-46.9795565592999) if time_used < 4.4 else ((1.12794614050588 + (time_used
+      - 4.4)*-38.1764640444021) if time_used < 4.45 else (-0.780877061714222 + (time_used - 4.45)*-30.3157352724155)))))
+      if time_used < 4.5 else ((((-2.29666382533499 + (time_used - 4.5)*-24.9038827541734) if time_used
+      < 4.55 else (-3.54185796304366 + (time_used - 4.55)*-20.4301954091862)) if time_used < 4.6 else
+      ((-4.56336773350298 + (time_used - 4.6)*-14.3689852428545) if time_used < 4.65 else ((-5.28181699564571
+      + (time_used - 4.65)*-7.46385601668281) if time_used < 4.7 else (-5.65500979647984 + (time_used
+      - 4.7)*-1.95508101401301)))) if time_used < 4.75 else (((-5.75276384718049 + (time_used - 4.75)*2.42079017969266)
+      if time_used < 4.8 else (-5.63172433819586 + (time_used - 4.8)*4.91451518466406)) if time_used <
+      4.85 else ((-5.38599857896266 + (time_used - 4.85)*6.27586580018259) if time_used < 4.9 else ((-5.07220528895353
+      + (time_used - 4.9)*9.01044473451685) if time_used < 4.95 else (-4.62168305222769 + (time_used -
+      4.95)*15.3871899233031)))))) if time_used < 5 else (((((-3.85232355606254 + (time_used - 5)*27.5434779719073)
+      if time_used < 5.05 else (-2.47514965746717 + (time_used - 5.05)*39.9017218679771)) if time_used
+      < 5.1 else ((-0.480063564068291 + (time_used - 5.1)*14.4688850217012) if time_used < 5.15 else ((0.243380687016769
+      + (time_used - 5.15)*-24.6138320415222) if time_used < 5.2 else (-0.987310915059338 + (time_used
+      - 5.2)*20.6312257462023)))) if time_used < 5.25 else (((0.0442503722507752 + (time_used - 5.25)*23.4791360356331)
+      if time_used < 5.3 else (1.21820717403243 + (time_used - 5.3)*8.61008210220216)) if time_used <
+      5.35 else ((1.64871127914254 + (time_used - 5.35)*22.6355085436707) if time_used < 5.4 else ((2.78048670632607
+      + (time_used - 5.4)*45.4801558704557) if time_used < 5.45 else (5.05449449984885 + (time_used -
+      5.45)*28.884861292247))))) if time_used < 5.5 else ((((6.49873756446119 + (time_used - 5.5)*-41.2387185222404)
+      if time_used < 5.55 else (4.43680163834918 + (time_used - 5.55)*-18.4976068091505)) if time_used
+      < 5.6 else ((3.51192129789164 + (time_used - 5.6)*108.139560621836) if time_used < 5.65 else ((8.9188993289834
+      + (time_used - 5.65)*76.8626759547673) if time_used < 5.7 else (12.7620331267218 + (time_used -
+      5.7)*-7.03347039755385)))) if time_used < 5.75 else (((12.4103596068441 + (time_used - 5.75)*-39.9260939389607)
+      if time_used < 5.8 else (10.414054909896 + (time_used - 5.8)*-42.4991901530034)) if time_used <
+      5.85 else ((8.28909540224583 + (time_used - 5.85)*-36.5159421210333) if time_used < 5.9 else ((6.46329829619417
+      + (time_used - 5.9)*-29.8876072186183) if time_used < 5.95 else (4.96891793526326 + (time_used -
+      5.95)*-24.6439968042251))))))) if time_used < 6 else ((((((3.73671809505201 + (time_used - 6)*-24.2015734439206)
+      if time_used < 6.05 else (2.52663942285599 + (time_used - 6.05)*-27.0039064082328)) if time_used
+      < 6.1 else ((1.17644410244433 + (time_used - 6.1)*-28.3881366214191) if time_used < 6.15 else ((-0.242962728626622
+      + (time_used - 6.15)*-27.4809081824315) if time_used < 6.2 else (-1.61700813774819 + (time_used
+      - 6.2)*-23.5838955807716)))) if time_used < 6.25 else (((-2.79620291678677 + (time_used - 6.25)*-15.9098577996914)
+      if time_used < 6.3 else (-3.59169580677134 + (time_used - 6.3)*-5.16799530879151)) if time_used
+      < 6.35 else ((-3.85009557221092 + (time_used - 6.35)*3.5270101516158) if time_used < 6.4 else ((-3.67374506463013
+      + (time_used - 6.4)*-2.05595016976428) if time_used < 6.45 else (-3.77654257311834 + (time_used
+      - 6.45)*-31.265232352108))))) if time_used < 6.5 else ((((-5.33980419072373 + (time_used - 6.5)*-51.2074954436269)
+      if time_used < 6.55 else (-7.90017896290507 + (time_used - 6.55)*-28.1592849470498)) if time_used
+      < 6.6 else ((-9.30814321025758 + (time_used - 6.6)*-6.83224864176313) if time_used < 6.65 else ((-9.64975564234573
+      + (time_used - 6.65)*1.50093266462957) if time_used < 6.7 else (-9.57470900911425 + (time_used -
+      6.7)*9.55009148468264)))) if time_used < 6.75 else (((-9.09720443488012 + (time_used - 6.75)*21.4812572850929)
+      if time_used < 6.8 else (-8.02314157062548 + (time_used - 6.8)*42.0026107001744)) if time_used <
+      6.85 else ((-5.92301103561673 + (time_used - 6.85)*86.1373363067564) if time_used < 6.9 else ((-1.61614422027893
+      + (time_used - 6.9)*171.688818104647) if time_used < 6.95 else (6.96829668495338 + (time_used -
+      6.95)*241.1180292004)))))) if time_used < 7 else (((((19.0241981449734 + (time_used - 7)*-116.766766831293)
+      if time_used < 7.05 else (13.1858598034087 + (time_used - 7.05)*-148.731853190422)) if time_used
+      < 7.1 else ((5.74926714388755 + (time_used - 7.1)*-34.3716180352308) if time_used < 7.15 else ((4.03068624212602
+      + (time_used - 7.15)*9.12392034917379) if time_used < 7.2 else (4.48688225958471 + (time_used -
+      7.2)*24.3745033882126)))) if time_used < 7.25 else (((5.70560742899534 + (time_used - 7.25)*-4.84427985119867)
+      if time_used < 7.3 else (5.4633934364354 + (time_used - 7.3)*-65.2900669938485)) if time_used <
+      7.35 else ((2.19889008674293 + (time_used - 7.35)*-137.250923286996) if time_used < 7.4 else ((-4.66365607760684
+      + (time_used - 7.4)*-219.750299465058) if time_used < 7.45 else (-15.6511710508597 + (time_used
+      - 7.45)*-345.228868059437))))) if time_used < 7.5 else ((((-32.9126144538315 + (time_used - 7.5)*-525.17280909233)
+      if time_used < 7.55 else (-59.1712549084479 + (time_used - 7.55)*-541.817042706698)) if time_used
+      < 7.6 else ((-86.2621070437832 + (time_used - 7.6)*358.52101573022) if time_used < 7.65 else ((-68.3360562572722
+      + (time_used - 7.65)*1112.5607518874) if time_used < 7.7 else (-12.7080186629027 + (time_used -
+      7.7)*719.862613438174)))) if time_used < 7.75 else (((23.2851120090059 + (time_used - 7.75)*367.232942317121)
+      if time_used < 7.8 else (41.6467591248619 + (time_used - 7.8)*193.897754727768)) if time_used <
+      7.85 else ((51.3416468612504 + (time_used - 7.85)*81.8984501254833) if time_used < 7.9 else ((55.4365693675245
+      + (time_used - 7.9)*25.8283322944295) if time_used < 7.95 else (56.727985982246 + (time_used - 7.95)*3.37611396067499)))))))))
+    tracking_error: max(abs(wrap_pi(theta1-ref_theta1)),abs(wrap_pi(theta2-ref_theta2)))
+    feedback_correction: -feedback_enabled*(gain_cart_position*(cart_position-ref_cart_position) + gain_cart_velocity*(cart_velocity-ref_cart_velocity)
+      + gain_theta1*wrap_pi(theta1-ref_theta1) + gain_omega1*(omega1-ref_omega1) + gain_theta2*wrap_pi(theta2-ref_theta2)
+      + gain_omega2*(omega2-ref_omega2))
+    control_acceleration: clamp(nominal_acceleration+feedback_correction,-15,15)
+    applied_push: push_direction*push_strength if push_direction != 0 else push_acceleration
+    push_direction: '0'
+    acceleration: control_acceleration + applied_push
+    coupling: cos(theta1-theta2)
+    rhs1: 2*g*sin(theta1) - sin(theta1-theta2)*omega2**2 - 2*acceleration*cos(theta1) - damping*omega1
+    rhs2: g*sin(theta2) + sin(theta1-theta2)*omega1**2 - acceleration*cos(theta2) - damping*omega2
+    alpha1: (rhs1 - coupling*rhs2)/(2-coupling**2)
+    alpha2: (2*rhs2 - coupling*rhs1)/(2-coupling**2)
+    omega1: omega1 + alpha1*dt
+    omega2: omega2 + alpha2*dt
+    theta1: wrap_pi(theta1 + omega1*dt)
+    theta2: wrap_pi(theta2 + omega2*dt)
+    cart_velocity: cart_velocity + acceleration*dt
+    cart_position: cart_position + cart_velocity*dt
+    stable_time: stable_time + dt if abs(theta1)<0.002 and abs(theta2)<0.002 and abs(omega1)<0.005 and
+      abs(omega2)<0.005 and abs(cart_position-cart_target)<0.005 and abs(cart_velocity)<0.005 else 0
+    Balanced: 1 if balance_mode == 1 and stable_time >= 3 else 0
+    time_used: time_used + dt
+    pivot_x: 380 + 55*cart_position
+    x1_end: pivot_x + 100*sin(theta1)
+    y1_end: pivot_y - 100*cos(theta1)
+    x2_end: x1_end + 100*sin(theta2)
+    y2_end: y1_end - 100*cos(theta2)
+    push_acceleration: applied_push * (0.36787944117144233 ** (dt/0.15))
+    ref_coupling: cos(ref_theta1-ref_theta2)
+    ref_rhs1: 2*g*sin(ref_theta1) - sin(ref_theta1-ref_theta2)*ref_omega2**2 - 2*nominal_acceleration*cos(ref_theta1)
+      - damping*ref_omega1
+    ref_rhs2: g*sin(ref_theta2) + sin(ref_theta1-ref_theta2)*ref_omega1**2 - nominal_acceleration*cos(ref_theta2)
+      - damping*ref_omega2
+    ref_alpha1: (ref_rhs1 - ref_coupling*ref_rhs2)/(2-ref_coupling**2)
+    ref_alpha2: (2*ref_rhs2 - ref_coupling*ref_rhs1)/(2-ref_coupling**2)
+    ref_omega1: ref_omega1 + ref_alpha1*dt
+    ref_omega2: ref_omega2 + ref_alpha2*dt
+    ref_theta1: wrap_pi(ref_theta1 + ref_omega1*dt)
+    ref_theta2: wrap_pi(ref_theta2 + ref_omega2*dt)
+    ref_cart_velocity: ref_cart_velocity + nominal_acceleration*dt
+    ref_cart_position: ref_cart_position + ref_cart_velocity*dt
+  guard: time_used < swing_duration - dt/2
+- name: Balance
+  duration: 0.005
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Running: 1
+  action_updates:
+    balance_mode: '1'
+    control_acceleration: clamp(-2.82842712474619*(cart_position-cart_target) - 6.90972953*cart_velocity
+      + 201.82254814*theta1 + 13.45109637*omega1 - 266.13893977*theta2 - 59.91589799*omega2, -15, 15)
+    applied_push: push_direction*push_strength if push_direction != 0 else push_acceleration
+    push_direction: '0'
+    acceleration: control_acceleration + applied_push
+    coupling: cos(theta1-theta2)
+    rhs1: 2*g*sin(theta1) - sin(theta1-theta2)*omega2**2 - 2*acceleration*cos(theta1) - damping*omega1
+    rhs2: g*sin(theta2) + sin(theta1-theta2)*omega1**2 - acceleration*cos(theta2) - damping*omega2
+    alpha1: (rhs1 - coupling*rhs2)/(2-coupling**2)
+    alpha2: (2*rhs2 - coupling*rhs1)/(2-coupling**2)
+    omega1: omega1 + alpha1*dt
+    omega2: omega2 + alpha2*dt
+    theta1: wrap_pi(theta1 + omega1*dt)
+    theta2: wrap_pi(theta2 + omega2*dt)
+    cart_velocity: cart_velocity + acceleration*dt
+    cart_position: cart_position + cart_velocity*dt
+    stable_time: stable_time + dt if abs(theta1)<0.002 and abs(theta2)<0.002 and abs(omega1)<0.005 and
+      abs(omega2)<0.005 and abs(cart_position-cart_target)<0.005 and abs(cart_velocity)<0.005 else 0
+    Balanced: 1 if balance_mode == 1 and stable_time >= 3 else 0
+    time_used: time_used + dt
+    pivot_x: 380 + 55*cart_position
+    x1_end: pivot_x + 100*sin(theta1)
+    y1_end: pivot_y - 100*cos(theta1)
+    x2_end: x1_end + 100*sin(theta2)
+    y2_end: y1_end - 100*cos(theta2)
+    push_acceleration: applied_push * (0.36787944117144233 ** (dt/0.15))
+    tracking_error: max(abs(theta1),abs(theta2))
+    feedback_correction: control_acceleration
+  guard: time_used >= swing_duration - dt/2

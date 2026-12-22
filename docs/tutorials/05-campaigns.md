@@ -395,7 +395,13 @@ Expected: `Serving HTTP on 127.0.0.1 port 8017 ...`. Leave the terminal running
 and open [the campaign dashboard](http://127.0.0.1:8017/index.html).
 Stop this server with **Ctrl+C** after exploring. Use another port if needed.
 
-![Actual campaign dashboard with two architecture scenarios](../assets/tutorials/campaign-report.png)
+
+![Campaign overview followed by the premium scenario report](../assets/showcase/campaign-report-tour.png){ .rapn-animation data-animation="campaign-report-tour.gif" loading="lazy" decoding="async" width="960" height="600" }
+
+
+*Animated tour of captured report screenshots: campaign overview → scenario summary → metrics and plots. Open the HTML dashboard to follow its links yourself.*
+
+[Open the full static campaign screenshot](../assets/tutorials/campaign-report.png)
 
 *Actual output from the 160-run example above. This screenshot is a preview of the
 HTML dashboard, not a separately drawn chart.*

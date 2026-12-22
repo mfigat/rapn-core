@@ -30,7 +30,7 @@ run or display it. They do not each implement a different robot.
 We return to T2's sample-return mission and let it repeat. A 100-unit battery
 must support a five-sample goal. Return increments Delivered and restores Ready.
 Travel duration varies from 8 to 12 seconds independently on each leg. Collection
-takes 5 seconds. The GUI is intentionally slow so that you can inspect each stage.
+takes 5 seconds. The GUI includes a smooth schematic view of task progress.
 
 ## 1. Prepare the shared inputs
 
@@ -44,9 +44,12 @@ python examples/mission_lab/prepare.py --output generated/mission-lab-t13
     Mission, run, scene, MC and campaign inputs written to: generated/mission-lab-t13
     ```
 
-Open `mission.yaml`, `run.yaml`, `scene.yaml` and `mc.yaml`. The latter three
-all point to `mission.yaml`. They configure execution, rendering and statistics,
-respectively. Use a new output directory if you already generated this project.
+Open `mission.yaml`, `run.yaml`, `scene.yaml` and `mc.yaml`. The terminal and
+Monte Carlo configurations point to `mission.yaml`. The smooth T6 viewer
+`scene.yaml` points to `mission-view.yaml`, generated from the same task graph
+with a finer 0.02 s time step instead of 0.5 s. For an exact same-file comparison,
+copy the scene and change its model path as shown below. Use a fresh output
+directory if you already generated this project.
 
 ## 2. Follow the mission in the terminal
 
@@ -76,18 +79,29 @@ change the exact final energy/time between standalone runs.
 
 ```bash
 python -m pip install -e '.[pygame]'
-rapn-pygame generated/mission-lab-t13/scene.yaml
+python - <<'PYTHON'
+from pathlib import Path
+import yaml
+folder = Path("generated/mission-lab-t13")
+scene = yaml.safe_load((folder / "scene.yaml").read_text())
+scene["model"] = "mission.yaml"
+scene["simulation"]["steps_per_second"] = 2
+(folder / "scene-shared.yaml").write_text(yaml.safe_dump(scene, sort_keys=False))
+PYTHON
+rapn-pygame generated/mission-lab-t13/scene-shared.yaml
 ```
 
 Space starts/pauses, S advances one step and R resets. The default playback is
 two simulation steps per real second. Use +/− to change playback speed. Q/Esc
-closes the window. The displayed position is a symbolic task-state view, not a
-physical rover trajectory. Compare the energy chart with Drive/Collect/Return.
+closes the window. This exact same-file run has visible 0.5 s position increments.
+For smooth display, open `scene.yaml` instead: it uses the finer time step.
+Both views show schematic task progress, not a physical rover trajectory.
 
-![Recorded Pygame rendering of the repeated mission](../assets/tutorials/sample-mission.gif)
+![Recorded Pygame rendering of the repeated mission](../assets/tutorials/sample-mission-poster.png){ .rapn-animation data-animation="sample-mission.gif" loading="lazy" decoding="async" width="960" height="615" }
 
-*Actual offscreen renderer frames. GIF playback is accelerated. Random durations
-mean separate standalone runs need not have identical time/energy histories.*
+*Actual frames from the smooth `scene.yaml` variant (0.02 s step), not the
+coarse `scene-shared.yaml` comparison. Separate runs and different time steps
+need not have identical time/energy histories.*
 
 ## 4. Evaluate the same model with Monte Carlo
 
@@ -117,7 +131,8 @@ xdg-open generated/mission-lab-t13/mc-results/report.html
 There are 40 trials: initial energy 50/100 and 20 repetitions each. The model's
 capacity stays 100. Open **Runs** and compare `Delivered` and energy, then group
 by initial energy. The seeded MC runner controls both random streams. Its batch
-is repeatable, while an unseeded standalone GUI run is another realization.
+is repeatable, while the GUI uses its own seeded realization. Matching the seed alone does not
+make different integration time steps identical.
 
 The charger models generated beside `mission.yaml` are explicit extensions for
 [T11](05-campaigns.md#sample-return-with-charger-policies). They add Recharge and

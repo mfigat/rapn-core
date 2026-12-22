@@ -1,0 +1,144 @@
+[
+  {
+    "asset": "msr-one-rover.gif",
+    "source_repository": "rapn-experiments",
+    "source_path": "results/media/legacy_videos/11_06_2026/scenario_s8.webm",
+    "source_sha256": "fd4978c5fc22b39e8f4b2b27d17f4c0194f41b3607665fa97dc94b9d30351119",
+    "start_seconds": 0,
+    "duration_seconds": 12,
+    "fps": 10,
+    "width": 480,
+    "playback": "Original recording speed retained. No resimulation or time alignment.",
+    "asset_sha256": "4ffb8f2e5413680e9e4646d7b1411ec5b96df359cc73ad0b7a54bbb4d27c9e83"
+  },
+  {
+    "asset": "msr-two-rovers.gif",
+    "source_repository": "rapn-experiments",
+    "source_path": "results/media/legacy_videos/11_06_2026/scenario_s9.webm",
+    "source_sha256": "f2da28e6918151e16b5684316b2f89fc0060c5f21cbda853c66e2bc3ed6e8cfe",
+    "start_seconds": 0,
+    "duration_seconds": 12,
+    "fps": 10,
+    "width": 480,
+    "playback": "Original recording speed retained. No resimulation or time alignment.",
+    "asset_sha256": "084faf47e1beb8b4501a022a6b48672c50e0a7a82e12f15c20e4da226e484b91"
+  },
+  {
+    "asset": "msr-three-rovers.gif",
+    "source_repository": "rapn-experiments",
+    "source_path": "results/media/legacy_videos/11_06_2026/scenario_s10_32.webm",
+    "source_sha256": "273ff290264f26053dd86b6292d32e9e956e1f512cb420eb5d31c354313b440e",
+    "start_seconds": 0,
+    "duration_seconds": 12,
+    "fps": 10,
+    "width": 480,
+    "playback": "Original recording speed retained. No resimulation or time alignment.",
+    "asset_sha256": "680f8f777ff95a2481535c31a211fc3e76a52009a5edf40c01d1fc834c29b1a3"
+  },
+  {
+    "asset": "mission-replay.gif",
+    "source_repository": "rapn-media",
+    "source_path": "01-discover-rapn/01-will-your-robot-complete-its-mission/clips/mission-replay-v1.mp4",
+    "source_sha256": "53390e84bacb1547476ac1728cbf9d2379e795ba5bdce8d96ce1461a95fff782",
+    "start_seconds": 0,
+    "duration_seconds": 10,
+    "fps": 10,
+    "width": 960,
+    "playback": "Original recording speed retained. No resimulation or time alignment.",
+    "asset_sha256": "e66f6bad44de12bbffc6449021fbe0254532baf8aec3684481da80db5e26b161"
+  },
+  {
+    "asset": "battery-replay.gif",
+    "source_repository": "rapn-media",
+    "source_path": "01-discover-rapn/01-will-your-robot-complete-its-mission/clips/battery-replay-v1.mp4",
+    "source_sha256": "daa060f0650cdffdf75116c21d02090759203551ebf97b2432a95c094811365e",
+    "start_seconds": 0,
+    "duration_seconds": 17.2,
+    "fps": 10,
+    "width": 960,
+    "playback": "Original recording speed retained. No resimulation or time alignment.",
+    "asset_sha256": "4a6c270fd9f2ee6ad6d1f4c7d1428dfc9ab9c96f72e8e50875916bb5f1c1142f"
+  },
+  {
+    "asset": "mc-report-tour.gif",
+    "type": "Slideshow of existing, unmodified report screenshot crops. This is not a live interaction recording.",
+    "duration_seconds": 13.5,
+    "frames": [
+      {
+        "source_path": "docs/assets/tutorials/mc-report.png",
+        "source_sha256": "8a3cd4f65381c5a72fb070b6af4a7257019d85eef64bd2615afe5fa7cce2a819",
+        "crop": [
+          0,
+          0,
+          1440,
+          535
+        ],
+        "caption": "1 / 3   Summary: 60 executions"
+      },
+      {
+        "source_path": "docs/assets/tutorials/mc-report.png",
+        "source_sha256": "8a3cd4f65381c5a72fb070b6af4a7257019d85eef64bd2615afe5fa7cce2a819",
+        "crop": [
+          18,
+          800,
+          960,
+          1100
+        ],
+        "caption": "2 / 3   Outcomes and final times"
+      },
+      {
+        "source_path": "docs/assets/tutorials/mc-report.png",
+        "source_sha256": "8a3cd4f65381c5a72fb070b6af4a7257019d85eef64bd2615afe5fa7cce2a819",
+        "crop": [
+          952,
+          800,
+          1440,
+          1100
+        ],
+        "caption": "3 / 3   Compare transition durations"
+      }
+    ],
+    "asset_sha256": "d59373010a8c0c4382a1376f9a5aca5e3a6425509490649ded93497e96039aae"
+  },
+  {
+    "asset": "campaign-report-tour.gif",
+    "type": "Slideshow of existing, unmodified report screenshot crops. This is not a live interaction recording.",
+    "duration_seconds": 13.5,
+    "frames": [
+      {
+        "source_path": "docs/assets/tutorials/campaign-report.png",
+        "source_sha256": "db22acfbdfe04a78ce9e5de587e8058cfae68eeda43e9e0670cdbd6fe2037213",
+        "crop": [
+          0,
+          0,
+          1600,
+          478
+        ],
+        "caption": "1 / 3   Compare two architectures"
+      },
+      {
+        "source_path": "docs/assets/tutorials/campaign-scenario-report.png",
+        "source_sha256": "99a94248c261041f9304f3346621d485203ca0ae13cb5f7335218cba2465ffc7",
+        "crop": [
+          0,
+          0,
+          1440,
+          535
+        ],
+        "caption": "2 / 3   Inspect one scenario: 80 executions"
+      },
+      {
+        "source_path": "docs/assets/tutorials/campaign-scenario-report.png",
+        "source_sha256": "99a94248c261041f9304f3346621d485203ca0ae13cb5f7335218cba2465ffc7",
+        "crop": [
+          15,
+          698,
+          1425,
+          1100
+        ],
+        "caption": "3 / 3   Inspect mission metrics and plots"
+      }
+    ],
+    "asset_sha256": "5def9a1d7782387f23ecad88d3a5980e0741ac2ed26f61b32b4aabbc39026cd3"
+  }
+]

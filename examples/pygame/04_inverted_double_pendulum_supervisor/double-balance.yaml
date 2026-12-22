@@ -1,0 +1,83 @@
+metadata:
+  description: Local upright feedback for an acceleration-actuated cart with two serial massless 1 m links
+    and 1 kg point masses. Absolute angles measured from upward vertical. Not a swing-up controller.
+delta_t: 0.005
+selection_policy: priority
+marking:
+  Running: 1
+  Balanced: 0
+  Failed: 0
+  dt: 0.005
+  g: 9.81
+  damping: 0.08
+  cart_position: 0.0
+  cart_velocity: 0.0
+  cart_target: 0.0
+  theta1: 0.08
+  theta2: -0.05
+  omega1: 0.0
+  omega2: 0.0
+  push_acceleration: 0.0
+  control_acceleration: 0.0
+  acceleration: 0.0
+  stable_time: 0.0
+  time_used: 0.0
+  pivot_x: 380.0
+  pivot_y: 470.0
+  x1_end: 389.58976327630074
+  y1_end: 350.38379524368565
+  x2_end: 383.59226296381934
+  y2_end: 230.5337639962897
+  coupling: 1.0
+  rhs1: 0.0
+  rhs2: 0.0
+  alpha1: 0.0
+  alpha2: 0.0
+  push_strength: 4
+  push_direction: 0
+  applied_push: 0.0
+  rail_limit: 4.0
+transitions:
+- name: RailLimit
+  duration: 0.005
+  priority: 110
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Failed: 1
+  guard: abs(cart_position) >= rail_limit
+  action_updates:
+    Balanced: '0'
+- name: Balance
+  duration: 0.005
+  input_arcs:
+    Running: 1
+  output_arcs:
+    Running: 1
+  action_updates:
+    control_acceleration: clamp(-2.82842712474619*(cart_position-cart_target) - 6.90972953*cart_velocity
+      + 201.82254814*theta1 + 13.45109637*omega1 - 266.13893977*theta2 - 59.91589799*omega2, -15, 15)
+    applied_push: push_direction*push_strength if push_direction != 0 else push_acceleration
+    push_direction: '0'
+    acceleration: control_acceleration + applied_push
+    coupling: cos(theta1-theta2)
+    rhs1: 2*g*sin(theta1) - sin(theta1-theta2)*omega2**2 - 2*acceleration*cos(theta1) - damping*omega1
+    rhs2: g*sin(theta2) + sin(theta1-theta2)*omega1**2 - acceleration*cos(theta2) - damping*omega2
+    alpha1: (rhs1 - coupling*rhs2)/(2-coupling**2)
+    alpha2: (2*rhs2 - coupling*rhs1)/(2-coupling**2)
+    omega1: omega1 + alpha1*dt
+    omega2: omega2 + alpha2*dt
+    theta1: wrap_pi(theta1 + omega1*dt)
+    theta2: wrap_pi(theta2 + omega2*dt)
+    cart_velocity: cart_velocity + acceleration*dt
+    cart_position: cart_position + cart_velocity*dt
+    stable_time: stable_time + dt if abs(theta1)<0.002 and abs(theta2)<0.002 and abs(omega1)<0.005 and
+      abs(omega2)<0.005 and abs(cart_position-cart_target)<0.005 and abs(cart_velocity)<0.005 else 0
+    Balanced: 1 if stable_time >= 3 else 0
+    time_used: time_used + dt
+    pivot_x: 380 + 55*cart_position
+    x1_end: pivot_x + 120*sin(theta1)
+    y1_end: pivot_y - 120*cos(theta1)
+    x2_end: x1_end + 120*sin(theta2)
+    y2_end: y1_end - 120*cos(theta2)
+    push_acceleration: applied_push * (0.36787944117144233 ** (dt/0.15))

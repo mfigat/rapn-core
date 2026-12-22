@@ -88,18 +88,54 @@ def prepare(output):
     )
     module = importlib.util.module_from_spec(scene_spec)
     scene_spec.loader.exec_module(module)
-    scene = module.scene("mission.yaml")
-    scene["simulation"].update(steps_per_second=2, max_steps=2000)
+    # A finer visualization time step avoids large jumps between rendered positions.
+    # Keep the original mission.yaml for the existing CLI/MC exercises.
+    view_model = mission_inputs.mission_model(100, delta_t=0.02, samples=5)
+    save("mission-view.yaml", view_model)
+    scene = module.scene("mission-view.yaml")
+    scene["simulation"].update(steps_per_second=50, max_steps=50000, rng_seed=42)
+    scene["window"]["fps"] = 60
+    scene["objects"] = [
+        o
+        for o in scene["objects"]
+        if o["id"] not in {"robot_at_base", "robot_at_sample", "active_label"}
+    ]
+    scene["objects"].append(
+        dict(
+            id="rover",
+            type="robot",
+            x=130,
+            y=380,
+            radius=20,
+            color="green",
+            label="Rover",
+            transition_motion={
+                "Drive": {"from": [130, 380], "to": [460, 380]},
+                "Return": {"from": [460, 380], "to": [130, 380]},
+            },
+        )
+    )
     scene["window"]["title"] = "Repeated sample return: five-sample goal, 100 energy"
     scene["hud"]["places"].append("target_samples")
     scene["chart"].update(series=["energy", "Delivered"], max_points=1000)
     for obj in scene["objects"]:
-        if obj["id"] == "robot_at_base":
-            obj["visible_if"] = "Ready > 0"
-        elif obj["id"] == "active_label":
-            obj["visible_if"] = "Ready + AtSample + Collected + Failed == 0"
+        if obj["id"] == "explanation":
+            obj["text"] = "Task progress along a schematic route"
+            obj["y"] = 330
+        elif obj["id"] in {"base", "sample"}:
+            obj["y"] = 380
+            obj.pop("label", None)
+        elif obj["id"] == "failed":
+            obj["y"] = 550
         elif obj["id"] == "delivered":
             obj["text"] = "Delivered: {Delivered} / {target_samples}"
+            obj["y"] = 520
+    scene["objects"].extend(
+        [
+            dict(id="base_label", type="label", x=100, y=425, text="Base", color="blue"),
+            dict(id="sample_label", type="label", x=425, y=425, text="Sample", color="yellow"),
+        ]
+    )
     save("scene.yaml", scene)
     print(f"Mission, run, scene, MC and campaign inputs written to: {output}")
 

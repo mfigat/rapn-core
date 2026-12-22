@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 import yaml
 
@@ -14,6 +14,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
+        self.animations = []
         self.ids = set()
         self.render_errors = set()
         self.pre_depth = 0
@@ -21,6 +22,15 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag == "pre":
             self.pre_depth += 1
+        attributes = dict(attrs)
+        if tag == "img" and "rapn-animation" in attributes.get("class", "").split():
+            animation = attributes.get("data-animation")
+            poster = attributes.get("src")
+            if animation and poster:
+                # Match new URL(image.dataset.animation, image.src) in the controller.
+                self.animations.append((poster, animation))
+            else:
+                self.render_errors.add("animation requires src and data-animation")
         for key, value in attrs:
             if key in ("href", "src") and value:
                 self.links.append(value)
@@ -49,7 +59,11 @@ def check_site(root: Path, site_url: str = "") -> list[str]:
     errors = []
     for path, page in pages.items():
         errors.extend(f"{path.relative_to(root)}: {message}" for message in page.render_errors)
-        for link in page.links:
+        page_url = f"{base_path}/{path.relative_to(root).as_posix()}"
+        animation_links = [
+            urljoin(urljoin(page_url, poster), animation) for poster, animation in page.animations
+        ]
+        for link in [*page.links, *animation_links]:
             url = urlsplit(link)
             if url.scheme or url.netloc:
                 continue

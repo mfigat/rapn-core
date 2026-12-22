@@ -67,9 +67,19 @@ class RAPNPygameAdapter:
     def execution_log(self) -> list[dict]:
         return list(getattr(getattr(self.sim, "_trace", None), "transition_execution_log", []))
 
-    def trim_execution_log(self, max_entries: int) -> None:
-        """Bound GUI execution history while preserving running transitions."""
-        self.sim._trace.trim_execution_log(max_entries)
+    def trim_execution_log(self, max_entries: int, *, since: float | None = None) -> None:
+        """Keep the visible time window, or use the legacy count limit if unspecified."""
+        if since is None:
+            self.sim._trace.trim_execution_log(max_entries)
+            return
+        log = self.sim._trace.transition_execution_log
+        # Preserve running records so completion can update them, including
+        # transitions that started before the visible window.
+        log[:] = [
+            entry
+            for entry in log
+            if entry.get("end_time") is None or float(entry["end_time"]) >= since
+        ]
 
     def trim_step_log(self, max_entries: int) -> None:
         """Bound GUI step history."""

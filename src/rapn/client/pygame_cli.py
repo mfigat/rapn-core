@@ -40,6 +40,25 @@ def _apply_param_delta(adapter, param, sign: float):
     adapter.set_marking_value(place, new_value)
 
 
+def _fit_window_size(scene_size, desktop_size):
+    """Leave room for window decorations and desktop panels."""
+    width, height = scene_size
+    available_w = max(1, desktop_size[0] - 40)
+    available_h = max(1, desktop_size[1] - 100)
+    scale = min(1.0, available_w / width, available_h / height)
+    return max(1, int(width * scale)), max(1, int(height * scale))
+
+
+def _present_scene(canvas, display):
+    """Scale the complete logical scene into a resizable window without cropping."""
+    width, height = display.get_size()
+    scale = min(width / canvas.get_width(), height / canvas.get_height())
+    size = (max(1, int(canvas.get_width() * scale)), max(1, int(canvas.get_height() * scale)))
+    display.fill((20, 20, 24))
+    rendered = canvas if size == canvas.get_size() else pygame.transform.smoothscale(canvas, size)
+    display.blit(rendered, ((width - size[0]) // 2, (height - size[1]) // 2))
+
+
 def main():
     p = argparse.ArgumentParser(prog="rapn-pygame")
     p.add_argument("scene")
@@ -49,9 +68,10 @@ def main():
     adapter = RAPNPygameAdapter(scene.model, simulation=scene.simulation)
 
     pygame.init()
-    screen = pygame.display.set_mode(
-        (scene.window.get("width", 1200), scene.window.get("height", 800))
-    )
+    scene_size = (scene.window.get("width", 1200), scene.window.get("height", 800))
+    desktop_size = pygame.display.get_desktop_sizes()[0]
+    display = pygame.display.set_mode(_fit_window_size(scene_size, desktop_size), pygame.RESIZABLE)
+    screen = pygame.Surface(scene_size)
     pygame.display.set_caption(scene.window.get("title", "RAPN Pygame Viewer"))
 
     clock = pygame.time.Clock()
@@ -196,7 +216,10 @@ def main():
                 break
 
             adapter.step()
-            adapter.trim_execution_log(MAX_EXECUTION_LOG)
+            adapter.trim_execution_log(
+                MAX_EXECUTION_LOG,
+                since=max(0.0, adapter.time - scene.simulation.get("history_time_window", 60.0)),
+            )
             adapter.trim_step_log(MAX_STEP_LOG)
             renderer.sample(adapter.time, adapter.marking)
             acc -= period
@@ -229,6 +252,7 @@ def main():
             history_time_window=scene.simulation.get("history_time_window", 60.0),
             simulation_speed=simulation_speed,
         )
+        _present_scene(screen, display)
         pygame.display.flip()
 
         # Limit GUI refresh rate (FPS) without affecting the simulation speed

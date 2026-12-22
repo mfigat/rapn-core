@@ -46,12 +46,35 @@ release. When those materials become available, cite their archived versions
 alongside the article and the exact RAPN version used. See
 [release scope](reproducibility.md).
 
-## Related publication
+## Cite the related RSTM2 methodology
 
-[RSTM2](related-research.md#rstm2) is a related methodology for robotic
-specification synthesis
-([DOI: 10.1109/LRA.2026.3754636](https://doi.org/10.1109/LRA.2026.3754636)). Cite it when discussing or using that methodology;
-the RAPN article above remains the primary scientific citation for this library.
+M. Figat, R. M. Mackey, and M. D. Ingham, “A Methodology for Robotic Specification
+Synthesis,” *IEEE Robotics and Automation Letters*, vol. 12, no. 1,
+pp. 646-653, January 2027, doi: [10.1109/LRA.2026.3754636](https://doi.org/10.1109/LRA.2026.3754636).
+
+[Read RSTM2 on IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11802925){ .md-button }
+[Download RSTM2 BibTeX](assets/rstm2.bib){ .md-button }
+
+Cite RSTM2 when discussing or using its specification synthesis methodology.
+The RAPN article above remains the primary scientific citation for this library.
+See [RSTM2 and RAPN](related-research.md) for their respective scope.
+
+The RSTM2 journal issue is dated January 2027, although its DOI contains 2026.
+The citation below uses the journal issue year.
+
+```bibtex
+@article{Figat2027RSTM2,
+  author  = {Maksym Figat and Ryan M. Mackey and Michel D. Ingham},
+  title   = {A Methodology for Robotic Specification Synthesis},
+  journal = {IEEE Robotics and Automation Letters},
+  year    = {2027},
+  volume  = {12},
+  number  = {1},
+  pages   = {646--653},
+  doi     = {10.1109/LRA.2026.3754636},
+  url     = {https://ieeexplore.ieee.org/abstract/document/11802925}
+}
+```
 
 ## Software license
 

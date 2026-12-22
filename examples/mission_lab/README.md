@@ -15,8 +15,12 @@ The first model has a 100-unit battery, a five-sample goal and no charger.
 Return restores Ready and increments Delivered. Each travel leg draws its own
 uniform duration from 8 to 12 seconds. Collection takes 5 seconds. The route is
 symbolic: independently drawn outbound/return times do not describe an exact map.
-The GUI deliberately advances only two simulation steps per real second. Space
-plays/pauses, S steps, R resets, +/− changes playback speed, Q/Esc closes.
+The GUI uses `mission-view.yaml` with a 0.02 s time step and 50 steps per real
+second. One rover moves along the schematic route according to each recorded
+task's start time and sampled duration, then waits during collection. The CLI
+and Monte Carlo inputs keep their original 0.5 s time step. Space plays/pauses,
+S steps, R resets, +/− changes playback speed, Q/Esc closes.
+Regenerate into a fresh output directory to update inputs made by older versions.
 
 The campaign compares speed 1/2 and charger rate 2/8, with charging thresholds
 30/70. Each scenario repeats each threshold 20 times (160 runs overall).

@@ -45,8 +45,12 @@ def test_robot_instances_move_independently_and_stay_inside_bounds(tmp_path):
         )
     for _, marking in states(sim, 1000):
         for i in range(1, 6):
-            assert 50 <= marking[f"r{i}_x"] <= 700
-            assert 50 <= marking[f"r{i}_y"] <= 580
+            assert (
+                50 + marking[f"r{i}_radius"] <= marking[f"r{i}_x"] <= 700 - marking[f"r{i}_radius"]
+            )
+            assert (
+                50 + marking[f"r{i}_radius"] <= marking[f"r{i}_y"] <= 580 - marking[f"r{i}_radius"]
+            )
             assert abs(marking[f"r{i}_vx"]) == pytest.approx(abs(before[f"r{i}_vx"]))
             assert abs(marking[f"r{i}_vy"]) == pytest.approx(abs(before[f"r{i}_vy"]))
 
@@ -102,15 +106,14 @@ def test_same_mission_in_headless_and_pygame_with_same_random_protocol(tmp_path)
 
 
 def test_repeated_scene_does_not_confuse_deliveries_with_current_location(tmp_path):
-    from rapn.pygame.renderer import truth
+    from rapn.pygame.renderer import motion_object, truth
 
     module = load_module(ROOT / "examples/mission_lab/prepare.py")
     module.prepare(tmp_path / "inputs")
     scene = yaml.safe_load((tmp_path / "inputs/scene.yaml").read_text())
-    objects = {o["id"]: o for o in scene["objects"]}
-    marking = dict(Ready=0, AtSample=0, Collected=0, Failed=0, Delivered=2)
-    assert not truth(marking, objects["robot_at_base"]["visible_if"])
-    assert truth(marking, objects["active_label"]["visible_if"])
-    marking["AtSample"] = 1
-    assert truth(marking, objects["robot_at_sample"]["visible_if"])
-    assert not truth(marking, objects["active_label"]["visible_if"])
+    (rover,) = [o for o in scene["objects"] if o["type"] == "robot"]
+    marking = dict(Ready=0, AtSample=1, Collected=0, Failed=0, Delivered=2)
+    assert truth(marking, rover.get("visible_if"))
+    # Previous deliveries must not draw a second rover at the base.
+    log = [dict(event_type="transition", name="Drive", start_time=20, end_time=30, duration=10)]
+    assert motion_object(rover, log, 31)["x"] == 460
