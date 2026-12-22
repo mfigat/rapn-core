@@ -1,0 +1,9 @@
+# Local approximation of the Linux tools in GitHub Actions, not a deployment image.
+ARG NODE_VERSION=24
+ARG PYTHON_VERSION=3.12
+FROM node:${NODE_VERSION}-bookworm-slim AS node
+FROM python:${PYTHON_VERSION}-slim-bookworm
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+RUN apt-get update && apt-get install -y --no-install-recommends graphviz git unzip \
+    && rm -rf /var/lib/apt/lists/*
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1

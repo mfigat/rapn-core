@@ -14,3 +14,4 @@ global-exclude __pycache__ *.py[cod]
 prune site
 prune generated
 prune results
+include scripts/validation/Dockerfile.ci

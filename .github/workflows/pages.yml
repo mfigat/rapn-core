@@ -21,11 +21,7 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Test interactive tutorial controller
-        run: node tests/js/test_interactive_tutorials.cjs
-      - run: python -m pip install -r requirements-docs.txt
-      - run: python -m mkdocs build --strict
-      - run: python scripts/validation/check_site.py
+      - run: bash scripts/validation/check_ci_docs.sh
       - name: Upload reviewed site for deployment
         if: ${{ vars.RAPN_PAGES_ENABLED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         uses: actions/upload-pages-artifact@v4
