@@ -12,9 +12,13 @@ stochastic simulation and architecture evaluation. Combine timed actions,
 real-valued resources and uncertain outcomes; run models headlessly, inspect
 Pygame scenes or compare architectures with Monte Carlo campaigns.
 
-[Documentation](docs/index.md) | [Quick Start](docs/getting-started.md) |
-[Tutorials](docs/tutorials/00-roadmap.md) | [Research Paper](https://doi.org/10.1109/LRA.2026.3754631) |
-[Citation](docs/citation.md) | [Related Research](docs/related-research.md)
+[**Documentation**](https://mfigat.github.io/rapn-core/) |
+[Quick Start](https://mfigat.github.io/rapn-core/getting-started/) |
+[Tutorials](https://mfigat.github.io/rapn-core/tutorials/00-roadmap/) |
+[Interactive Demo](https://mfigat.github.io/rapn-core/tutorials/09-interactive-mission/) |
+[Research Paper](https://doi.org/10.1109/LRA.2026.3754631) |
+[Citation](https://mfigat.github.io/rapn-core/citation/) |
+[Related Research](https://mfigat.github.io/rapn-core/related-research/)
 
 ![A minimal executable RAPN model with task and resource places](docs/assets/minimal_overview.svg)
 
